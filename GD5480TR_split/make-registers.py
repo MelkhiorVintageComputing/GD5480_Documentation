@@ -120,6 +120,25 @@ def split_sections(regs):
     return out
 
 
+_VOCAB = None
+
+
+def vocab():
+    """Word counts over the whole manual, hyphenated compounds included,
+    counting only words that are not broken at a line end."""
+    global _VOCAB
+    if _VOCAB is None:
+        import collections
+        c = collections.Counter()
+        for text in g.pages():
+            for line in text.split('\n'):
+                line = re.sub(r'[A-Za-z]+-\s*$', '', line)
+                for w in re.findall(r'[A-Za-z]+(?:-[A-Za-z]+)*', line):
+                    c[w.lower()] += 1
+        _VOCAB = c
+    return _VOCAB
+
+
 def dedent_join(texts):
     """Join wrapped lines of a description. FrameMaker hyphenates at line
     ends: a trailing '-' before a lower-case continuation is a soft hyphen."""
@@ -131,7 +150,14 @@ def dedent_join(texts):
         if not s:
             s = t
         elif re.search(r'[a-z]-$', s) and t[:1].islower():
-            s = s[:-1] + t                      # soft hyphen: "con-" "tinue"
+            # FrameMaker's soft hyphen ("con-" "tinue") or a real one
+            # broken at the line end ("least-" "significant")? Decide by
+            # the manual's own usage of the two spellings elsewhere.
+            a = re.search(r'([A-Za-z]+)-$', s).group(1)
+            b = re.match(r'[A-Za-z]+', t)
+            b = b.group(0) if b else ''
+            hy, joined = vocab().get((a + '-' + b).lower(), 0), vocab().get((a + b).lower(), 0)
+            s = s + t if hy > joined else s[:-1] + t
         elif re.search(r'[A-Z]{2}-$', s) and re.match(r'[A-Z]{2}', t):
             s = s[:-1] + t                      # "WHITE-" "NESS"
         elif re.search(r'[A-Za-z]-$', s):

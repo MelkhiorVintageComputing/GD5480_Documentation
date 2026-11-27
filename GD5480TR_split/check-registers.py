@@ -165,6 +165,33 @@ def parse_qref():
     return rows
 
 
+def scan_check(D):
+    """Second witness: the Internet Archive scan (GD5480TR.pdf), if present.
+    Every address value in registers.csv should appear on the same page of
+    the scan's OCR text. Mismatches are listed so they can be inspected;
+    they have all been OCR errors ("1" read as "i" or "t"), not text-layer
+    errors."""
+    import subprocess
+    if not os.path.exists(g.SCAN):
+        return 'scan GD5480TR.pdf not present: OCR cross-check skipped'
+    scan = subprocess.run(['pdftotext', '-layout', '-f', '77', '-l', '331',
+                           g.SCAN, '-'], capture_output=True, text=True).stdout.split('\f')
+
+    def norm(s):
+        return re.sub(r'[\s—–-]', '', s).upper().replace('O', '0')
+    n, miss = 0, []
+    for r in D:
+        page = norm(scan[int(r['pdf_page']) - 77])
+        for k in ('io_port', 'index', 'mmio_offset', 'pci_config_address'):
+            if r[k] and r[k] != '–':
+                n += 1
+                if norm(r[k]) not in page:
+                    miss.append('%s %s %s=%r' % (r['section'], r['abbreviation'], k, r[k]))
+    return ('scan OCR cross-check: %d of %d address values found verbatim on the '
+            'same page of the scan; not found (inspect: OCR errors so far): %s'
+            % (n - len(miss), n, '; '.join(miss) or 'none'))
+
+
 def main():
     D = load('registers.csv')
     M = load('register-map.csv')
@@ -304,6 +331,8 @@ def main():
     for r in M:
         names_m.setdefault(r['abbreviation'], set()).add(r['name'])
 
+    scan_report = scan_check(D)
+
     kinds = collections.Counter(k for k, _ in findings)
     for kind, msg in findings:
         print('%-16s %s' % (kind, msg))
@@ -312,6 +341,8 @@ def main():
           'quick-reference tables %d rows' % (len(D), len(wD), len(M), len(Q)))
     print('findings: %d (%s)' % (len(findings), ', '.join(
         '%s %d' % kv for kv in sorted(kinds.items()))))
+    if scan_report:
+        print(scan_report)
     return 0
 
 

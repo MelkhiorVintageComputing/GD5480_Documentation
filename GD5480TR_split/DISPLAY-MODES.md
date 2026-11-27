@@ -185,6 +185,6 @@ Table 3-2 was compared with the summary sheet bound in as PDF page 1, Table 3-1 
 - 800x600 at 60 Hz, 40 MHz: Table 3-2 gives horizontal frequencies 37.8 kHz (mode 58, 6A), 37.8 kHz (mode 65), 37.8 kHz (mode 67), 37.8 kHz (mode 78), 37.9 kHz (mode 5C) for the same timing.
 - 1280x1024 at 60 Hz, 108 MHz: Table 3-2 gives horizontal frequencies 63.9 kHz (mode 75), 63.9 kHz (mode 77), 65 kHz (mode 69), 65 kHz (mode 6D) for the same timing.
 - Mode F: Table E1-2 gives 640x250, Table 3-1 640x350.
-- Table E1-3 gives mode 76 for 640x480 at 32-bpp; Table 3-2 has no such mode.
-- Table E1-3 gives mode 72 for 800x600 at 32-bpp; Table 3-2 has no such mode.
-- Table E1-3 gives mode 73 for 1024x768 at 32-bpp; Table 3-2 has no such mode.
+- Table E1-3 gives mode 76 for 640x480 at 32-bpp; Table 3-2 has no such mode. Section 9.4.1.10 (page 9-15) says the BIOS always sets the 24-bpp mode instead, and a 32-bpp mode has to be made from it by reprogramming SR7 and the offset.
+- Table E1-3 gives mode 72 for 800x600 at 32-bpp; Table 3-2 has no such mode. Section 9.4.1.10 (page 9-15) says the BIOS always sets the 24-bpp mode instead, and a 32-bpp mode has to be made from it by reprogramming SR7 and the offset.
+- Table E1-3 gives mode 73 for 1024x768 at 32-bpp; Table 3-2 has no such mode. Section 9.4.1.10 (page 9-15) says the BIOS always sets the 24-bpp mode instead, and a 32-bpp mode has to be made from it by reprogramming SR7 and the offset.

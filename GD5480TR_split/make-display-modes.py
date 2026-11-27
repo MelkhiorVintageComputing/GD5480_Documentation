@@ -219,6 +219,11 @@ def main():
             findings.append('Table E1-3 gives mode %s for %dx%d at %s; Table 3-2 '
                             'has %s.' % (where, rs[0], rs[1], bpp,
                                          ', '.join(sorted(got)) or 'no such mode'))
+            if bpp == '32-bpp':
+                findings[-1] += (' Section 9.4.1.10 (page 9-15) says the BIOS '
+                                 'always sets the 24-bpp mode instead, and a '
+                                 '32-bpp mode has to be made from it by '
+                                 'reprogramming SR7 and the offset.')
 
     g.write_csv(os.path.join(g.HERE, 'display-modes-standard.csv'),
                 list(std[0].keys()), [list(r.values()) for r in std])
