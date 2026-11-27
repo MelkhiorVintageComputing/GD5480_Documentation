@@ -1,0 +1,1229 @@
+appendix,section,ah,sub_register,subfunction,name,index_name,entry,return,notes,folio,pdf_page,part_file,part_page
+C2,5.1,00,,,Set Display Mode,Set Display Mode,"AH = 00h
+AL = Display Mode (see below)",NONE," 1)    Display Mode Table for standard VGA:
+               Mode        Resolution           Type                   Colors         Pages
+               00h/01h     40 × 25              Text                    16              8
+                           (360 × 400)
+               02h/03h     80 × 25              Text                     16             8
+                           (640 × 400)
+               04h/05h     320 × 200            Graphics                 4              1
+                           (40 × 25)
+               06h         640 × 200)           Graphics                 2              1
+                           (80 × 25)
+               07h         80 × 25              Text                 Monochrome         8
+                           (720 × 400)
+               08h - 0Ch   Reserved
+               0Dh         320 × 200            Graphics                 16             8
+                           (40 × 25)
+               0Eh         640 × 200            Graphics                 16             4
+                           (80 × 25)
+               0Fh         640 × 350            Graphics             Monochrome         2
+                           (80 × 25)
+               10h         640 × 350            Graphics                 16             2
+                           (80 × 25)
+               11h         640 × 480            Graphics                 2              1
+                           (80 × 25)
+
+               12h         640 × 480            Graphics                16                1
+                           (80 × 25)
+               13h         320 × 200            Graphics               256                1
+                           (40 × 25)
+
+2) If bit 7 of AL is set, the display buffer is not cleared. Otherwise, the display buffer clears during mode
+   setting (EGA, VGA only) (Clear Screen).
+3) No hardware cursor in graphics modes.
+4) Default mode during POST: mode 3h = Color monitor, mode 07h = Monochrome monitor.
+5) There is no difference between modes 00h and 01h, 02h and 03h, or 05h and 06h on EGA/VGA.
+   They are only different on CGA, which supports composite-display displays.
+6) The default settings of each display mode can be overridden by several subfunctions in function 12h
+   or by supply user’s display service table, whose address is stored in BIOS data area 0040:A8h.
+7) See Appendix C3, “BIOS Extensions”, for extended modes.",C2-7,562,26-appendix-c2-vga-bios.pdf,7
+C2,5.2,01,,,Set Cursor Type,Set Cursor Type,"AH = 01h
+CH = Start scanline of cursor (0 base)
+CL = End scanline of cursor (0 base)",NONE,"1)    This function is available in text modes only. The values of cursor type are stored at [40:60].
+2) The definition of value in register CH:
+               Bit     Definition
+               7:6     Reserved = 0
+               5       1 = No cursor display
+                       0 = Normal blinking cursor
+               4:0     Start scanline (0 base)
+
+3) The definition of value in register CL:
+               Bit     Definition
+               7       Reserved = 0
+               6:5     Number of character skew
+               4:0     End scanline (0 base)
+
+4) Default setting:
+               Font Size           Start            End
+               8×8                 6                7
+               8 × 14              11               12
+               8 × 16              13               14
+
+ 5) Turn off cursor emulation to allow cursor displaying as the values set in the function call. The Cursor
+    Emulation flag is located in bit 0 of [40:87]. It can be turned on/off by subfunction 34h of function
+    12h call.
+ 6) If Cursor Emulation is turned off, the values passed in CH and CL are programmed literally into the
+    hardware.",C2-8,563,26-appendix-c2-vga-bios.pdf,8
+C2,5.3,02,,,Set Cursor Position,Set Cursor Position,"AH = 02h
+BH = Display page (0 base)
+DH = Row number of cursor location start (0 base)
+DL = Column number of cursor location end (0 base)",NONE,"1)    This function is available for both text and graphics modes.
+2) If register DL is specified over the width of screen displayable area, the cursor wraps to the next row.
+   If register DH is specified over the height of screen displayable area, the cursor disappears.
+3) Default setting for each mode: Cursor location at 0000h.
+4) BIOS maintains one cursor location for each page and supports up to eight pages. These values
+   are recorded at [40:50], and occupy eight words (one word for each location).",C2-9,564,26-appendix-c2-vga-bios.pdf,9
+C2,5.4,03,,,Get Cursor Position,Get Cursor Position,"AH = 03h
+BH = Display page (0 base)","CH = Start scanline of cursor (0 base)
+CL = End scanline of cursor (0 base)
+DH = Row number of cursor start location (0 base)
+DL = Column number of cursor end location (0 base)",1)    The cursor type is same for all pages. The cursor location of each page is separately maintained.,C2-9,564,26-appendix-c2-vga-bios.pdf,9
+C2,5.5,04,,,Get Light Pen Position (No longer Supported),Get Light Pen Position,AH = 04h," AH = 00h                     Light Pen inactive
+
+or
+AH = 01h                     Light Pen active and returns following values
+BX = Pixel column            (X coordinate in graphics modes (0 base)
+CX = Pixel row               (Y coordinate in graphics modes above Mode 06h (0 base)
+CH = Pixel row               (Y coordinate in Graphics Modes 04h – 06h (0 base)
+DH = Character row           (Y coordinate in text modes (0 base)
+DL = Character column        (X coordinate in text modes (0 base)","1)    The color of background and foreground affects the sensitivity of light pen.
+2) High-resolution device affects the accuracy of light pen.",C2-9,564,26-appendix-c2-vga-bios.pdf,9
+C2,5.6,05,,,Select Active Display Page,Select Active Display Page,"AH = 05h
+AL = Display page (0 base)",None,"1)    The contents of each page is not altered by changing to other pages.
+2) Please refer to the display mode table of function 00h.",C2-10,565,26-appendix-c2-vga-bios.pdf,10
+C2,5.7,06,,,Window Scroll Up,Window Scroll Up,"AH = 06h
+AL = Number of rows to be scrolled up (0 = scroll up and clear entire window)
+BH = Attribute to be used in inserting blank lines
+CH = Y coordinate of top left corner of window (0 base)
+CL = X coordinate of top left corner of window (0 base)
+DH = Y coordinate of bottom right corner of window (0 base)
+DL = X coordinate of bottom right corner of window (0 base)",None,"1)    This function clears the entire window when it encounters the number of rows of window equal to
+      the value in register AL or AL = 0.
+2) The image outside the window is unchanged. The cursor is not updated.
+3) A new blank line with attribute value specified in BH is inserted from the bottom of the window when-
+   ever an old line at the top of the window is scrolled out of the window.
+4) This function is available for both Text and Graphics modes.",C2-10,565,26-appendix-c2-vga-bios.pdf,10
+C2,5.8,07,,,Window Scroll Down,Window Scroll Down,"AH = 07h
+AL = Number of rows to be scrolled down (0 = scroll down and clear entire window)
+BH = Attribute to be used in inserting blank lines
+CH = Y coordinate of top left corner of window (0 base)
+CL = X coordinate of top left corner of window (0 base)
+DH = Y coordinate of bottom right corner of window (0 base)
+DL = X coordinate of bottom right corner of window (0 base)",None,"1)    This function clears the entire window when it encounters the number of rows of window equal to
+      the value in register AL or AL = 0.
+2) The image outside the window is unchanged. The cursor is not updated.
+3) A new blank line with attribute value specified in BH is inserted from the top of the window whenever
+   an old line at the bottom of the window is scrolled out of the window.
+4) This function is available for both Text and Graphics modes.",C2-11,566,26-appendix-c2-vga-bios.pdf,11
+C2,5.9,08,,,Read Character/Attribute at Cursor Position,Read Character/Attribute at Cursor Position,"AH = 08h
+BH = Display page (0 base)","AH = Attribute (Valid on text modes)
+AL = ASCII character code","1)    This function can read data from other valid inactive pages in multiple page modes at any time.
+2) The cursor is not updated after reading a character from the screen, and must be explicitly moved.
+3) No control characters (such as, LF, CR, BACKSPACE, and BELL) are recognized.
+4) In Graphics modes 04h–06h of the CGA adapter, the first half of the character font (Code 00h–7Fh)
+   is only maintained in system ROM. To support the second half of the character font (Code
+   80h–FFh), the Interrupt Vector 1Fh at 0000:007Ch, must be initialized to point to the second half of
+   the character font.
+5) Graphics modes return the Character Code only. Three characters, 00h/20h/FFh, cannot be distin-
+   guished, and the function always reads them back as Character Code 00h.
+6) The character codes are read back as Character Code 00h when they are written with a color the
+   same as the background color in graphics modes.",C2-11,566,26-appendix-c2-vga-bios.pdf,11
+C2,5.10,09,,,Write Character/Attribute at Cursor Position,Write Character/Attribute at Cursor Position,"      AH = 09h
+      AL = ASCII character code
+      BH = Display page (0 base)
+or
+      BL = Attribute (text modes)
+             Display color (graphics modes)
+      CX = Repeat character count",None,"1)    This function can write data to other valid inactive pages in multiple page modes at any time.
+2) The cursor is not updated after writing a character to the screen, and must be explicitly moved.
+3) No control characters (such as, LF, CR, BACKSPACE, and BELL) are recognized.
+4) Graphics modes 04h–06h of CGA adapter, the first half of the character font (Code 00h–7Fh) is only
+   maintained in system ROM. To support the second half of the character font (Code 80h–FFh), the
+   Interrupt Vector 1Fh at 0000:007Ch, must be initialized to point to the second half of the character
+   font.
+5) In Graphics modes, the color (attribute) is treated as pixel color to generate an ASCII character pat-
+   tern. The color value is masked according to the number of colors in the display modes.
+6) The character codes are displayed as blank when they are written with the color the same as the
+   background color in graphics modes.
+7) The characters written to the screen, specified in CX, should not extend to the next row in graphics
+   modes or invalid results are generated.
+8) If bit 7 of register BL is set, the function takes the color value XOR’ed with the value in display mem-
+   ory (valid in all graphics modes except mode 13h). This feature can be used in fast character/dot
+   erasing.",C2-12,567,26-appendix-c2-vga-bios.pdf,12
+C2,5.11,0A,,,Write Character at Cursor Position,Write Character at Cursor Position,"      AH = 0Ah
+      AL = ASCII character code
+      BH = Display page (0 base)
+or
+      BL = Foreground color (graphics modes only)
+      CX = Repeat character count",None,"1)    This function can write data to other valid inactive pages in multiple page modes at any time.
+2) The cursor is not updated after writing a character to screen and must be explicitly moved.
+3) No control characters (such as, LF, CR, BACKSPACE, and BELL) are recognized.
+4) Graphics modes 04h–06h of CGA adapter, the first half of the character font (Code 00h–7Fh) is only
+   maintained in system ROM. To support the second half of the character font (Code 80h–FFh), the
+   Interrupt Vector 1Fh at 0000:007Ch, must be initialized to point to the second font.
+5) In Graphics modes, the color (attribute) is treated as pixel color to generate AN ASCII character pat-
+   tern. The color value is masked according to the number of colors in the display modes.
+6) The character codes are displayed as blank when they are written with the same color as the back-
+   ground color in Graphics modes.
+7) The characters written to the screen, as specified in CX, should not extend to next row in Graphics
+   modes or invalid results are generated.
+8) If bit 7 of register BL is set, the function takes the color value XOR’ed with the value in display mem-
+   ory (valid in all Graphics modes except mode 13h). This feature can be used in fast character/dot
+   erasing.",C2-12,567,26-appendix-c2-vga-bios.pdf,12
+C2,5.12,0B,AL,00,Set Background/Border Color,Set Background/Border Color,"AH = 0Bh
+BH = 00h
+BL = Color Value (0 - 31: Low-Intensity Colors = 0–15, High-Intensity Colors = 16–31)
+     – Border Color for text modes (modes 00h–03h)
+     – Color for 640 × 200 Graphics mode (mode 06h)",None,"1)    There are several functions in function 10h that allow extensive display-colors control for both Text
+      and Graphics modes.",C2-13,568,26-appendix-c2-vga-bios.pdf,13
+C2,5.13,0B,AL,01,Select Palette Set,Select the Palette Set,"AH = 0Bh
+BH = 01h (Valid on Modes 04h and 05h 320 × 200 only)
+BL = 0 – palette set: Background, Green, Red, Brown
+     1 – palette set: Background, Cyan, Magenta, White",None,"1)    For the CGA adapter, the palette set is defined as follows:
+
+              Mode BL              Palette Set
+              04h  00h             Background, Green, Red, Yellow
+                   01h             Background, Cyan, Violet, White
+              05h  00/01h          Background, Cyan, Red, White",C2-13,568,26-appendix-c2-vga-bios.pdf,13
+C2,5.14,0C,,,Write Dot (Pixel),Write Dot (Pixel),"AH = 0Ch
+AL = Color value for pixel (Bit 7 is XOR flag)
+BH = Display page (0 base)
+CX = X coordinate, column number (0 base)
+DX = Y coordinate, row number (0 base)",None,"1)     For the coordinate range, please refer to the resolution field of display mode table in function 00h.
+2) If bit 7 of register AL is set, the requesting color value is XOR’ed with memory color value.",C2-14,569,26-appendix-c2-vga-bios.pdf,14
+C2,5.15,0D,,,Read Dot (Pixel),Read Dot (Pixel),"AH = 0Dh
+BH = Display page (0 base)
+CX = X coordinate, column number (0 base)
+DX = Y coordinate, row number (0 base)",AL = Dot (Pixel) color,"1)     For the coordinate range, please refer to the resolution field of display mode table in function 00h.",C2-14,569,26-appendix-c2-vga-bios.pdf,14
+C2,5.16,0E,,,Write Character to Active RAM in Teletype Mode,Write Teletype Character to Active Page,"AH = 0Eh
+AL = ASCII character
+BL = Foreground color in graphics modes",None,"1)    Control characters (such as LF, CR, Backspace, and BELL) are recognized. (ASCII codes:
+      LF = 0Ah, CR = 0Dh, Backspace = 08h, BELL = 07h).
+2) Line wrapping and screen scrolling are supported.
+3) Cursor moves to next position after writing a character to the screen.
+4) PC BIOS version 10/19/81 or earlier; register BH must be set to ‘0’.
+5) If bit 7 of register BL is set in Graphics modes, the color value in the register is XOR’ed with the
+   contents of display memory.
+6) In Text modes, the attribute of a character written to a new line is taken from the attribute of the last
+   character in previous line. To control the attribute for a character, use function 09h with blank char-
+   acter/attribute first before the function issued.",C2-14,569,26-appendix-c2-vga-bios.pdf,14
+C2,5.17,0F,,,Get Display State,Get Display State,AH = 0Fh,"AH = Number of displayable columns (1 base)
+AL = Current display mode
+BH = Current active page (0 base)",,C2-15,570,26-appendix-c2-vga-bios.pdf,15
+C2,5.18,10,AL,00,Set Individual Palette Register (Internal Palette Register),Set Individual Palette register,"AH = 10h
+AL = 00h (subfunction)
+BH = Color value
+BL = Palette register (0–0Fh)",None,"1)    Color value in the Internal Palette register serves as a pointer that points to one of external registers
+      (RAMDAC).
+2) The color is not changed by this function on mode 13h.",C2-15,570,26-appendix-c2-vga-bios.pdf,15
+C2,5.19,10,AL,01,Set Overscan (Border) Register,Set Overscan (Border) register,"AH = 10h
+AL = 01h (subfunction)
+BH = Color value (00h–FFh)",None,1)    The border color is driven by one of 256 external registers.,C2-15,570,26-appendix-c2-vga-bios.pdf,15
+C2,5.20,10,AL,02,Set All Palette Registers and OverScan Register,Set All Palette registers and Overscan register,"AH = 10h
+AL = 02h (subfunction)
+ES: DX = Point to a 17-byte buffer",None,"1)    The first 16 bytes in the buffer store the values for 16 internal Palette registers. The last byte is the
+      value for the Overscan register.
+2) The display color is not affected, except Overscan register in mode 13h.",C2-16,571,26-appendix-c2-vga-bios.pdf,16
+C2,5.21,10,AL,03,Toggle Intensify/Blinking Bit,Toggle Intensity/Blinking,"AH = 10h
+AL = 03h (subfunction)
+BL = 00h — Intensify
+       01h — Blinking",None,"1)    Bit 7 of the attribute byte is interpreted according to the state set by this function. This function can
+      provide 16 background colors (in intensify state) of 16-color Text modes.
+2) This function also supports Monochrome modes (07h, 0Fh).",C2-16,571,26-appendix-c2-vga-bios.pdf,16
+C2,5.22,10,AL,07,Read Individual Palette Register (Internal Palette Register),Read Individual Palette register,"AH = 10h
+AL = 07h (subfunction)
+BL = Palette register (0–0Fh)",BH = Color value,"1)     The color value in the internal Palette register serves as a pointer to one of the external registers
+       (RAMDAC).",C2-16,571,26-appendix-c2-vga-bios.pdf,16
+C2,5.23,10,AL,08,Read OverScan (Border) Register,Read Overscan (Border) register,"AH = 10h
+AL = 08h (subfunction)",BH = Color value,1)     The border color is from 00h–FFh.,C2-17,572,26-appendix-c2-vga-bios.pdf,17
+C2,5.24,10,AL,09,Read All Palette Registers and OverScan Register,Read All Palette registers and Overscan register,"AH = 10h
+AL = 09h (subfunction)
+ES: DX = Point to a 17-byte buffer
+       (The first 16 bytes returns values from the 16 Palette registers, respectively and the
+        last byte is for the Overscan register).",ES: DX = Point to the same buffer provided from the entry of function call.,,C2-17,572,26-appendix-c2-vga-bios.pdf,17
+C2,5.25,10,AL,10,Set Individual Color Register (RAMDAC/External Palette Registers),Set Individual Color register,"AH = 10h
+AL = 10h (subfunction)
+BX = Color Register (00h–FFh)
+DH = Red color
+CH = Green color
+CL = Blue color",None," 1)     Currently, each color is a 6-bit value. All three colors, RGB, as a group form an 18-bit datum stored
+        in the Color register.
+
+2) The maximum displayable colors are 256 out of 256K colors (2 exponential 18).
+3) In standard VGA, mode 13h uses all 256 Color registers to display colors.
+4) The BIOS loads default values into the Color registers whenever function 00h (Set Display mode)
+   is called. This is only true when the disable flag of the default palette loading is not set (refer to sub-
+   function 31h of function 12h).
+5) With the gray-summing flag set or a grayscale monitor attached, the BIOS weighs the three color
+   values and the sum-to-grayshade value, then uses the value for all three colors.",C2-17,572,26-appendix-c2-vga-bios.pdf,17
+C2,5.26,10,AL,12,Set Block of Color Registers,Set Block of Color registers,"AH = 10h
+AL = 12h (subfunction)
+BX = Start Color register (00h–FFh)
+CX = Number of color registers to set
+ES: DX = Point to table of color values (each table entry is in RGB format)",None,"1)    Currently, each color is a 6-bit value. All three colors, RGB, as a group form an 18-bit datum stored
+      in the Color register.
+2) The maximum displayable colors are 256 out of 256K colors (2 exponential 18).
+3) In standard VGA, mode 13h uses all 256 Color registers to display colors.",C2-18,573,26-appendix-c2-vga-bios.pdf,18
+C2,5.27,10,AL,13,Select Color Page (Not valid in Mode 13h),Select Color Page,"AH = 10h
+AL = 13h (subfunction)
+BL = 00h (select paging mode)
+       01h (select color page)
+       When BL = 00h
+          BH = 00h (select 4 pages of 64-color register page)
+          01h (select 16 pages of 16-color register page)
+       When BL = 01h
+          BH = Color page number (0 base)",None,"1)    All display modes, except 256-color modes, are supported by this function.
+2) This function treats the 256-color registers as sets of 16- or 64-color registers. It can quickly display
+   different colors by switching among color sets (pages).
+3) The default setting is Page 0 of 64-color Page mode after Display mode is set. Normally, function
+   00h (Set Display mode) loads the default colors of the first 64-color registers (Page 00h) for all stan-
+   dard VGA modes, except mode 13h (248 registers loading).",C2-18,573,26-appendix-c2-vga-bios.pdf,18
+C2,5.28,10,AL,15,Read Individual Color Register (RAMDAC/External Palette Registers),Read Individual Color register,"AH = 10h
+AL = 15h (subfunction)
+BX = Color register (00h–FFh)","DH = Red color
+CH = Green color
+CL = Blue color","1)     Currently, each color is a 6-bit value. All three colors, RGB, as a group form an 18-bit datum stored
+       in the Color register.
+2) The maximum displayable colors are 256 out of 256K colors (2 exponential 18).
+3) In standard VGA, mode 13h uses all 256-color registers to display colors.
+4) With the gray-summing flag set, the only value returned from all three color elements of the Color
+   register is the grayshade value.",C2-19,574,26-appendix-c2-vga-bios.pdf,19
+C2,5.29,10,AL,17,Read Block of Color Registers,Read Block of Color registers,"AH = 10h
+AL = 17h (subfunction)
+BX = Start Color register (00h–FFh)
+CX = Number of Color registers to read
+ES: DX = Point to user-provided buffer for returned color values","ES: DX = Point to same buffer from function call entry (buffer is treated as a color table and
+each entry of the table consists of three bytes in RGB format).","1)     Currently, each color is a 6-bit value. All three colors, RGB, as a group form an 18-bit datum stored
+       in the Color register.
+2) The maximum displayable colors are 256 out of 256K colors (2 exponential 18).
+3) In standard VGA, mode 13h uses all 256-color registers to display colors.
+4) BIOS loads the default values into the Color registers whenever function 00h (Set Display mode) is
+   called. This is only true when the disable flag of the default palette loading is not set (please refer
+   to subfunction 31h of function 12h).
+5) With the gray-summing flag set, the only value returned for all three colors is the grayshade value.",C2-19,574,26-appendix-c2-vga-bios.pdf,19
+C2,5.30,10,AL,1A,Read Current State of Color Page (Not valid in Mode 13h),Read Current State of Color Page,"AH = 10h
+AL = 1Ah (subfunction)","BH = Current page (Value depends on Paging mode, 00h is default)
+BL = Current Paging mode
+      (00h = 4 pages of 64-Color registers (default), 01h = 16 pages of 16-color registers)","1)     All display modes, except 256-color modes, are supported by the function.
+2) This function treats 256-color registers as sets of 16- or 64-color registers. It can be used to quickly
+   display different colors by switching among color sets (pages).
+3) Default setting is page 00h of 6-color page mode after Set Display mode.",C2-20,575,26-appendix-c2-vga-bios.pdf,20
+C2,5.31,10,AL,1B,Sum Color Values to Grayshades,Sum Color Values to Gray Shades,"AH = 10h
+AL = 1Bh (subfunction)
+BX = Start Color register (00h–FFh)
+CX = Number of color registers to sum",None,"1)     This function sums the Color registers desired into grayshade values regardless the gray-summing
+       flag.",C2-20,575,26-appendix-c2-vga-bios.pdf,20
+C2,5.32,11,AL,00,Load User Text Font,Load User Text Font,"AH = 11h
+AL = 00h (subfunction)
+BH = Number of bytes per character
+BL = Block to load (00h–07h)
+CX = Number of characters to store
+DX = ASCII character ID of the first character in the font table (ES: BP)
+ES: BP = Point to user-provided font table",None,"1)    This function is only available for Text modes. The value in register BH represents the height of each
+      character. The value can be the specified maximum of 32-bytes-per-character in the standard VGA
+      specification.
+2) In VGA, the character font is loaded into RAM Map 2 (0 base), which can contain up to eight fonts
+   at any time and is available for the Character Generator only. Consequently, the block value speci-
+   fied in register BL is in the range of 00h (default) to 07h.
+3) Two out of eight character fonts can be used at any time. This provides 512 simultaneously display-
+   able characters instead of 256 characters. The way to display two different fonts at one time can be
+   accomplished by:
+      a) Load fonts into desired blocks.
+      b) Subfunction 03h (Select Block Specifier) of function 11h is called to select two out of eight dif-
+         ferent font blocks; one for the primary font, the other for the secondary font.
+      c) The bit 3 of the attribute byte serves as the Font Block Selector and foreground intensity for the
+         character.
+                 Bit 3 = 0 — Primary font selected and normal display (eight foreground colors)
+                 if subfunction 00h of function 10h is called with BX = 0712h.
+                 Bit 3 = 1 — Secondary font selected and normal display (eight foreground colors)
+                 else,
+                 Bit 3 = 1 — Secondary font selected and intensity display (16 foreground colors)
+4) Default setting by the BIOS loads a font into Block 0, which is for both the primary and secondary
+   font (256 displayable characters).
+5) Font loading by subfunction 00h requires caution. Since the controller is not reprogrammed, abnor-
+   mal character display may occur. For example:
+      a) If a font table is loaded to override the font in a block, a double image may result (especially
+         when the loaded font size is smaller than the one previously displayed). In this instance, the
+         application should use subfunction 10h.",C2-20,575,26-appendix-c2-vga-bios.pdf,20
+C2,5.33,11,AL,01,Load 8 × 14 ROM Font,Load 8 × 14 ROM Text Font,"AH = 11h
+AL = 01h (subfunction)
+BL = Block to load (00h–07h)","           None
+NOTE:          This is actually an 8 × 16 font."," 1)    This function is only available for Text modes.
+ 2) The character height is 14 bytes, but the height of the display cell is same as the default setting.
+ 3) In VGA, the character font is loaded into RAM Map 2 (0 base), which can contain up to eight fonts
+    at any time and is only available for the Character Generator. Consequently, the block value speci-
+    fied in register BL is in the range of 00h (Default) to 07h.
+
+4) Two out of eight character fonts can be used at any time. This provides 512 simultaneously display-
+   able characters, instead of 256 characters. The way to display two different fonts at one time can be
+   accomplished by:
+      a) Load fonts into desired blocks.
+      b) Subfunction 03h (Select Block Specifier) of function 11h is called to select two out of eight dif-
+         ferent font blocks; one for the primary font, the other for the secondary font.
+      c) Bit 3 of the attribute byte serves as the Font Block Selector and foreground intensity for the char-
+         acter.
+               Bit 3 = 0 — Primary font selected and normal display (eight foreground colors)
+               if subfunction 00h of function 10h is called with BX = 0712h
+               Bit 3 = 1 — Secondary font selected and normal display (eight foreground colors)
+               else,
+               Bit 3 = 1 — Secondary font selected and intensity display (16 foreground colors)
+5) The default setting by the BIOS loads a font into Block 0 used for both the primary and secondary
+   fonts (256 displayable character).
+6) Font loading by subfunction 00h requires caution. Since the controller is not reprogrammed, abnor-
+   mal character display may occur. For example:
+      a) If a font table is loaded to override the font in a block, a double image may result (especially
+         when the loaded font size is smaller than the one previously displayed). In this instance, the
+         application should use subfunction 11h.",C2-21,576,26-appendix-c2-vga-bios.pdf,21
+C2,5.34,11,AL,02,Load 8 × 8 ROM Font,Load 8 × 8 ROM Text Font,"AH = 11h
+AL = 02h (subfunction)
+BL = Block to load (00h–07h)",None,"1)    This function is only available for Text modes.
+2) The character height is eight bytes, but the height of the display cell is the same as the default set-
+   ting.
+3) In VGA, the character font is loaded into RAM Map 2 (0 base), which can contain up to eight fonts
+   at any time and is available only for the Character Generator. Consequently, the block value speci-
+   fied in register BL is in the range of 00h (Default) to 07h.
+4) Two out of eight character fonts can be used at any time. This provides 512 simultaneously display-
+   able characters, instead of 256 characters. The way to display two different fonts at one time can be
+   accomplished by:
+      a) Load fonts into desired blocks.
+      b) Subfunction 03h (Select Block Specifier) of function 11h is called to select two different font
+         blocks out of eight font blocks; one for primary font, the other for secondary font.
+
+       c) Bit 3 of the attribute byte serves as the Font Block Selector and foreground intensity for the char-
+          acter.
+           Bit 3 = 0 — Primary font selected and normal display (eight foreground colors)
+           if subfunction 00h of function 10h is called with BX = 0712h
+           Bit 3 = 1 — Secondary font selected and normal display (eight foreground colors)
+           else,
+           Bit 3 = 1 — Secondary font selected and intensity display (16 foreground colors)
+ 5) The default setting by the BIOS loads a font into Block 0 used for both the primary and secondary
+    fonts (256 displayable characters).
+ 6) The font loading by subfunction 00h requires caution. Since the controller is not reprogrammed,
+    abnormal character display may occur. For example:
+       a) If a font table is loaded to override the font in a block, a double image may result (especially
+          when the loaded font size is smaller than the one previously displayed). In this instance, the
+          application should use subfunction 12h.",C2-22,577,26-appendix-c2-vga-bios.pdf,22
+C2,5.35,11,AL,03,Select Block Specifier,Select Block Specifier,"AH = 11h
+AL = 03h (subfunction)
+BL = Selection of character generator blocks",None,"1)    The definition of the value in register BL as follows:
+Bits               Font Blocks
+4, 1, 0            Primary Font Block (00h–07h)
+5, 3, 2            Secondary Font Block (00h–07h)
+2) For EGA-compatible operation, bits 1:0 are used for the primary font; bits 3:2 for the secondary font.
+3) To retain eight consistent colors during 512-character display, subfunction 00h of function 10h must
+   be called first with the following setting:
+          AX = 1000h, BX = 0712h",C2-23,578,26-appendix-c2-vga-bios.pdf,23
+C2,5.36,11,AL,04,Load 8 × 16 ROM Font,Load 8 × 16 ROM Text Font,"AH = 11h
+AL = 04h (subfunction)
+BL = Block to load (00h–07h)",None,"1)     This function is only available for Text modes.
+2) The character height is 16 bytes, but the height of the display cell is the same as the default setting.
+3) In VGA, the character font is loaded into RAM Map 2 (0 base), which can contain up to eight fonts
+   and is available for the Character Generator only. Consequently, the block value specified in register
+   BL is in the range of 00h (default) to 07h.
+4) Two out of eight character fonts can be used at any time. This provides 512 simultaneously display-
+   able characters, instead of 256 characters. The way to display two different fonts at one time can be
+   accomplished by:
+       a) Load fonts into desired blocks.
+       b) Subfunction 03h (Select Block Specifier) of function 11h is called to select two out of eight dif-
+          ferent font blocks; one for the primary font, the other for the secondary font.
+       c) Bit 3 of the attribute byte serves as the Font Block Selector and foreground intensity for the char-
+          acter.
+           Bit 3 = 0 — Primary font selected and normal display (eight foreground colors).
+           if subfunction 00h of function 10h is called with BX = 0712h
+           Bit 3 = 1 — Secondary font selected and normal display (eight foreground colors)
+           else,
+           Bit 3 = 1 — Secondary font selected and intensity display (16 foreground colors).
+5) The default setting by the BIOS loads a font into Block 0 used for both the primary and secondary
+   fonts (256 displayable characters).
+6) The font loading by subfunction 00h requires caution. Since the controller is not reprogrammed,
+   abnormal character display may occur. For example:
+       a) If a font table is loaded to override the font in a block, a double image may result (especially
+          when the loaded font size is smaller than the one previously displayed). In this instance, the
+          application should use subfunction 14h.",C2-23,578,26-appendix-c2-vga-bios.pdf,23
+C2,5.37,11,AL,10,Load User Text Font and Reprogram Controller,Load User Text Font and Reprogram Controller,"AH = 11h
+AL = 10h (subfunction)
+BH = Number of bytes per character
+BL = Block to load (00h–07h)
+CX = Number of characters to store
+DX = ASCII character ID of the first character in the font table (ES: BP)
+ES: BP = Point to user-provided font table",None,"1)     This function is only available for Text modes.
+
+ 2) The value in register BH represents the height of each character. The value can be the specified
+    maximum of 32 bytes-per-character in standard VGA specification.
+ 3) In VGA, the character font is loaded into RAM Map 2 (0 base), which can contain up to eight fonts
+    at any time and is available for the Character Generator only. Consequently, the block value speci-
+    fied in register BL is in the range of 00h (default) to 07h.
+ 4) Two out of eight character fonts can be used at any time. This provides 512 simultaneously display-
+    able characters, instead of 256 characters. The way to display two different fonts at one time can be
+    accomplished by:
+     a) Load fonts into desired blocks.
+     b) Subfunction 03h (Select Block Specifier) of function 11h is called to select two out of eight dif-
+        ferent font blocks; one for the primary font, the other for the secondary font.
+     c) Bit 3 of the attribute byte serves as the Font Block Selector and foreground intensity for the char-
+        acter.
+          Bit 3 = 0 — Primary font selected and normal display (eight foreground colors).
+          if subfunction 00h of function 10h is called with BX = 0712h
+          Bit 3 = 1 — Secondary font selected and normal display (eight foreground colors)
+          else,
+          Bit 3 = 1 — Secondary font selected and intensity display (16 foreground colors).
+ 5) The default setting by the BIOS loads a font into Block 0 used for both the primary and secondary
+    fonts (256 displayable characters).
+ 6) Subfunction 10h is almost identical to subfunction 00h, except for the following differences:
+     a) Page 00h must be active.
+     b) Character height (bytes-per-character) is recalculated.
+     c) Number of rows (0 base) are recalculated as:
+        (scanlines-per-screen ÷ Character Height) − 1
+     d) The length of the display buffer is recalculated as:
+        (Total number of rows × Total number of columns) × 2 (1 base)
+     e) The CRTC registers are reprogrammed as follows:
+                  Index    Register Name                                 Change
+
+                  09h      Maximum scanlines                             Character Height − 1
+                  0Ah      Cursor Start                                  Character Height − 2
+                  0Bh      Cursor End                                    Character Height − 1
+                  12h      Vertical Display Enable End
+                  For 350 or 400 scanline modes
+                  (Rows per screen × Character Height) − 1
+                  For 200 scanline modes
+                  (Rows per screen × Character Height) × 2) − 1
+                  14h      Underline LocationCharacter Height − 1
+                           (mode 07h only)
+     f)   It must be called immediately after function 00h call (Set Display Mode) or the result is unpre-
+          dictable.",C2-24,579,26-appendix-c2-vga-bios.pdf,24
+C2,5.38,11,AL,11,Load 8 × 14 ROM Font and Reprogram Controller,Load 8 × 14 ROM Text Font and Reprogram Controller,"AH = 11h
+AL = 11h (subfunction)
+BL = Block to load (00h–07h)","           None
+NOTE:          This is actually an 8 × 16 font.","1)    This function is only available for Text modes.
+2) The character and display cells are both 14-bytes high (scanlines).
+3) In VGA, the character font is loaded into RAM Map 2 (0 base), which can contain up to eight fonts
+   at any time and is available for the Character Generator only. Consequently, the block value speci-
+   fied in register BL is in the range of 00h (default) to 07h.
+4) Two out of eight character fonts can be used at any time. This provides 512 simultaneously display-
+   able characters, instead of 256 characters. The way to display two different fonts at one time can be
+   accomplished by:
+      a) Load fonts into desired blocks.
+      b) Subfunction 03h (Select Block Specifier) of function 11h is called to select two out of eight dif-
+         ferent font blocks; one for the primary font, the other for the secondary font.
+      c) Bit 3 of the attribute byte serves as the Font Block Selector and foreground intensity for the char-
+         acter.
+          Bit 3 = 0 — Primary font selected and normal display (eight foreground colors).
+          if subfunction 00h of function 10h is called with BX = 0712h
+          Bit 3 = 1 — Secondary font selected and normal display (eight foreground colors)
+          else,
+          Bit 3 = 1 — Secondary font selected and intensity display (16 foreground colors).
+5) The default setting by the BIOS loads a font into Block 0 used for both the primary and secondary
+   fonts (256 displayable characters).
+6) Subfunction 11h is almost identical to subfunction 01h, except for the following differences:
+      a) Page 00h must be active.
+      b) Character Height = 14.
+      c) Number of rows (0 base) are recalculated as:
+         (scanlines-per-screen ÷ Character Height) − 1
+      d) The length of the display buffer is recalculated as:
+                 (Total number of rows × Total number of columns) × 2 (1 base)
+
+       e) The CRTC registers are reprogrammed as follows:
+                    Index    Register Name                                 Change
+                    09h      Maximum Scanlines                             13 (0Dh)
+                    0Ah      Cursor Start                                  12 (0Ch)
+                    0Bh      Cursor End                                    13 (0Dh)
+                    12h      Vertical Display Enable End                   (Rows per screen × 14) − 1
+                    14h      Underline Location                            13 (0Dh)
+                             (mode 07h only)
+
+       f)   It must be called immediately after function 00h call (Set Display Mode) or the result is unpre-
+            dictable.",C2-26,581,26-appendix-c2-vga-bios.pdf,26
+C2,5.39,11,AL,12,Load 8 × 8 ROM Font and Reprogram Controller,Load 8 × 8 ROM Text Font and Reprogram Controller,"AH = 11h
+AL = 12h (subfunction)
+BL = Block to load (00h–07h)",None," 1)    This function is only available for Text modes.
+ 2) The height of character and display cell are all 8 bytes (scanlines).
+ 3) In VGA, the character font is loaded into RAM Map 2 (0 base), which can contain up to eight fonts
+    at any time and is available for the Character Generator only. Consequently, the block value speci-
+    fied in register BL is in the range of 00h (default) to 07h.
+ 4) Two out of eight character fonts can be used at any time. This provides 512 simultaneously display-
+    able characters, instead of 256 characters. The way to display two different fonts at one time can be
+    accomplished by:
+       a) Load fonts into desired blocks.
+       b) Subfunction 03h (Select Block Specifier) of function 11h is called to select two out of eight dif-
+          ferent font blocks; one for the primary font, the other for the secondary font.
+       c) Bit 3 of the attribute byte serves as the Font Block Selector and foreground intensity for the char-
+          acter.
+                Bit 3 = 0 — Primary font selected and normal display (eight foreground colors).
+                if subfunction 00h of function 10h is called with BX = 0712h
+                Bit 3 = 1 — Secondary font selected and normal display (eight foreground colors)
+                else,
+                Bit 3 = 1 — Secondary font selected and intensity display (16 foreground colors).
+ 5) The default setting by the BIOS loads a font into Block 0 used for both the primary and secondary
+    fonts (256 displayable characters).
+
+6) Subfunction 12h is almost identical to subfunction 02h, except for the following differences:
+      a) Page 00h must be active.
+      b) Character Height = 8.
+      c) Number of rows (0 base) are recalculated as
+         (Scanlines per screen ÷ Character Height) − 1
+      d) The length of display buffer is recalculated as:
+         (Total number of rows × Total number of columns) × 2 (1 base)
+      e) The CRTC registers are reprogrammed as follows:
+                   Index    Register Name                                  Change
+                   09h      Maximum Scanlines                              7 (07h)
+                   0Ah      Cursor Start                                   6 (06h)
+                   0Bh      Cursor End                                     7 (07h)
+                   12h      Vertical Display Enable End                    (Rows per screen × 8) − 1
+                   14h      Underline Location                             7 (07h)
+                            (mode 07h only)
+      f)   It must be called immediately after function 00h call (Set Display Mode). Otherwise, the result
+           is unpredictable.",C2-27,582,26-appendix-c2-vga-bios.pdf,27
+C2,5.40,11,AL,14,Load 8 × 16 ROM Font and Reprogram Controller,Load 8 × 16 ROM Text Font and Reprogram Controller,"AH = 11h
+AL = 14h (subfunction)
+BL = Block to load (00h–07h)",None,"1)    This function is only available for Text modes.
+2) The height of character and display cells are all 16 bytes (scanlines).
+3) In VGA, the character font is loaded into RAM Map 2 (0 base), which can contain up to eight fonts
+   at any time and is available for the Character Generator only. Consequently, the block value speci-
+   fied in register BL is in the range of 00h (default) to 07h.
+4) Two out of eight character fonts can be used at any time. This provides 512 simultaneously display-
+   able characters, instead of 256 characters. The way to display two different fonts at one time can be
+   accomplished by the following:
+      a) Load fonts into desired blocks.
+      b) Subfunction 03h (Select Block Specifier) of function 11h is called to select two out of eight dif-
+         ferent font blocks; one for the primary font, the other for the secondary font.
+      c) Bit 3 of the attribute byte serves as the Font Block Selector and foreground intensity for the char-
+         acter.
+               Bit 3 = 0 – Primary font selected and normal display (eight foreground colors).
+
+                If subfunction 00h of function 10h is called with BX = 0712h
+                Bit 3 = 1 — Secondary font selected and normal display (eight foreground colors)
+                else,
+                Bit 3 = 1 — Secondary font selected and intensity display (16 foreground colors).
+ 5) The default setting by the BIOS loads a font into Block 0 used for both primary font and secondary
+    font (256 displayable characters).
+ 6) Subfunction 14h is almost identical to subfunction 04h, except for the following differences:
+       a) Page 00h must be active.
+       b) Character Height = 16.
+       c) Number of Rows (0 base) are recalculated as:
+          (Scanlines per screen ÷ Character Height) − 1
+       d) The length of display buffer is recalculated as:
+          (Total number of rows × Total number of columns) × 2 (1 base)
+       e) The CRTC registers are reprogrammed as follows:
+                    Index    Register Name                                Change
+                    09h      Maximum Scanlines                            15 (0Fh)
+                    0Ah      Cursor Start                                 14 (0Eh)
+                    0Bh      Cursor End                                   15 (0Fh)
+                    12h      Vertical Display Enable End                  (Rows per screen × 16) − 1
+                    14h      Underline Location                           15 (0Fh)
+                                                                          (mode 07h only)
+       f)   It must be called immediately after function 00h call (Set Display Mode) or the result is unpre-
+            dictable.",C2-28,583,26-appendix-c2-vga-bios.pdf,28
+C2,5.41,11,AL,20,Set Pointer of User’s Graphics Font Table to Interrupt 1Fh,Set Pointer of User’s Graphics Font Table to Interrupt 1Fh,"AH = 11h
+AL = 20h (subfunction)
+ES: BP = Point to user’s graphics font table",None,"1)    The value in this Interrupt Vector serves as a pointer that points to the Graphics font for character
+      codes (80h–FFh) in modes 04h, 05h, and 06h.
+2) In the CGA adapter, the planar BIOS only provides 128 character codes (00h–7Fh). The user can
+   supply the other half of the character codes (80h–FFh), or use GRAFTABL in DOS to load these
+   character codes.
+3) This function must be called immediately after Set Display Mode.",C2-29,584,26-appendix-c2-vga-bios.pdf,29
+C2,5.42,11,AL,21,Set Pointer of User’s Graphics Font Table to Interrupt 43h,Set Pointer of User’s Graphics Font Table to Interrupt 43h,"AH = 11h
+AL = 21h (subfunction)
+BL = Character rows specifier
+       00h = Value in register DL (the number of displayable rows specified by user)
+       01h = 14 (0Eh) character rows
+       02h = 25 (19h) character rows
+       03h = 43 (2Bh) character rows
+CX = Bytes per character
+DL = Number of character rows (if register BL = 00h)
+ES: BP = Point to user’s graphics font table",None,"1)    The value in this interrupt vector serves as a pointer that points to the Graphics font for character
+      codes (00h–7Fh) in modes 04h, 05h, and 06h. In all other Graphics modes, the vector also man-
+      ages the Graphics font for character codes (00h–FFh).
+2) Only call this function immediately after Set Display Mode.
+3) The portion of character rows above displayable rows is not displayed unless it is scrolled up.
+4) The overlapping screen may occur on display modes that use all display memory addresses, such
+   as mode 13h.",C2-30,585,26-appendix-c2-vga-bios.pdf,30
+C2,5.43,11,AL,22,Set Pointer of ROM 8 × 14 Graphics Font Table to Interrupt 43h,Set Pointer of 8 × 14 ROM Graphics Font Table to Interrupt 43h,"AH = 11h
+AL = 22h (subfunction)
+BL = The specifier of character rows on screen
+       00h = Value in register DL (the number of displayable rows specified by user)
+       01h = 14 (0Eh) character rows
+       02h = 25 (19h) character rows
+       03h = 43 (2Bh) character rows
+DL = Number of character rows to display (if register BL = 00h)","           None
+NOTE:          This is actually an 8 × 16 font.","1)    The value in this interrupt vector serves as a pointer that points to the Graphics font for Character
+      Codes (00h–7Fh) in Modes 04h, 05h, and 06h. In all other Graphics modes, the vector also man-
+      ages the Graphics font for character codes (00h–FFh).
+2) Only call this function immediately after setting Display Mode.
+3) The portion of character rows above displayable rows are be displayed unless it is scrolled up.
+4) The overlapping screen can occur on display modes that use all Display Memory addresses, such
+   as mode 13h.",C2-30,585,26-appendix-c2-vga-bios.pdf,30
+C2,5.44,11,AL,23,Set Pointer of ROM 8 × 8 Graphics Font Table to Interrupt 43h,Set Pointer of 8 × 8 ROM Graphics Font Table to Interrupt 43h,"AH = 11h
+AL = 23h (subfunction)
+BL = Specifier of character rows on screen
+       00h = Value in register DL (the number of displayable rows specified by user)
+       01h = 14 (0Eh) character rows
+       02h = 25 (19h) character rows
+       03h = 43 (2Bh) character rows
+DL = Number of character rows to display (if register BL = 00h)",None,"1)    The value in this interrupt vector serves as a pointer that points to the Graphics font for character
+      codes (00h–7Fh) in modes 04h, 05h, and 06h. In all other Graphics modes, the vector also man-
+      ages the Graphics font for character codes (00h–FFh).
+2) Only call this function immediately after setting Display Mode.
+3) The portion of character rows above displayable rows are not displayed unless it is scrolled up.
+4) The overlapping screen can occur on display modes that use all Display Memory addresses, such
+   as mode 13h.",C2-31,586,26-appendix-c2-vga-bios.pdf,31
+C2,5.45,11,AL,24,Set Pointer of ROM 8 × 16 Graphics Font Table to Interrupt 43h,Set Pointer of 8 × 16 ROM Graphics Font Table to Interrupt 43h,"AH = 11h
+AL = 24h (subfunction)
+BL = Specifier of character rows on screen
+       00h = Value in register DL (the number of displayable rows specified by user)
+       01h = 14 (0Eh) character rows
+       02h = 25 (19h) character rows
+       03h = 43 (2Bh) character rows
+DL = Number of character rows to display (if register BL = 00h)",None,"1)    The value in this interrupt vector serves as a pointer that points to the Graphics font for character
+      codes (00h–7Fh) in modes 04h, 05h, and 06h. In all other Graphics modes, the vector also man-
+      ages the Graphics font for character codes (00h–FFh).
+2) Only call this function immediately after setting Display Mode.
+3) The portion of character rows above displayable rows are not displayed unless it is scrolled up.
+4) The overlapping screen can occur on display modes that use all Display Memory addresses, such
+   as mode 13h.",C2-31,586,26-appendix-c2-vga-bios.pdf,31
+C2,5.46,11,AL,30,Get Pointer Information of Fonts,Get Font Information,"AH = 11h
+AL = 30h (subfunction)
+Bh = Pointer information of fonts
+     00h – Current Font Pointer stored in Interrupt Vector 1Fh
+     01h – Current Font Pointer stored in Interrupt Vector 43h
+     02h – Font Pointer of ROM 8 × 14 Font Table
+     03h – Font Pointer of ROM 8 × 8 Font Table (Character Codes 00h–7Fh)
+     04h – Font Pointer of ROM 8 × 8 Font Table (Character Codes 80h–FFh)
+     05h – Font Pointer of ROM 8 × 16 Alternate Font Table
+     06h – Font Pointer of ROM 8 × 16 Font Table
+     07h – Font Pointer of ROM 9 × 16 Alternate Font Table","CX = Current character height (Bytes per Character)
+DL = Number of rows of current display mode (0 base)
+ES: BP = Pointer information of desired font",,C2-32,587,26-appendix-c2-vga-bios.pdf,32
+C2,5.47,12,AL,10,Get Current Display Configuration,Get Configuration Information,"AH = 12h
+BL = 10h (subfunction)","BH = 00h – Color Mode (3Dx)
+       01h – Monochrome Mode (3Bx)
+BL = Display Memory Size
+       00h = 64 Kbytes
+       01h = 128 Kbytes
+       02h = 192 Kbytes
+       03h = 256 Kbytes
+
+CH = Feature Bits          Feature Control Output          Input Status Register 0 – (3C2h)
+                           Bit Setting
+         0                     0                           Bit 5
+         1                     0                           Bit 6
+         2                     1                           Bit 5
+         3                     1                           Bit 6
+        4–7                Reserved
+
+CL = Switch Settings       Description
+Bit 0                      Configuration Switch-1
+Bit 1                      Configuration Switch-2
+Bit 2                      Configuration Switch-3
+Bit 3                      Configuration Switch-4
+Bits 4–7                   Reserved",,C2-32,587,26-appendix-c2-vga-bios.pdf,32
+C2,5.48,12,AL,20,Alternate PrintScreen Handler,Select Alternate PrintScreen Routine,"AH = 12h
+BL = 20h (Subfunction)",None,"1)    This function call replaces the original PrintScreen Interrupt Handler (Interrupt 05h) to support the
+      modes whose displayable rows on screen are over 25 rows.",C2-33,588,26-appendix-c2-vga-bios.pdf,33
+C2,5.49,12,AL,30,Select Scanlines for Text Modes,Select Scanlines (Alphanumeric Mode),"AH = 12h
+BL = 30h (Subfunction)
+AL = Specifier of scanlines
+       00h = 200 scanlines
+       01h = 350 scanlines
+       02h = 400 scanlines",AL = 12h (function supported)," 1)    The selected scanlines take effect on next mode setting.
+
+2) Mode 07h only supports 350/400 scanlines. Modes 00h – 03h support 200, 350, 400 scanlines,
+   respectively.
+3) 200 scanlines modes are double-scanned to 400 scanlines.",C2-33,588,26-appendix-c2-vga-bios.pdf,33
+C2,5.50,12,AL,31,Enable/Disable Default Palette Loading,Enable/Disable Default Palette Loading,"AH = 12h
+BL = 31h (subfunction)
+AL = 00h – Enable default palette loading
+       01h – Disable default palette loading",AL = 12h (function supported),"1)    This function takes effect on next mode setting.
+2) All Internal/External Palette registers are affected.",C2-34,589,26-appendix-c2-vga-bios.pdf,34
+C2,5.51,12,AL,32,Enable/Disable Display,Enable/Disable display,"AH = 12h
+BL = 32h (subfunction)
+AL = 00h – Enable Display
+       01h – Disable Display",AL = 12h (function supported),1)    Display subsystem does not respond to any I/O or display memory addressing.,C2-34,589,26-appendix-c2-vga-bios.pdf,34
+C2,5.52,12,AL,33,Enable/Disable Summing-to-Grayshades,Enable/Disable Grayscale Summing,"AH = 12h
+BL = 33h (subfunction)
+AL = 00h – Enable summing-to-grayshades
+     01h – Disable summing-to-grayshades",AL = 12h (function supported),1)    This function takes effect on a subsequent mode setting or internal/external palettes setting.,C2-34,589,26-appendix-c2-vga-bios.pdf,34
+C2,5.53,12,AL,34,Enable/Disable Cursor Emulation,Enable/Disable Cursor Emulation,"AH = 12h
+BL = 34h (subfunction)
+AL = 00h – Enable cursor emulation
+       01h – Disable cursor emulation",AL = 12h (function supported),"1)    This function takes effect on a subsequent mode setting or Function 01h call (set cursor type).
+2) Bit 0 of Address [40:87] Emulation Flag is affected.",C2-35,590,26-appendix-c2-vga-bios.pdf,35
+C2,5.54,12,AL,35,Switch Display,Switch Active Display,"AH = 12h
+BL = 35h (subfunction)
+AL = 00h – Initial display adapter turned off
+     (ES:DX must point to a 128-byte buffer for switching state save area)
+       01h – System board display turned on
+       02h – Active display turned off (ES:DX must point to a buffer for switching state save
+       area)
+       03h – Inactive display turned on (ES:DX must point to a buffer which saves switching
+       state previously)
+ES:DX = Buffer for switching state (valid when AL = 00h, 02h, or 03h)",AL = 12h (function supported),"1)    There are several requirements that must be met before using this function:
+      a) Two display subsystems coexisting: system board display and display adapter.
+      b) The usage of display resources conflicts between two display systems.
+      c) Display adapter is primary display; system board is secondary display.
+      d) This function must be supported by system board display and display adapter.
+2) If the first time switching from display adapter to system board display:
+               Call the function with register AL = 00h
+               Call the function with register AL = 01h
+               else,
+               Call the function with register AL = 02h
+               Call the function with register AL = 03h",C2-35,590,26-appendix-c2-vga-bios.pdf,35
+C2,5.55,12,AL,36,Enable/Disable Screen Display,Enable/Disable Screen Refresh,"AH = 12h
+BL = 36h (subfunction)
+AL = 00h – Enable screen display
+       01h – Disable screen display",AL = 12h (function supported),1)    This function can be used for fast display memory updating without losing synchronization.,C2-36,591,26-appendix-c2-vga-bios.pdf,36
+C2,5.56,13,,,Write Teletype String,Write String in Teletype,"AH = 13h
+AL = Write function specifier
+       00h – Write character string without updating cursor (BL = Attribute)
+       01h – Write character string with updating cursor (BL = Attribute)
+       02h – Write character/attribute string without updating cursor
+       03h – Write character/attribute string with updating cursor
+BH = Display page (0 base)
+BL = Attribute (valid when AL = 00h or 01h)
+CX = String length
+DH = Start Y coordinate of string displayed on screen
+DL = Start X coordinate of string displayed on screen
+ES: BP = Start address of string (in Segment: Offset Format)",None,"1)    Control Characters (such as, LF, CR, Backspace, and BELL) are recognized. (ASCII codes: LF =
+      0Ah, CR = 0Dh, Backspace = 08h, BELL = 07h).
+2) String can be written to any pages regardless of active state.
+3) Line wrapping and screen scrolling are supported. Screen scrolling is only supported on active
+   page.
+4) if bit 7 of the BL register is set in graphics modes, the color value in the register is XOR’ed with the
+   contents of display memory.",C2-36,591,26-appendix-c2-vga-bios.pdf,36
+C2,5.57,1A,AL,00,Get Display Combination Code (DCC),Get Display Combination Code,"AH = 1Ah
+AL = 00h (subfunction)","If function supported:
+AL = 1Ah
+BH = Alternate display code
+BL = Active display code","1)     The index of current DCC entry in DCC table is stored in address [40:8A].
+2) Display Combination code definition:
+           Code             Definition
+           00h              No Display
+           01h              Monochrome Display Adapter (MDA)
+           02h              Color Display Adapter (CGA)
+           03h              Reserved
+           04h              EGA with Color Monitor (EGA)
+           05h              EGA with Monochrome Monitor (MEGA)
+           06h              Professional Graphics Adapter with Color Display (PGA)
+           07h              Video Graphics Array with Analog Monochrome Monitor (MVGA)
+           08h              Video Graphics Array with Analog Color Monitor (VGA)",C2-36,591,26-appendix-c2-vga-bios.pdf,36
+C2,5.58,1A,AL,01,Set Display Combination Code (DCC),Set Display Combination Code,"AH = 1Ah
+AL = 01h (subfunction)
+BH = Alternate display code
+BL = Active display code","If function supported:
+AL = 1Ah","1)     Display Combination code definition:
+           Code             Definition
+           00h              No Display
+           01h              Monochrome Display Adapter (MDA)
+           02h              Color Display Adapter (CGA)
+           03h              Reserved
+           04h              EGA with Color Monitor (EGA)
+           05h              EGA with Monochrome Monitor (MEGA)
+           06h              Professional Graphics Adapter with Color Display (PGA)
+           07h              Video Graphics Array with Analog Monochrome Monitor (MVGA)
+           08h              Video Graphics Array with Analog Color Monitor (VGA)
+
+2) User is responsible for providing correct DCC. There is no physical checking of the device.",C2-37,592,26-appendix-c2-vga-bios.pdf,37
+C2,5.59,1B,,,Collection of Display Information,Get Functionality/State Information,"AH = 1Bh
+BX = 00h
+ES: DI = Pointer points to 128-byte buffer","If function supported
+AL = 1Bh","1)    Display information in 128-byte buffer:
+           Offset      Size          Definition
+           00h         2 words       Pointer points to collection of static functionality information
+           04h         Byte          Current Display Mode
+           05h         Word          Number of columns (1 base)
+           07h         Word          Refresh Buffer Length (unit: byte)
+           09h         Word          The starting address of Refresh buffer
+                                     (Offset value relates to start of display memory; default = 0000h)
+           0Bh         8 words       Cursor Position for each page (maximum eight pages supported)
+           1Bh         Word          Current Cursor Type
+                                     (High byte = start scanline; Low byte = end scanline)
+           1Dh         Byte          Active Display Page
+           1Eh         Word          Base Port Address of CRT Controller (CRTC)
+                                     (Monochrome = 3Bxh, Color = 3Dxh)
+           20h         Byte          Current setting of 3B8h or 3D8h (Mode Control register)
+           21h         Byte          Current setting of 3B9h or 3D9h
+           22h         Byte          Number of rows (1 base)
+           23h         Word          Character height (1 base; unit: scanline)
+           25h         Byte          Active Display Code
+           26h         Byte          Alternate Display Code
+           27h         Word          Number of displayable colors (1 base; monochrome = 0000h)
+           29h         Byte          Number of Pages (1 base)
+           2Ah         Byte          Specifier of vertical resolution
+                                     00h = 200 scanlines
+                                     01h = 350 scanlines
+                                     02h = 400 scanlines
+                                     03h = 480 scanlines
+                                     04h–FFh = Reserved
+           2Bh         Byte          Primary Font Block (00h–07h)
+           2Ch         Byte          Secondary Font Block (00h–07h)
+           2Dh         Byte          Flags of Display State:
+                                     Bit        Definition
+                                     7:6        Reserved
+                                     5          0 = Background intensity
+
+                                                1 = Blinking (Default)
+                                     4          0 = Cursor Emulation Disable
+                                                1 = Cursor Emulation Enable
+                                     3          0 = Default Palette Loading Enable
+                                                1 = Default Palette Loading Disable
+                                     2          0 = Color Monitor Attached
+                                                1 = Monochrome Monitor Attached
+                                     1          0 = Summing-to-grayshades Disable
+                                                1 = Summing-to-grayshades Enable
+                                     0          1 = All Modes are active on all displays
+         2E–30h       Reserved
+         31h          Byte           Specifier of total display RAM
+                                     00h = 64 Kbytes
+                                     01h = 128 Kbytes
+                                     02h = 192 Kbytes
+                                     03h = 256 Kbytes
+                                     04h–FFh = Reserved
+         32h          Byte           Save pointer state information:
+                                     Bit        Definition
+                                     7:6        Reserved
+                                     5          1 = Extension of Display Combination Code Active
+                                     4          1 = Palette Override Active
+                                     3          1 = Graphics Font Override Active
+                                     2          1 = Alpha Font Override Active
+                                     1          1 = Dynamic Save Area Active
+                                     0          1 = 512-character Set Active
+         33–3Fh       Reserved
+
+ 2) Collection of static functionality information:
+         Offset       Size           Definition
+         00h          Byte           Available display modes if bit set:
+                                     Bit       Display Mode
+                                     0         00h
+                                     1         01h
+                                     2         02h
+                                     3         03h
+                                     4         04h
+                                     5         05h
+                                     6         06h
+                                     7         07h
+         01h          Byte           Available display modes if bit set:
+                                     Bit       Display Mode
+                                     0         08h
+                                     1         09h
+                                     2         0Ah
+                                     3         0Bh
+
+                                4         0Ch
+                                5         0Dh
+                                6         0Eh
+                                7         0Fh
+          00h      Byte         Available display modes if bit set:
+                                Bit       Display Mode
+                                0         10h
+                                1         11h
+                                2         12h
+                                3         13h
+                                4–7       Reserved
+          03–06h   Reserved
+          07h      Byte         Number of scanlines available in text modes:
+                                (subfunction 30h, function 12h)
+                                Bit       Scanlines (if Bit = 1)
+                                0         200
+                                1         350
+                                2         400
+                                3–7       Reserved
+          08h      Byte         Number of active character blocks available in text modes
+          09h      Byte         Maximum number of character blocks available in text modes
+          0Ah      Byte         Supported functions (No. 1):
+                                Bit       Function (if Bit = 1)
+                                0         All Modes on All Displays
+                                1         Summing to grayshades
+                                2         Character fonts Loading
+                                3         Default Palette Loading
+                                4         Cursor Emulation
+                                5         EGA Palettes (Internal Palettes)
+                                6         Color Palettes (External Palettes/RAMDAC)
+                                7         Color Paging
+          0Bh      Byte         Supported functions (No. 2):
+                                Bit       Function (if Bit = 1)
+                                0         Reserved
+                                1         Save/Restore Display State
+                                2         Background Intensity/Blinking Control
+                                3         Set Display Combination Code
+                                4–7       Reserved
+          0C–0Dh   Reserved
+          0Eh      Save Pointer functions:
+                                 Bit       Function (if Bit = 1)
+                                 0         512-character Set
+                                 1         Dynamic Save Area
+                                 2         Alpha Font Override
+                                 3         Graphics Font Override
+                                 4         Palette Override
+                                 5         Extension of Display Combination Code
+                                 6–7       Reserved
+          0Fh      Reserved",C2-38,593,26-appendix-c2-vga-bios.pdf,38
+C2,5.60,1C,AL,00,Get Buffer Size for Display State,Get Buffer Size for Display State,"AH = 1Ch
+AL = 00h (subfunction)
+CX = Requested Display State:
+       Bit     Display State
+       0       Hardware State
+       1       BIOS Data Area
+       2       Color registers (External Palettes/RAMDAC)
+       3–15    Reserved","If function supported
+AL = 1Ch
+BX = Blocks/Buffer (Unit: 64 byte/block)","1)    This function reports the sufficient size of buffer to save display state. Call this subfunction first to
+      guarantee subfunction 01h and 02h are performed successfully.",C2-41,596,26-appendix-c2-vga-bios.pdf,41
+C2,5.61,1C,AL,01,Saving Display State,Save Display State,"AH = 1Ch
+AL = 01h (subfunction)
+CX = Requested Display States:
+       Bit     Display States
+       0       Hardware State
+       1       BIOS Data Area
+       2       Color registers (External Palettes/RAMDAC)
+       3–15    Reserved
+       ES: BX = Pointer points to buffer (Segment: Offset format)","If function supported:
+AL = 1Ch
+ES: BX = State information saved in user-supplied buffer",,C2-41,596,26-appendix-c2-vga-bios.pdf,41
+C2,5.62,1C,AL,02,Restore Display State,Restore Display State,"AH = 1Ch
+AL = 02h (subfunction)
+CX = Requested Display States:
+       Bit     Display States
+       0       Hardware State
+       1       BIOS Data Area
+       2       Color registers (External Palettes/RAMDAC)
+       3–15    Reserved
+       ES: BX = Pointer points to previous saved buffer (Segment: Offset format)","If function supported:
+AL = 1Ch",,C2-42,597,26-appendix-c2-vga-bios.pdf,42
+C3,2.2,12,BL,80,Inquire VGA Type,Inquire VGA Type,"         AH=    12h
+BL=    80h","         AX=    Controller type
+       0=      No extended alternate select support
+       1=      Reserved
+       2=      CL-GD510/520
+       3=      CL-GD610/620
+       4=      CL-GD5320
+       5=      CL-GD6410
+       6=      CL-GD5410
+       7=      CL-GD6420
+       8=      CL-GD6412
+       10h = CL-GD5401
+       11h = CL-GD5402
+       12h = CL-GD5420
+       13h = CL-GD5422
+       14h = CL-GD5424
+       15h = CL-GD5426
+       16h = CL-GD5420r1
+       17h = CL-GD5402r1
+       18h = CL-GD5428
+       19h = CL-GD5429
+       20h = CL-GD6205
+       21h = CL-GD6215
+       22h = CL-GD6225
+       23h = CL-GD6235
+       24h = CL-GD6245
+       31h = CL-GD5434
+       32h = CL-GD5430
+       33h = CL-GD5434 Rev. E and F
+       35h = CL-GD5440
+       36h = CL-GD5436
+       39h = CL-GD5446
+       3Ah = CL-GD5480
+       40h = CL-GD6440
+       41h = CL-GD7542
+       50h = CL-GD5452
+
+BL =   Silicon revision number
+0–7Fh= Silicon revision
+80h = Silicon revision number not available","This function provides a mechanism for software to determine the type of Cirrus Logic VGA
+controller, silicon revision number, and corresponding hardware capabilities. BIOS versions
+that do not support this family of function will preserve the input value in AL register. The VGA
+types of particular importance to the CL-GD5480 are in bold type.",C3-3,612,27-appendix-c3-bios-extensions.pdf,3
+C3,2.3,12,BL,81,Inquire BIOS Version Number,Inquire BIOS Version Number,"           AH =    12h
+BL =    81h","                        AH =    Major BIOS version number
+             AL =    Minor BIOS version number
+
+Example:     If BIOS version is 1.02, then AH is 01 and AL is 02.",This function provides a mechanism for software to determine the BIOS version number.,C3-4,613,27-appendix-c3-bios-extensions.pdf,4
+C3,2.4,12,BL,82,Inquire Cirrus Logic Design Revision Code,Inquire Design Revision Code,"           AH =    12h
+BL =    82h",AL =    Chip revision,"This function provides a mechanism for software to determine the revision of Cirrus Logic sil-
+icon.",C3-4,613,27-appendix-c3-bios-extensions.pdf,4
+C3,2.5,12,BL,85,Return Installed Memory,Return Installed Memory,"           AH =    12h
+BL =    85h",AL =    Amount of frame buffer memory present in 64K units.,The function returns the amount of frame buffer memory present in 64K units.,C3-4,613,27-appendix-c3-bios-extensions.pdf,4
+C3,2.6,12,BL,9A,Inquire User Options,Inquire User Options,"           AH =    12h
+BL =    9Ah","           AX =    Contains the following options
+        Bits 13:0 = Reserved
+        Bit 14 =     Vertical montype 640 × 480 frequency (VGA refresh)
+        Bit 15 =     Reserved
+BX =    Reserved
+CX =    Contains the following options
+        Bit 0 =      Reserved
+        Bits 3:1 = 1280 × 1024 vertical frequency
+        Bits 7:4 = Maximum Vertical Resolution
+        Bits 11:8 = 800 × 600 vertical frequency
+        Bits 15:12 = 1024 × 768 vertical frequency
+DX =    Contains the following options
+        Bit 15:14 = 1152 × 864 vertical frequency
+        Bits 13:12 = 1600 × 1200 vertical frequency","This function returns the current status of user options. The values of the vertical frequencies
+and maximum vertical resolution correspond to the values defines as input for functions A4h,
+Set Monitor Type (Vertical).",C3-4,613,27-appendix-c3-bios-extensions.pdf,4
+C3,2.7,12,BL,A0,Query Display Mode Availability,Query Display Mode Availability,"         AH=    12h
+AL=    Display mode number (0–7fh)
+BL=    A0h","         AH=    Bit 0
+       0=      Display mode not supported
+       1=      Display mode supported
+
+DS:SI: Pointer to standard display parameters or FFFF:FFFF if
+       standard parameters undefined for this mode
+ES:DI: Pointer to supplemental display parameters or FFFF:FFFF
+       if supplemental parameters undefined for this mode
+
+BX=    Offset to BIOS subroutine that ‘fix up’ the parameters
+       pointed to by DS:SI. This routine requires ES:DI pointers
+       to the proper supplemental display parameters.",,C3-5,614,27-appendix-c3-bios-extensions.pdf,5
+C3,2.8,12,BL,A1,Read Monitor ID/Type,Read Monitor Type and ID,"         AH =   12h
+BL =   A1h     Read monitor ID and type from 15-pin connector","         BH = Monitor ID
+0Dh = IBM 8503 or equivalent
+0Eh = IBM 8512/8513 or equivalent
+0Fh = No monitor
+00 thru 0C = Reserved
+
+BL =   Monitor gender
+00 =   Color display
+01 =   Grayscale display
+02 =   No display","This function uses the analog sense circuitry to detect the type of monitor attached. The digital
+Monitor ID pins are not used to read the monitor type. The Monitor ID returned in BH is deter-
+mined by the monitor type sensed (color, monochrome, or none) and may not correspond to
+the actual digital Monitor ID of the current monitor. This function is used as a diagnostic func-
+tion to test the monitor sense occurring during POST. The capabilities (refresh rates sup-
+ported) of the monitor are determined by the parameters passed to function A4h, Set Monitor
+Type (Vertical).",C3-5,614,27-appendix-c3-bios-extensions.pdf,5
+C3,2.9,12,BL,A4,Set Monitor Type,Set Monitor Type,"        AH = 012h
+BL = 0A4h
+AL[3:0] = Maximum Vertical Resolution
+000h = 480 scanlines
+001h = 600 scanlines
+002h = 768 scanlines
+003h = 1024 scanlines
+004h = 1200 scanlines
+005h–00Fh = Reserved
+AL[4] = 640 × 480 frequency
+0h = 60 Hz
+1h = High Refresh: Refer to subfunction AEh to select 72 or 75 Hz
+AL[7:5] = Reserved
+BH[3:0] = 800 × 600 frequency
+000h = 56 Hz
+001h = 60 Hz
+002h = 72 Hz
+003h = 75 Hz
+004h = 85 Hz
+005h = 100 Hz
+006h–00Fh = Reserved
+BH[7:4] = 1024 × 768 frequency
+000h = 43i Hz
+001h = 60 Hz
+002h = 70 Hz
+003h = 72 Hz
+004h = 75 Hz
+005h = 85 Hz
+006h = 100 Hz
+007h–00Fh = Reserved
+CH[1:0] = 1152 × 864 frequency
+00h = 70 Hz
+01h = 75Hz
+02h = 85 Hz
+03h = 100 Hz
+CH[3:2] = 1600 × 1200 frequency
+
+ 00h = 48i Hz
+ 01h = 60 Hz
+ 02h-03h = Reserved
+ CH[7:4] = 1280 × 1024 frequency
+ 000h = 43i Hz
+ 001h = 60 Hz
+ 002h = 71.2 Hz
+ 003h = 75 Hz
+ 004h = 85 Hz
+ 005 = 100 Hz
+ 006h–00Fh = Reserved
+ CL = Reserved
+ DX = Reserved",,"This function sets the monitor type in terms of vertical timings. The monitor type information is
+used by the BIOS to determine which frequency to use when selecting an extended mode. It
+is also used (in conjunction with the amount of display memory available) to determine what
+extended modes are available. The monitor type can be read back using function 9A.
+To maintain compatibility with previous Cirrus Logic BIOS releases, obsolete frequencies were
+not removed from this function. The appearance of any frequency in the description of this
+BIOS call is no guarantee that any given BIOS actually supports that frequency. In general,
+the trend is toward supporting higher frequencies and deleting support of lower frequencies.
+NOTE:      Calls to the obsolete functions 0A2h (Set Monitor Type – Horizontal) and 0A3h (Set Refresh
+           Type) is converted into this call.",C3-6,615,27-appendix-c3-bios-extensions.pdf,6
+C3,2.10,12,BL,AE,Get High Refresh,Get High Refresh,"         AH = 012h
+BL = 0AEh","   AL = Bit 0 indicates 640 × 480 high-refresh rate
+0 = 72 Hz
+1 = 75 Hz
+2 = 85 Hz
+3 = 100 Hz",This function returns the vertical refresh rate of the 640 × 480 high refresh modes.,C3-7,616,27-appendix-c3-bios-extensions.pdf,7
+C3,2.11,12,BL,AF,Set High Refresh,Set High Refresh,"         AH = 012h
+BL = 0AFh
+AL = Bit 0 indicates 640 × 480 high refresh rate
+     0 = 72 Hz
+     1 = 75 Hz
+     2 = 85 Hz
+     3 = 100 Hz",,"This function sets the vertical refresh rate of the 640 × 480 high-refresh modes. The applica-
+tion must call this function after calling Set Monitor Type (Subfunction A4h), specifying 640 ×
+480 high-refresh mode.",C3-7,616,27-appendix-c3-bios-extensions.pdf,7
+C3,2.12,12,BL,A5,Process Generic Fixup Table,Generic Fixup,"        AH = 012h
+BL = 0A5h
+AL = 1",Nothing,"Generally the Generic Fixup Table is processed at the end of each call to Int 10 function 0,
+Setmode. This call is used to immediately process the Generic Fixup Table without needing to
+perform a call to Setmode.
+The Generic Fixup Table is described in the External Functional Specification for the respec-
+tive BIOS.",C3-8,617,27-appendix-c3-bios-extensions.pdf,8
+C3,2.13,12,BL,BC,Return Chip Capabilities,Set Mode Refresh Rate,"        AH = 12h
+BL = BCh
+CX = 0000h","        AX = 1200h       indicates function not supported
+AX = 01xxh       indicates function supported
+BX = xxxxh
+CX = xxxxh
+DL = xxh         refresh offset in table (uses function A0 to get table address;
+                 this is an offset from there to refresh",This function specifies which capabilities the specific device has.,C3-8,617,27-appendix-c3-bios-extensions.pdf,8
+C3,2.14,12,BL,BC,Set Mode Refresh Rate,,"        AH = 12h
+BL = BCh
+CX = vertical resolution (480, 600, 864, 1024, 1200 are valid)
+DX = 0000h (for future expansion)
+BH = refresh rate (0, 56, 60, 70, 72, 75, 85, 100), where 0 indicates interlaced","        BH = refresh rate that was actually set, where 0 indicates interlaced
+BL = 00h: no error
+BL = 01h: error: resolution given is unknown","This function sets the desired vertical refresh rate for the specified resolution. The resolution
+is specified in terms of active scan lines; the vertical refresh rate is specified in terms of frames
+per second. To set the highest available refresh rate for a specified resolution, the application
+may set BH to 255.",C3-8,617,27-appendix-c3-bios-extensions.pdf,8
+C3,2.15,12,BL,BD,Return Mode Refresh Rate,Return Mode Refresh Rate,"       AH = 12h
+BL = BDh
+CX = vertical resolution (480, 600, 864, 1024, 1200 are valid)
+DX = 0000h (for future expansion)","       BH = refresh rate that is actually set, where 0 indicates interlaced
+BL = 00h: no error
+BL = 01h: error: resolution given is unknown","This function returns the current vertical refresh rate for the specified resolution. The resolution
+is specified in terms of active scan lines; the current vertical refresh rate is returned in terms
+of frame per second.",C3-9,618,27-appendix-c3-bios-extensions.pdf,9
+C3,2.16,12,BL,BE,Get All Mode/Refresh Rates,Get All Modes/Refresh Rates,"       AX = 1200h
+BL = BEh
+BH = 01h
+
+       AX = 1200h
+BL = BEh
+BH = 00h
+ds:di = address of table","AX = number of table entries
+
+table filled in","The function returns either the number of table entries (BH = 1) or a table (BH = 0) containing
+all modes/refresh rate combinations that are available with the current BIOS. If the mode can
+be set with the current configuration, a flag is set.
+This function should be called first with BH = 1 to determine the table size. Memory should be
+allocated for the table (an additional entry must be available for the table termination entry)
+and the function called a second time with BH = 0. This time the table is filled in.
+The table structure (in C) is:
+
+struct            mtable           {
+                                   unsigned char mode;/* Cirrus Logic mode number*/
+                                   /* 0xff for end of list */
+
+                              unsigned in vesa;/* VESA mode number */
+                              unsigned int hor;/* horizontal resolution */
+                              unsigned int vert;/* vertical resolution */
+                              unsigned char colours;/* number of colors */
+                              unsigned char refresh;/* refresh rate */
+                              char can_set;/* TRUE if mode/refresh
+                                          can be set under current
+                                          conditions */
+                              };
+                  struct mtable * modes;",C3-9,618,27-appendix-c3-bios-extensions.pdf,9
