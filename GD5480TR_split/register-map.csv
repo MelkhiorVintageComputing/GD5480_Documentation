@@ -1,0 +1,254 @@
+abbreviation,name,io_port,index,mmio_offset,folio,pdf_page,part_file,part_page,table_pdf_page
+ARX,Attribute Controller Index,3C0/3C1h,–,00h/01h,4-69,144,05-chapter-04-vga-core-registers.pdf,69,64
+AR0–ARF,Attribute Controller Palette,3C0/3C1h,0h–0Fh,00h/01h,4-70,145,05-chapter-04-vga-core-registers.pdf,70,64
+AR10,Attribute Controller Mode,3C0/3C1h,10h,00h/01h,4-71,146,05-chapter-04-vga-core-registers.pdf,71,64
+AR11,Overscan (Border) Color,3C0/3C1h,11h,00h/01h,4-73,148,05-chapter-04-vga-core-registers.pdf,73,64
+AR12,Color Plane Enable,3C0/3C1h,12h,00h/01h,4-74,149,05-chapter-04-vga-core-registers.pdf,74,64
+AR13,Pixel Panning,3C0/3C1h,13h,00h/01h,4-75,150,05-chapter-04-vga-core-registers.pdf,75,64
+AR14,Color Select,3C0/3C1h,14h,00h/01h,4-76,151,05-chapter-04-vga-core-registers.pdf,76,64
+CRX,CRTC Index,3D4h,–,14h,4-23,98,05-chapter-04-vga-core-registers.pdf,23,64
+CR0,CRTC Horizontal Total,3D5h,00h,15h,4-26,101,05-chapter-04-vga-core-registers.pdf,26,64
+CR1,CRTC Horizontal Display End,3D5h,01h,15h,4-27,102,05-chapter-04-vga-core-registers.pdf,27,64
+CR2,CRTC Horizontal Blanking Start,3D5h,02h,15h,4-28,103,05-chapter-04-vga-core-registers.pdf,28,64
+CR3,CRTC Horizontal Blanking End,3D5h,03h,15h,4-29,104,05-chapter-04-vga-core-registers.pdf,29,64
+CR4,CRTC Horizontal Sync Start,3D5h,04h,15h,4-31,106,05-chapter-04-vga-core-registers.pdf,31,64
+CR5,CRTC Horizontal Sync End,3D5h,05h,15h,4-32,107,05-chapter-04-vga-core-registers.pdf,32,64
+CR6,CRTC Vertical Total,3D5h,06h,15h,4-34,109,05-chapter-04-vga-core-registers.pdf,34,64
+CR7,CRTC Overflow,3D5h,07h,15h,4-35,110,05-chapter-04-vga-core-registers.pdf,35,64
+CR8,CRTC Screen A Preset Row-Scan,3D5h,08h,15h,4-36,111,05-chapter-04-vga-core-registers.pdf,36,64
+CR9,CRTC Character Cell Height,3D5h,09h,15h,4-37,112,05-chapter-04-vga-core-registers.pdf,37,64
+CRA,CRTC Text Cursor Start,3D5h,0Ah,15h,4-38,113,05-chapter-04-vga-core-registers.pdf,38,64
+CRB,CRTC Text Cursor End,3D5h,0Bh,15h,4-39,114,05-chapter-04-vga-core-registers.pdf,39,64
+CRC,CRTC Screen Start Address High,3D5h,0Ch,15h,4-40,115,05-chapter-04-vga-core-registers.pdf,40,64
+CRD,CRTC Screen Start Address Low,3D5h,0Dh,15h,4-41,116,05-chapter-04-vga-core-registers.pdf,41,64
+CRE,CRTC Text Cursor Location High,3D5h,0Eh,15h,4-42,117,05-chapter-04-vga-core-registers.pdf,42,64
+CRF,CRTC Text Cursor Location Low,3D5h,0Fh,15h,4-43,118,05-chapter-04-vga-core-registers.pdf,43,64
+CR10,CRTC Vertical Sync Start,3D5h,10h,15h,4-44,119,05-chapter-04-vga-core-registers.pdf,44,64
+CR11,CRTC Vertical Sync End,3D5h,11h,15h,4-45,120,05-chapter-04-vga-core-registers.pdf,45,64
+CR12,CRTC Vertical Display End,3D5h,12h,15h,4-47,122,05-chapter-04-vga-core-registers.pdf,47,64
+CR13,CRTC Offset (Pitch),3D5h,13h,15h,4-48,123,05-chapter-04-vga-core-registers.pdf,48,65
+CR14,CRTC Underline Row Scanline,3D5h,14h,15h,4-49,124,05-chapter-04-vga-core-registers.pdf,49,65
+CR15,CRTC Vertical Blank Start,3D5h,15h,15h,4-50,125,05-chapter-04-vga-core-registers.pdf,50,65
+CR16,CRTC Vertical Blank End,3D5h,16h,15h,4-51,126,05-chapter-04-vga-core-registers.pdf,51,65
+CR17,CRTC Mode Control,3D5h,17h,15h,4-52,127,05-chapter-04-vga-core-registers.pdf,52,65
+CR18,CRTC Line Compare,3D5h,18h,15h,4-54,129,05-chapter-04-vga-core-registers.pdf,54,65
+CR19,Interlace End,3D5h,19h,15h,8-41,320,09-chapter-08-miscellaneous-extension-registers.pdf,41,65
+CR1A,Miscellaneous Control,3D5h,1Ah,15h,8-42,321,09-chapter-08-miscellaneous-extension-registers.pdf,42,65
+CR1B,Extended Display Controls,3D5h,1Bh,15h,8-43,322,09-chapter-08-miscellaneous-extension-registers.pdf,43,65
+CR1C,Sync Adjust and Genlock,3D5h,1Ch,15h,8-45,324,09-chapter-08-miscellaneous-extension-registers.pdf,45,65
+CR1D,Overlay Extended Control,3D5h,1Dh,15h,8-47,326,09-chapter-08-miscellaneous-extension-registers.pdf,47,65
+CR1E,Bus Master Page Table Start Address Byte 1,3D5h,1Eh,15h,8-48,327,09-chapter-08-miscellaneous-extension-registers.pdf,48,65
+CR1F,Bus Master Page Table Start Address Byte 2,3D5h,1Dh,15h,8-48,327,09-chapter-08-miscellaneous-extension-registers.pdf,48,65
+CR22,Graphics Data Latches Readback,3D5h,22h,15h,4-55,130,05-chapter-04-vga-core-registers.pdf,55,65
+CR24,Attribute Controller Toggle Readback (read only),3D5h,24h,15h,4-56,131,05-chapter-04-vga-core-registers.pdf,56,65
+CR25,Part Status (read only),3D5h,25h,15h,8-49,328,09-chapter-08-miscellaneous-extension-registers.pdf,49,65
+CR26,Attribute Controller Index Readback,3D5h,26h,15h,4-57,132,05-chapter-04-vga-core-registers.pdf,57,65
+CR27,ID (read only),3D5h,27h,15h,8-50,329,09-chapter-08-miscellaneous-extension-registers.pdf,50,65
+CR31,Window 1 Horizontal Zoom Control,3D5h,31h,15h,6-5,186,07-chapter-06-video-capture-and-window-registers.pdf,5,65
+CR32,Window 1 Vertical Zoom Control,3D5h,32h,15h,6-6,187,07-chapter-06-video-capture-and-window-registers.pdf,6,65
+CR33,Window 1 Horizontal Region 1 Size,3D5h,33h,15h,6-7,188,07-chapter-06-video-capture-and-window-registers.pdf,7,65
+CR34,Window 1 Region 2 Width,3D5h,34h,15h,6-8,189,07-chapter-06-video-capture-and-window-registers.pdf,8,65
+CR35,Window 1 Region 2 Source Data Size,3D5h,35h,15h,6-9,190,07-chapter-06-video-capture-and-window-registers.pdf,9,65
+CR36,Window 1 Horizontal Overflow,3D5h,36h,15h,6-10,191,07-chapter-06-video-capture-and-window-registers.pdf,10,65
+CR37,Window 1 Vertical Start,3D5h,37h,15h,6-11,192,07-chapter-06-video-capture-and-window-registers.pdf,11,65
+CR38,Window 1 Vertical End,3D5h,38h,15h,6-12,193,07-chapter-06-video-capture-and-window-registers.pdf,12,65
+CR39,Window 1 Vertical Overflow,3D5h,39h,15h,6-13,194,07-chapter-06-video-capture-and-window-registers.pdf,13,65
+CR3A,Window 1 Source Address Byte 0,3D5h,3Ah,15h,6-15,196,07-chapter-06-video-capture-and-window-registers.pdf,15,65
+CR3B,Window 1 Source Address Byte 1,3D5h,3Bh,15h,6-15,196,07-chapter-06-video-capture-and-window-registers.pdf,15,65
+CR3C,Window 1 Source Address Byte 2,3D5h,3Ch,15h,6-16,197,07-chapter-06-video-capture-and-window-registers.pdf,16,65
+CR3D,Video Buffer Address Offset,3D5h,3Dh,15h,6-17,198,07-chapter-06-video-capture-and-window-registers.pdf,17,65
+CR3E,Window 1 Master Control,3D5h,3Eh,15h,6-18,199,07-chapter-06-video-capture-and-window-registers.pdf,18,66
+CR3F,Miscellaneous Video Control,3D5h,3Fh,15h,6-20,201,07-chapter-06-video-capture-and-window-registers.pdf,20,66
+CR40,Window 2 Pixel Alignment,3D5h,40h,15h,6-22,203,07-chapter-06-video-capture-and-window-registers.pdf,22,66
+CR43,Window 2 Horizontal Region 1 Size,3D5h,43h,15h,6-23,204,07-chapter-06-video-capture-and-window-registers.pdf,23,66
+CR44,Window 2 Region 2 Width,3D5h,44h,15h,6-24,205,07-chapter-06-video-capture-and-window-registers.pdf,24,66
+CR45,Window 2 Region 2 Source Data Size,3D5h,45h,15h,6-25,206,07-chapter-06-video-capture-and-window-registers.pdf,25,66
+CR46,Window 2 Horizontal Overflow,3D5h,46h,15h,6-26,207,07-chapter-06-video-capture-and-window-registers.pdf,26,66
+CR47,Window 2 Vertical Start,3D5h,47h,15h,6-27,208,07-chapter-06-video-capture-and-window-registers.pdf,27,66
+CR48,Window 2 Vertical End,3D5h,48h,15h,6-28,209,07-chapter-06-video-capture-and-window-registers.pdf,28,66
+CR49,Window 2 Vertical Overflow,3D5h,49h,15h,6-29,210,07-chapter-06-video-capture-and-window-registers.pdf,29,66
+CR4A,Window 2 Start Address Byte 0,3D5h,4Ah,15h,6-30,211,07-chapter-06-video-capture-and-window-registers.pdf,30,66
+CR4B,Window 2 Start Address Byte 1,3D5h,4Bh,15h,6-30,211,07-chapter-06-video-capture-and-window-registers.pdf,30,66
+CR4C,Window 2 Start Address Byte 2,3D5h,4Ch,15h,6-31,212,07-chapter-06-video-capture-and-window-registers.pdf,31,66
+CR4D,Window 2 Buffer Address Offset,3D5h,4Dh,15h,6-32,213,07-chapter-06-video-capture-and-window-registers.pdf,32,66
+CR4E,Window 2 Control,3D5h,4Eh,15h,6-33,214,07-chapter-06-video-capture-and-window-registers.pdf,33,66
+CR4F,Window 2 Miscellaneous Control,3D5h,4Fh,15h,6-34,215,07-chapter-06-video-capture-and-window-registers.pdf,34,66
+CR50,Video Capture Control,3D5h,50h,15h,6-35,216,07-chapter-06-video-capture-and-window-registers.pdf,35,66
+CR51,Video Capture Data Format,3D5h,51h,15h,6-37,218,07-chapter-06-video-capture-and-window-registers.pdf,37,66
+CR52,Video Capture Buffers 1 and 2 Horizontal Shrink,3D5h,52h,15h,6-38,219,07-chapter-06-video-capture-and-window-registers.pdf,38,66
+CR53,Video Capture Buffers 1 and 2 Vertical Shrink,3D5h,53h,15h,6-39,220,07-chapter-06-video-capture-and-window-registers.pdf,39,66
+CR54,Video Capture Horizontal Delay,3D5h,54h,15h,6-40,221,07-chapter-06-video-capture-and-window-registers.pdf,40,66
+CR55,Video Capture Horizontal Width,3D5h,55h,15h,6-41,222,07-chapter-06-video-capture-and-window-registers.pdf,41,66
+CR56,Video Capture Vertical Delay,3D5h,56h,15h,6-42,223,07-chapter-06-video-capture-and-window-registers.pdf,42,66
+CR57,Video Capture Maximum Height,3D5h,57h,15h,6-43,224,07-chapter-06-video-capture-and-window-registers.pdf,43,66
+CR58,Video Capture Miscellaneous Control,3D5h,58h,15h,6-44,225,07-chapter-06-video-capture-and-window-registers.pdf,44,66
+CR59,Video Capture Buffer 1 Start Address Byte 0,3D5h,59h,15h,6-45,226,07-chapter-06-video-capture-and-window-registers.pdf,45,66
+CR5A,Video Capture Buffer 1 Start Address Byte 1,3D5h,5Ah,15h,6-45,226,07-chapter-06-video-capture-and-window-registers.pdf,45,66
+CR5B,Video Window Brightness Adjust,3D5h,5Bh,15h,6-46,227,07-chapter-06-video-capture-and-window-registers.pdf,46,66
+CR5C,Luminance-Only Capture Control,3D5h,5Ch,15h,6-47,228,07-chapter-06-video-capture-and-window-registers.pdf,47,66
+CR5D,Window 1 Pixel Alignment,3D5h,5Dh,15h,6-48,229,07-chapter-06-video-capture-and-window-registers.pdf,48,66
+CR5E,Double-Buffer Control,3D5h,5Eh,15h,6-49,230,07-chapter-06-video-capture-and-window-registers.pdf,49,66
+CR5F,Video Capture Clipping Overflow,3D5h,5Fh,15h,6-51,232,07-chapter-06-video-capture-and-window-registers.pdf,51,67
+CR60,Window 1 Source 2 Start Address Byte 0,3D5h,60h,15h,6-52,233,07-chapter-06-video-capture-and-window-registers.pdf,52,67
+CR61,Window 1 Source 2 Start Address Byte 1,3D5h,61h,15h,6-52,233,07-chapter-06-video-capture-and-window-registers.pdf,52,67
+CR62,Interrupt Source and Status,3D5h,62h,15h,6-53,234,07-chapter-06-video-capture-and-window-registers.pdf,53,67
+CR63,Miscellaneous Video Memory Aperture Controls,3D5h,63h,15h,6-55,236,07-chapter-06-video-capture-and-window-registers.pdf,55,67
+CR64,Video Capture Buffer 2 Address Byte 0,3D5h,64h,15h,6-56,237,07-chapter-06-video-capture-and-window-registers.pdf,56,67
+CR65,Video Capture Buffer 2 Address Byte 1,3D5h,65h,15h,6-56,237,07-chapter-06-video-capture-and-window-registers.pdf,56,67
+CR66,Video Capture Buffer 2 Address Byte 2,3D5h,66h,15h,6-57,238,07-chapter-06-video-capture-and-window-registers.pdf,57,67
+CR67,Video Capture Buffers 1 and 2 Address Offset Option,3D5h,67h,15h,6-58,239,07-chapter-06-video-capture-and-window-registers.pdf,58,67
+CR68,Video Capture Buffer 3 Address Byte 0,3D5h,68h,15h,6-59,240,07-chapter-06-video-capture-and-window-registers.pdf,59,67
+CR69,Video Capture Buffer 3 Address Byte 1,3D5h,69h,15h,6-59,240,07-chapter-06-video-capture-and-window-registers.pdf,59,67
+CR6A,Video Capture Buffer 3 Address Byte 2,3D5h,6Ah,15h,6-60,241,07-chapter-06-video-capture-and-window-registers.pdf,60,67
+CR6B,Video Capture Buffer 3 Address Offset,3D5h,6Bh,15h,6-61,242,07-chapter-06-video-capture-and-window-registers.pdf,61,67
+CR6C,Video Capture Buffer 3 Horizontal Shrink,3D5h,6Ch,15h,6-62,243,07-chapter-06-video-capture-and-window-registers.pdf,62,67
+CR6D,Video Capture Buffer 3 Vertical Shrink,3D5h,6Dh,15h,6-63,244,07-chapter-06-video-capture-and-window-registers.pdf,63,67
+CR6E,Capture Line Readback,3D5h,6Eh,15h,6-64,245,07-chapter-06-video-capture-and-window-registers.pdf,64,67
+CR6F,Video Capture Buffers Extended Controls,3D5h,6Fh,15h,6-65,246,07-chapter-06-video-capture-and-window-registers.pdf,65,67
+CR70,Stream Engine Buffer 1 Page Table Offset,3D5h,70h,15h,6-67,248,07-chapter-06-video-capture-and-window-registers.pdf,67,67
+CR71,Stream Engine Buffer 1 Target Address Byte 0,3D5h,71h,15h,6-68,249,07-chapter-06-video-capture-and-window-registers.pdf,68,67
+CR72,Stream Engine Buffer 1 Source Address Byte 0,3D5h,72h,15h,6-69,250,07-chapter-06-video-capture-and-window-registers.pdf,69,67
+CR73,Stream Engine Buffer 1 Source Address Byte 1,3D5h,73h,15h,6-69,250,07-chapter-06-video-capture-and-window-registers.pdf,69,67
+CR74,Stream Engine Buffer 2 Page Table Offset,3D5h,74h,15h,6-70,251,07-chapter-06-video-capture-and-window-registers.pdf,70,67
+CR75,Stream Engine Buffer 2 Target Address Byte 0,3D5h,75h,15h,6-71,252,07-chapter-06-video-capture-and-window-registers.pdf,71,67
+CR76,Stream Engine Buffer 2 Source Address Byte 0,3D5h,76h,15h,6-72,253,07-chapter-06-video-capture-and-window-registers.pdf,72,67
+CR77,Stream Engine Buffer 2 Source Address Byte 1,3D5h,77h,15h,6-72,253,07-chapter-06-video-capture-and-window-registers.pdf,72,67
+CR78,Stream Engine Buffer 1 Extension Bits,3D5h,78h,15h,6-73,254,07-chapter-06-video-capture-and-window-registers.pdf,73,67
+CR79,Stream Engine Buffer 2 Extension Bits,3D5h,79h,15h,6-74,255,07-chapter-06-video-capture-and-window-registers.pdf,74,67
+CR7A,Stream Engine Source Buffer Offset,3D5h,7Ah,15h,6-75,256,07-chapter-06-video-capture-and-window-registers.pdf,75,67
+CR7B,Stream Engine Destination Buffer Offset,3D5h,7Bh,15h,6-76,257,07-chapter-06-video-capture-and-window-registers.pdf,76,67
+CR7C,Stream Engine Target Buffer Width,3D5h,7Ch,15h,6-77,258,07-chapter-06-video-capture-and-window-registers.pdf,77,67
+CR7D,Stream Engine Target Buffer Height,3D5h,7Dh,15h,6-78,259,07-chapter-06-video-capture-and-window-registers.pdf,78,68
+CR7E,Stream Engine Vertical Scaling,3D5h,7Eh,15h,6-79,260,07-chapter-06-video-capture-and-window-registers.pdf,79,68
+CR7F,Stream Engine Controls,3D5h,7Fh,15h,6-80,261,07-chapter-06-video-capture-and-window-registers.pdf,80,68
+FC,Feature Control (W),3DAh,–,1Ah,4-7,82,05-chapter-04-vga-core-registers.pdf,7,68
+FC,Feature Control (R),3CAh,–,1Ah,4-7,82,05-chapter-04-vga-core-registers.pdf,7,68
+FEAT,Input Status Register 0,3C2h,–,02h,4-8,83,05-chapter-04-vga-core-registers.pdf,8,68
+GRX,Graphics Controller Index (read only),3CEh,–,0Eh,4-58,133,05-chapter-04-vga-core-registers.pdf,58,68
+GR0,Graphics Controller Set/Reset / Background Color Byte 0,3CFh,00h,100h,4-59,134,05-chapter-04-vga-core-registers.pdf,59,68
+GR1,Graphics Controller Set/Reset Enable / Foreground Color Byte 0,3CFh,01h,104h,4-60,135,05-chapter-04-vga-core-registers.pdf,60,68
+GR2,Graphics Controller Color Compare,3CFh,02h,0Fh,4-61,136,05-chapter-04-vga-core-registers.pdf,61,68
+GR3,Graphics Controller Data Rotate,3CFh,03h,0Fh,4-62,137,05-chapter-04-vga-core-registers.pdf,62,68
+GR4,Graphics Controller Read Map Select,3CFh,04h,0Fh,4-63,138,05-chapter-04-vga-core-registers.pdf,63,68
+GR5,Graphics Controller Mode,3CFh,05h,0Fh,4-64,139,05-chapter-04-vga-core-registers.pdf,64,68
+GR6,Graphics Controller Miscellaneous,3CFh,06h,0Fh,4-66,141,05-chapter-04-vga-core-registers.pdf,66,68
+GR7,Graphics Controller Color Don’t Care,3CFh,07h,0Fh,4-67,142,05-chapter-04-vga-core-registers.pdf,67,68
+GR8,Graphics Controller Bit Mask,3CFh,08h,0Fh,4-68,143,05-chapter-04-vga-core-registers.pdf,68,68
+GR9,Offset Register 0,3CFh,09h,0Fh,8-24,303,09-chapter-08-miscellaneous-extension-registers.pdf,24,68
+GRA,Offset Register 1,3CFh,0Ah,0Fh,8-26,305,09-chapter-08-miscellaneous-extension-registers.pdf,26,68
+GRB,Graphics Controller Mode Extensions,3CFh,0Bh,0Fh,8-27,306,09-chapter-08-miscellaneous-extension-registers.pdf,27,68
+GRC,Color/Chroma Key Compare,3CFh,0Ch,0Fh,8-29,308,09-chapter-08-miscellaneous-extension-registers.pdf,29,68
+GRD,Color Key / Mask/ Chroma Key,3CFh,0Dh,0Fh,8-30,309,09-chapter-08-miscellaneous-extension-registers.pdf,30,68
+GRE,Power Management,3CFh,0Eh,0Fh,8-31,310,09-chapter-08-miscellaneous-extension-registers.pdf,31,68
+GR10,Background Color Byte 1,3CFh,10h,101h,5-4,155,06-chapter-05-bitblt-extension-registers.pdf,4,68
+GR11,Foreground Color Byte 1,3CFh,11h,105h,5-4,155,06-chapter-05-bitblt-extension-registers.pdf,4,68
+GR12,Background Color Byte 2,3CFh,12h,102h,5-4,155,06-chapter-05-bitblt-extension-registers.pdf,4,68
+GR13,Foreground Color Byte 2,3CFh,13h,106h,5-4,155,06-chapter-05-bitblt-extension-registers.pdf,4,68
+GR14,Background Color Byte 3,3CFh,14h,103h,5-4,155,06-chapter-05-bitblt-extension-registers.pdf,4,68
+GR15,Foreground Color Byte 3,3CFh,15h,107h,5-4,155,06-chapter-05-bitblt-extension-registers.pdf,4,68
+GR16,Active Display Line Readback Byte 0,3CFh,16h,0Fh,8-33,312,09-chapter-08-miscellaneous-extension-registers.pdf,33,68
+GR17,Active Display Line Readback Byte 1,3CFh,17h,0Fh,8-34,313,09-chapter-08-miscellaneous-extension-registers.pdf,34,69
+GR18,Memory Option,3CFh,18h,0Fh,8-36,315,09-chapter-08-miscellaneous-extension-registers.pdf,36,69
+GR19,GPIO Port Configuration,3CFh,19h,0Fh,8-38,317,09-chapter-08-miscellaneous-extension-registers.pdf,38,69
+GR1A,Scratch Pad 4,3CFh,1Ah,0Fh,8-39,318,09-chapter-08-miscellaneous-extension-registers.pdf,39,69
+GR1B,Scratch Pad 5,3CFh,1Bh,0Fh,8-39,318,09-chapter-08-miscellaneous-extension-registers.pdf,39,69
+GR1C,Chroma Key Byte 0,3CFh,1Ch,0Fh,6-82,263,07-chapter-06-video-capture-and-window-registers.pdf,82,69
+GR1D,Chroma Key Byte 1,3CFh,1Dh,0Fh,6-82,263,07-chapter-06-video-capture-and-window-registers.pdf,82,69
+GR1E,Chroma Key Byte 2,3CFh,1Eh,0Fh,6-82,263,07-chapter-06-video-capture-and-window-registers.pdf,82,69
+GR1F,Chroma Key Byte 3,3CFh,1Fh,0Fh,6-82,263,07-chapter-06-video-capture-and-window-registers.pdf,82,69
+GR20,BLT Width Byte 0,3CFh,20h,108h,5-5,156,06-chapter-05-bitblt-extension-registers.pdf,5,69
+GR21,BLT Width Byte 1,3CFh,21h,109h,5-5,156,06-chapter-05-bitblt-extension-registers.pdf,5,69
+GR22,BLT Height Byte 0,3CFh,22h,10Ah,5-6,157,06-chapter-05-bitblt-extension-registers.pdf,6,69
+GR23,BLT Height Byte 1,3CFh,23h,10Bh,5-6,157,06-chapter-05-bitblt-extension-registers.pdf,6,69
+GR24,BLT Destination Pitch Byte 0,3CFh,24h,10Ch,5-7,158,06-chapter-05-bitblt-extension-registers.pdf,7,69
+GR25,BLT Destination Pitch Byte 1,3CFh,25h,10Dh,5-7,158,06-chapter-05-bitblt-extension-registers.pdf,7,69
+GR26,BLT Source Pitch Byte 0,3CFh,26h,10Eh,5-8,159,06-chapter-05-bitblt-extension-registers.pdf,8,69
+GR27,BLT Source Pitch Byte 1,3CFh,27h,10Fh,5-8,159,06-chapter-05-bitblt-extension-registers.pdf,8,69
+GR28,BLT Destination Start Byte 0,3CFh,28h,110h,5-9,160,06-chapter-05-bitblt-extension-registers.pdf,9,69
+GR29,BLT Destination Start Byte 1,3CFh,29h,111h,5-9,160,06-chapter-05-bitblt-extension-registers.pdf,9,69
+GR2A,BLT Destination Start Byte 2,3CFh,2Ah,112h,5-9,160,06-chapter-05-bitblt-extension-registers.pdf,9,69
+GR2B,BLT Command List Offset,3CFh,2Bh,113h,5-10,161,06-chapter-05-bitblt-extension-registers.pdf,10,69
+GR2C,BLT Source Start Byte 0,3CFh,2Ch,114h,5-11,162,06-chapter-05-bitblt-extension-registers.pdf,11,69
+GR2D,BLT Source Start Byte 1,3CFh,2Dh,115h,5-11,162,06-chapter-05-bitblt-extension-registers.pdf,11,69
+GR2E,BLT Source Start Byte 2,3CFh,2Eh,116h,5-11,162,06-chapter-05-bitblt-extension-registers.pdf,11,69
+GR2F,BLT Destination Left-side Clipping,3CFh,2Fh,117h,5-12,163,06-chapter-05-bitblt-extension-registers.pdf,12,69
+GR30,BLT Mode,3CFh,30h,118h,5-13,164,06-chapter-05-bitblt-extension-registers.pdf,13,69
+GR31,BLT Start/Status,3CFh,31h,140h,5-16,167,06-chapter-05-bitblt-extension-registers.pdf,16,69
+GR32,BLT ROP (Raster Operation),3CFh,32h,11Ah,5-18,169,06-chapter-05-bitblt-extension-registers.pdf,18,69
+GR33,BLT Mode Extensions,3CFh,33h,11Bh,5-20,171,06-chapter-05-bitblt-extension-registers.pdf,20,69
+GR34,Transparent BLT Key Color Byte 0,3CFh,34h,11Ch,5-22,173,06-chapter-05-bitblt-extension-registers.pdf,22,69
+GR35,Transparent BLT Key Color Byte 1,3CFh,35h,11Dh,5-22,173,06-chapter-05-bitblt-extension-registers.pdf,22,69
+GR38,Stream Engine Fill Value Byte 0,3CFh,38h,120h,6-83,264,07-chapter-06-video-capture-and-window-registers.pdf,83,70
+GR39,Stream Engine Fill Value Byte 1,3CFh,39h,121h,6-83,264,07-chapter-06-video-capture-and-window-registers.pdf,83,70
+GR3A,Stream Engine Fill Value Byte 2,3CFh,3Ah,122h,6-83,264,07-chapter-06-video-capture-and-window-registers.pdf,83,70
+GR3B,Stream Engine Fill Value Byte 3,3CFh,3Bh,123h,6-83,264,07-chapter-06-video-capture-and-window-registers.pdf,83,70
+GR40,BLT Destination X-Position Byte 0,3CFh,40h,128h,5-23,174,06-chapter-05-bitblt-extension-registers.pdf,23,70
+GR41,BLT Destination X-Position Byte 1,3CFh,41h,129h,5-23,174,06-chapter-05-bitblt-extension-registers.pdf,23,70
+GR42,BLT Destination Y-Position Byte 0,3CFh,42h,12Ah,5-24,175,06-chapter-05-bitblt-extension-registers.pdf,24,70
+GR43,BLT Destination Y-Position Byte 1,3CFh,43h,12Bh,5-24,175,06-chapter-05-bitblt-extension-registers.pdf,24,70
+GR44,BLT Source X-Position Byte 0,3CFh,44h,12Ch,5-25,176,06-chapter-05-bitblt-extension-registers.pdf,25,70
+GR45,BLT Source X-Position Byte 1,3CFh,45h,12Dh,5-25,176,06-chapter-05-bitblt-extension-registers.pdf,25,70
+GR46,BLT Source Y-Position Byte 0,3CFh,46h,12Eh,5-26,177,06-chapter-05-bitblt-extension-registers.pdf,26,70
+GR47,BLT Source Y-Position Byte 1,3CFh,47h,12Fh,5-26,177,06-chapter-05-bitblt-extension-registers.pdf,26,70
+GR48,BLT Clip Rectangle X-Start Byte 0,3CFh,48h,130h,5-27,178,06-chapter-05-bitblt-extension-registers.pdf,27,70
+GR49,BLT Clip Rectangle X-Start Byte 1,3CFh,49h,131h,5-27,178,06-chapter-05-bitblt-extension-registers.pdf,27,70
+GR4A,BLT Clip Rectangle Y-Start Byte 0,3CFh,4Ah,132h,5-28,179,06-chapter-05-bitblt-extension-registers.pdf,28,70
+GR4B,BLT Clip Rectangle Y-Start Byte 1,3CFh,4Bh,133h,5-28,179,06-chapter-05-bitblt-extension-registers.pdf,28,70
+GR4C,BLT Clip Rectangle X-End Byte 0,3CFh,4Ch,134h,5-29,180,06-chapter-05-bitblt-extension-registers.pdf,29,70
+GR4D,BLT Clip Rectangle X-End Byte 1,3CFh,4Dh,135h,5-29,180,06-chapter-05-bitblt-extension-registers.pdf,29,70
+GR4E,BLT Clip Rectangle Y-End Byte 0,3CFh,4Eh,136h,5-30,181,06-chapter-05-bitblt-extension-registers.pdf,30,70
+GR4F,BLT Clip Rectangle Y-End Byte 1,3C4h,4Fh,137h,5-30,181,06-chapter-05-bitblt-extension-registers.pdf,30,70
+GD7D,Hidden Graphics Extension 7D,3CDh,7Dh,–,8-40,319,09-chapter-08-miscellaneous-extension-registers.pdf,40,70
+GR7E,Hidden Graphics Extension 7E,3CEh,7Eh,–,8-40,319,09-chapter-08-miscellaneous-extension-registers.pdf,40,70
+GR7F,Hidden Graphics Extension 7F,3CFh,7Fh,–,8-40,319,09-chapter-08-miscellaneous-extension-registers.pdf,40,70
+HDR,Hidden DAC Register,3C6h,–,06h,8-51,330,09-chapter-08-miscellaneous-extension-registers.pdf,51,70
+MISC,Miscellaneous Output (W),3C2h,–,02h,4-5,80,05-chapter-04-vga-core-registers.pdf,5,70
+MISC,Miscellaneous Output (R),3CCh,–,0Ch,4-5,80,05-chapter-04-vga-core-registers.pdf,5,70
+PCI00,PCI Device/Vendor ID,00h,–,–,7-3,268,08-chapter-07-pci-configuration-registers.pdf,3,70
+PCI04,PCI Status/Command,04h,–,–,7-4,269,08-chapter-07-pci-configuration-registers.pdf,4,70
+PCI08,PCI Class Code,08h,–,–,7-6,271,08-chapter-07-pci-configuration-registers.pdf,6,70
+PCI0C,PCI Latency Timer,0Ch,–,–,7-7,272,08-chapter-07-pci-configuration-registers.pdf,7,70
+PCI10,PCI Display Memory Base Address,10h,–,–,7-8,273,08-chapter-07-pci-configuration-registers.pdf,8,70
+PCI14,PCI VGA I/O and BitBLT Control Base Address,14h,–,–,7-9,274,08-chapter-07-pci-configuration-registers.pdf,9,71
+PCI18,PCI GPIO Base Address,18h,–,–,7-10,275,08-chapter-07-pci-configuration-registers.pdf,10,71
+PCI2C,PCI Subsystem/Vendor ID,2Ch,–,–,7-11,276,08-chapter-07-pci-configuration-registers.pdf,11,71
+PCI30,PCI Expansion ROM Base Address,30h,–,–,7-13,278,08-chapter-07-pci-configuration-registers.pdf,13,71
+PCI3C,PCI Interrupt,3Ch,–,–,7-14,279,08-chapter-07-pci-configuration-registers.pdf,14,71
+SRX,Sequencer Index,3C4h,–,04h,4-15,90,05-chapter-04-vga-core-registers.pdf,15,71
+SR0,Sequencer Reset,3C5h,00h,05h,4-16,91,05-chapter-04-vga-core-registers.pdf,16,71
+SR1,Sequencer Clocking Mode,3C5h,01h,05h,4-17,92,05-chapter-04-vga-core-registers.pdf,17,71
+SR2,Sequencer Plane Mask,3C5h,02h,05h,4-19,94,05-chapter-04-vga-core-registers.pdf,19,71
+SR3,Sequencer Character Map Select,3C5h,03h,05h,4-20,95,05-chapter-04-vga-core-registers.pdf,20,71
+SR4,Sequencer Memory Mode,3C5h,04h,05h,4-22,97,05-chapter-04-vga-core-registers.pdf,22,71
+SR6,Key,3C5h,06h,05h,8-4,283,09-chapter-08-miscellaneous-extension-registers.pdf,4,71
+SR7,Extended Sequencer Mode,3C5h,07h,05h,8-5,284,09-chapter-08-miscellaneous-extension-registers.pdf,5,71
+SR8,I2C Controls,3C5h,08h,05h,8-7,286,09-chapter-08-miscellaneous-extension-registers.pdf,7,71
+SR9,Scratch Pad 0,3C5h,09h,05h,8-8,287,09-chapter-08-miscellaneous-extension-registers.pdf,8,71
+SRA,Scratch Pad 1,3C5h,0Ah,05h,8-8,287,09-chapter-08-miscellaneous-extension-registers.pdf,8,71
+SRB,VCLK0 Numerator,3C5h,0Bh,05h,8-9,288,09-chapter-08-miscellaneous-extension-registers.pdf,9,71
+SRC,VCLK1 Numerator,3C5h,0Ch,05h,8-9,288,09-chapter-08-miscellaneous-extension-registers.pdf,9,71
+SRD,VCLK2 Numerator,3C5h,0Dh,05h,8-9,288,09-chapter-08-miscellaneous-extension-registers.pdf,9,71
+SRE,VCLK3 Numerator,3C5h,0Eh,05h,8-9,288,09-chapter-08-miscellaneous-extension-registers.pdf,9,71
+SRF,SGRAM Control,3C5h,0Fh,05h,8-10,289,09-chapter-08-miscellaneous-extension-registers.pdf,10,71
+SR10,Graphics Cursor X Position,3C5h,10h,05h,8-11,290,09-chapter-08-miscellaneous-extension-registers.pdf,11,71
+SR11,Graphics Cursor Y Position,3C5h,11h,05h,8-12,291,09-chapter-08-miscellaneous-extension-registers.pdf,12,71
+SR12,Graphics Cursor Attribute,3C5h,12h,05h,8-13,292,09-chapter-08-miscellaneous-extension-registers.pdf,13,71
+SR13,Graphics Cursor Pattern Address Offset,3C5h,13h,05h,8-15,294,09-chapter-08-miscellaneous-extension-registers.pdf,15,71
+SR14,Scratch Pad 2,3C5h,14h,05h,8-16,295,09-chapter-08-miscellaneous-extension-registers.pdf,16,71
+SR15,Scratch Pad 3,3C5h,15h,05h,8-16,295,09-chapter-08-miscellaneous-extension-registers.pdf,16,71
+SR16,Display FIFO Threshold Control,3C5h,16h,05h,8-17,296,09-chapter-08-miscellaneous-extension-registers.pdf,17,71
+SR17,Miscellaneous System Interface Control,3C5h,17h,05h,8-18,297,09-chapter-08-miscellaneous-extension-registers.pdf,18,71
+SR18,Signature Generator Control,3C5h,18h,05h,8-19,298,09-chapter-08-miscellaneous-extension-registers.pdf,19,71
+SR19,Signature Generator Result Low-Byte,3C5h,19h,05h,8-20,299,09-chapter-08-miscellaneous-extension-registers.pdf,20,71
+SR1A,Signature Generator Result High-Byte,3C5h,1Ah,05h,8-21,300,09-chapter-08-miscellaneous-extension-registers.pdf,21,72
+SR1B,VCLK0 Denominator and Post-Scalar,3C5h,1Bh,05h,8-22,301,09-chapter-08-miscellaneous-extension-registers.pdf,22,72
+SR1C,VCLK1 Denominator and Post-Scalar,3C5h,1Ch,05h,8-22,301,09-chapter-08-miscellaneous-extension-registers.pdf,22,72
+SR1D,VCLK2 Denominator and Post-Scalar,3C5h,1Dh,05h,8-22,301,09-chapter-08-miscellaneous-extension-registers.pdf,22,72
+SR1E,VCLK3 Denominator and Post-Scalar,3C5h,1Eh,05h,8-22,301,09-chapter-08-miscellaneous-extension-registers.pdf,22,72
+SR1F,SMCLK Select,3C5h,1Fh,05h,8-23,302,09-chapter-08-miscellaneous-extension-registers.pdf,23,72
+STAT,Input Status Register 1,3DAh,–,1Ah,4-9,84,05-chapter-04-vga-core-registers.pdf,9,72
+–,Pixel Mask,3C6h,–,06h,4-10,85,05-chapter-04-vga-core-registers.pdf,10,72
+–,Palette Address (Read mode) (write only),3C7h,–,07h,4-11,86,05-chapter-04-vga-core-registers.pdf,11,72
+–,DAC State (read only),3C7h,–,07h,4-12,87,05-chapter-04-vga-core-registers.pdf,12,72
+–,Palette Address (Write mode),3C8h,–,08h,4-13,88,05-chapter-04-vga-core-registers.pdf,13,72
+–,Palette Data,3C9h,–,09h,4-14,89,05-chapter-04-vga-core-registers.pdf,14,72

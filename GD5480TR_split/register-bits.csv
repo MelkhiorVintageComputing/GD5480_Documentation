@@ -1,0 +1,1568 @@
+register,bits,msb,lsb,name_as_printed,reset_state,pdf_page
+MISC,7,7,7,Vertical Sync Polarity,,80
+MISC,6,6,6,Horizontal Sync Polarity,,80
+MISC,5,5,5,Page Select,,80
+MISC,4,4,4,Reserved,,80
+MISC,3,3,3,Clock Select [1],,80
+MISC,2,2,2,Clock Select [0],,80
+MISC,1,1,1,Enable VGA Display Memory,,80
+MISC,0,0,0,CRTC I/O Address,,80
+FC,7:4,7,4,Reserved,,82
+FC,3,3,3,VSYNC Control,0,82
+FC,2:0,2,0,Reserved,,82
+FEAT,7,7,7,VGA Interrupt Pending,,83
+FEAT,6:5,6,5,Reserved,,83
+FEAT,4,4,4,DAC Sensing,,83
+FEAT,3:0,3,0,Reserved,,83
+STAT,7:6,7,6,Reserved,,84
+STAT,5,5,5,Diagnostic [1],,84
+STAT,4,4,4,Diagnostic [0],,84
+STAT,3,3,3,Vertical Retrace,,84
+STAT,2:1,2,1,Reserved,,84
+STAT,0,0,0,Display Enable,,84
+Pixel Mask,7,7,7,Pixel Mask [7],,85
+Pixel Mask,6,6,6,Pixel Mask [6],,85
+Pixel Mask,5,5,5,Pixel Mask [5],,85
+Pixel Mask,4,4,4,Pixel Mask [4],,85
+Pixel Mask,3,3,3,Pixel Mask [3],,85
+Pixel Mask,2,2,2,Pixel Mask [2],,85
+Pixel Mask,1,1,1,Pixel Mask [1],,85
+Pixel Mask,0,0,0,Pixel Mask [0],,85
+"Palette Address (Read Mode, Write only)",7,7,7,Palette Address (Read mode) [7],,86
+"Palette Address (Read Mode, Write only)",6,6,6,Palette Address (Read mode) [6],,86
+"Palette Address (Read Mode, Write only)",5,5,5,Palette Address (Read mode) [5],,86
+"Palette Address (Read Mode, Write only)",4,4,4,Palette Address (Read mode) [4],,86
+"Palette Address (Read Mode, Write only)",3,3,3,Palette Address (Read mode) [3],,86
+"Palette Address (Read Mode, Write only)",2,2,2,Palette Address (Read mode) [2],,86
+"Palette Address (Read Mode, Write only)",1,1,1,Palette Address (Read mode) [1],,86
+"Palette Address (Read Mode, Write only)",0,0,0,Palette Address (Read mode) [0],,86
+DAC State (Read only),7:2,7,2,Reserved,,87
+DAC State (Read only),1,1,1,DAC State [1],,87
+DAC State (Read only),0,0,0,DAC State [0],,87
+Palette Address (Write Mode),7,7,7,Palette Address (Write mode) [7],,88
+Palette Address (Write Mode),6,6,6,Palette Address (Write mode) [6],,88
+Palette Address (Write Mode),5,5,5,Palette Address (Write mode) [5],,88
+Palette Address (Write Mode),4,4,4,Palette Address (Write mode) [4],,88
+Palette Address (Write Mode),3,3,3,Palette Address (Write mode) [3],,88
+Palette Address (Write Mode),2,2,2,Palette Address (Write mode) [2],,88
+Palette Address (Write Mode),1,1,1,Palette Address (Write mode) [1],,88
+Palette Address (Write Mode),0,0,0,Palette Address (Write mode) [0],,88
+Palette Data,7,7,7,Pixel Data [7],,89
+Palette Data,6,6,6,Pixel Data [6],,89
+Palette Data,5,5,5,Pixel Data [5],,89
+Palette Data,4,4,4,Pixel Data [4],,89
+Palette Data,3,3,3,Pixel Data [3],,89
+Palette Data,2,2,2,Pixel Data [2],,89
+Palette Data,1,1,1,Pixel Data [1],,89
+Palette Data,0,0,0,Pixel Data [0],,89
+SRX,7:5,7,5,Reserved,,90
+SRX,4,4,4,Sequencer Index [4],,90
+SRX,3,3,3,Sequencer Index [3],,90
+SRX,2,2,2,Sequencer Index [2],,90
+SRX,1,1,1,Sequencer Index [1],,90
+SRX,0,0,0,Sequencer Index [0],,90
+SR0,7:2,7,2,Reserved,,91
+SR0,1,1,1,Synchronous Reset,1,91
+SR0,0,0,0,Asynchronous Reset,1,91
+SR1,7:6,7,6,Reserved,,92
+SR1,5,5,5,Full Bandwidth,,92
+SR1,4,4,4,Shift and Load 32,,92
+SR1,3,3,3,Dot Clock ÷ 2,,92
+SR1,2,2,2,Shift and Load 16,,92
+SR1,1,1,1,Reserved,,92
+SR1,0,0,0,8/9 Dot Clock,,92
+SR2,7:4,7,4,Reserved,,94
+SR2,3,3,3,Map 3 Enable,,94
+SR2,2,2,2,Map 2 Enable,,94
+SR2,1,1,1,Map 1 Enable,,94
+SR2,0,0,0,Map 0 Enable,,94
+SR3,7:6,7,6,Reserved,,95
+SR3,5,5,5,Secondary Map Select [0],,95
+SR3,4,4,4,Primary Map Select [0],,95
+SR3,3,3,3,Secondary Map Select [2],,95
+SR3,2,2,2,Secondary Map Select [1],,95
+SR3,1,1,1,Primary Map Select [2],,95
+SR3,0,0,0,Primary Map Select [1],,95
+SR4,7:4,7,4,Reserved,,97
+SR4,3,3,3,Chain 4,,97
+SR4,2,2,2,Odd/Even,,97
+SR4,1,1,1,Extended Memory,,97
+SR4,0,0,0,Reserved,,97
+CRX,7,7,7,CRTC Index [7],,98
+CRX,6,6,6,CRTC Index [6],,98
+CRX,5,5,5,CRTC Index [5],,98
+CRX,4,4,4,CRTC Index [4],,98
+CRX,3,3,3,CRTC Index [3],,98
+CRX,2,2,2,CRTC Index [2],,98
+CRX,1,1,1,CRTC Index [1],,98
+CRX,0,0,0,CRTC Index [0],,98
+CR0,7,7,7,Horizontal Total [7],,101
+CR0,6,6,6,Horizontal Total [6],,101
+CR0,5,5,5,Horizontal Total [5],,101
+CR0,4,4,4,Horizontal Total [4],,101
+CR0,3,3,3,Horizontal Total [3],,101
+CR0,2,2,2,Horizontal Total [2],,101
+CR0,1,1,1,Horizontal Total [1],,101
+CR0,0,0,0,Horizontal Total [0],,101
+CR1,7,7,7,Horizontal Display End [7],,102
+CR1,6,6,6,Horizontal Display End [6],,102
+CR1,5,5,5,Horizontal Display End [5],,102
+CR1,4,4,4,Horizontal Display End [4],,102
+CR1,3,3,3,Horizontal Display End [3],,102
+CR1,2,2,2,Horizontal Display End [2],,102
+CR1,1,1,1,Horizontal Display End [1],,102
+CR1,0,0,0,Horizontal Display End [0],,102
+CR2,7,7,7,Horizontal Blanking Start [7],,103
+CR2,6,6,6,Horizontal Blanking Start [6],,103
+CR2,5,5,5,Horizontal Blanking Start [5],,103
+CR2,4,4,4,Horizontal Blanking Start [4],,103
+CR2,3,3,3,Horizontal Blanking Start [3],,103
+CR2,2,2,2,Horizontal Blanking Start [2],,103
+CR2,1,1,1,Horizontal Blanking Start [1],,103
+CR2,0,0,0,Horizontal Blanking Start [0],,103
+CR3,7,7,7,Compatible Read,,104
+CR3,6,6,6,Display Enable Skew [1],,104
+CR3,5,5,5,Display Enable Skew [0],,104
+CR3,4,4,4,Horizontal Blanking End [4],,104
+CR3,3,3,3,Horizontal Blanking End [3],,104
+CR3,2,2,2,Horizontal Blanking End [2],,104
+CR3,1,1,1,Horizontal Blanking End [1],,104
+CR3,0,0,0,Horizontal Blanking End [0],,104
+CR4,7,7,7,Horizontal Sync Start [7],,106
+CR4,6,6,6,Horizontal Sync Start [6],,106
+CR4,5,5,5,Horizontal Sync Start [5],,106
+CR4,4,4,4,Horizontal Sync Start [4],,106
+CR4,3,3,3,Horizontal Sync Start [3],,106
+CR4,2,2,2,Horizontal Sync Start [2],,106
+CR4,1,1,1,Horizontal Sync Start [1],,106
+CR4,0,0,0,Horizontal Sync Start [0],,106
+CR5,7,7,7,Horizontal Blanking End [5],,107
+CR5,6,6,6,Horizontal Sync Delay [1],,107
+CR5,5,5,5,Horizontal Sync Delay [0],,107
+CR5,4,4,4,Horizontal Sync End [4],,107
+CR5,3,3,3,Horizontal Sync End [3],,107
+CR5,2,2,2,Horizontal Sync End [2],,107
+CR5,1,1,1,Horizontal Sync End [1],,107
+CR5,0,0,0,Horizontal Sync End [0],,107
+CR6,7,7,7,Vertical Total [7],,109
+CR6,6,6,6,Vertical Total [6],,109
+CR6,5,5,5,Vertical Total [5],,109
+CR6,4,4,4,Vertical Total [4],,109
+CR6,3,3,3,Vertical Total [3],,109
+CR6,2,2,2,Vertical Total [2],,109
+CR6,1,1,1,Vertical Total [1],,109
+CR6,0,0,0,Vertical Total [0],,109
+CR7,7,7,7,Vertical Retrace Start [9],,110
+CR7,6,6,6,Vertical Display End [9],,110
+CR7,5,5,5,Vertical Total [9],,110
+CR7,4,4,4,Line Compare [8],,110
+CR7,3,3,3,Vertical Blanking Start [8],,110
+CR7,2,2,2,Vertical Retrace Start [8],,110
+CR7,1,1,1,Vertical Display End [8],,110
+CR7,0,0,0,Vertical Total [8],,110
+CR8,7,7,7,Reserved,,111
+CR8,6,6,6,Byte Pan [1],,111
+CR8,5,5,5,Byte Pan [0],,111
+CR8,4,4,4,Screen A Preset Row Scan [4],,111
+CR8,3,3,3,Screen A Preset Row Scan [3],,111
+CR8,2,2,2,Screen A Preset Row Scan [2],,111
+CR8,1,1,1,Screen A Preset Row Scan [1],,111
+CR8,0,0,0,Screen A Preset Row Scan [0],,111
+CR9,7,7,7,CRTC Scan Double,,112
+CR9,6,6,6,Line Compare [9],,112
+CR9,5,5,5,Vertical Blank Start [9],,112
+CR9,4,4,4,Character Cell Height [4],,112
+CR9,3,3,3,Character Cell Height [3],,112
+CR9,2,2,2,Character Cell Height [2],,112
+CR9,1,1,1,Character Cell Height [1],,112
+CR9,0,0,0,Character Cell Height [0],,112
+CRA,7:6,7,6,Reserved,,113
+CRA,5,5,5,Disable Text Cursor,,113
+CRA,4,4,4,Text Cursor Start [4],,113
+CRA,3,3,3,Text Cursor Start [3],,113
+CRA,2,2,2,Text Cursor Start [2],,113
+CRA,1,1,1,Text Cursor Start [1],,113
+CRA,0,0,0,Text Cursor Start [0],,113
+CRB,7,7,7,Reserved,,114
+CRB,6,6,6,Text Cursor Skew [1],,114
+CRB,5,5,5,Text Cursor Skew [0],,114
+CRB,4,4,4,Text Cursor End [4],,114
+CRB,3,3,3,Text Cursor End [3],,114
+CRB,2,2,2,Text Cursor End [2],,114
+CRB,1,1,1,Text Cursor End [1],,114
+CRB,0,0,0,Text Cursor End [0],,114
+CRC,7,7,7,Screen Start A Address [15],,115
+CRC,6,6,6,Screen Start A Address [14],,115
+CRC,5,5,5,Screen Start A Address [13],,115
+CRC,4,4,4,Screen Start A Address [12],,115
+CRC,3,3,3,Screen Start A Address [11],,115
+CRC,2,2,2,Screen Start A Address [10],,115
+CRC,1,1,1,Screen Start A Address [9],,115
+CRC,0,0,0,Screen Start A Address [8],,115
+CRD,7,7,7,Screen Start A Address [7],,116
+CRD,6,6,6,Screen Start A Address [6],,116
+CRD,5,5,5,Screen Start A Address [5],,116
+CRD,4,4,4,Screen Start A Address [4],,116
+CRD,3,3,3,Screen Start A Address [3],,116
+CRD,2,2,2,Screen Start A Address [2],,116
+CRD,1,1,1,Screen Start A Address [1],,116
+CRD,0,0,0,Screen Start A Address [0],,116
+CRE,7,7,7,Text Cursor Location [15],,117
+CRE,6,6,6,Text Cursor Location [14],,117
+CRE,5,5,5,Text Cursor Location [13],,117
+CRE,4,4,4,Text Cursor Location [12],,117
+CRE,3,3,3,Text Cursor Location [11],,117
+CRE,2,2,2,Text Cursor Location [10],,117
+CRE,1,1,1,Text Cursor Location [9],,117
+CRE,0,0,0,Text Cursor Location [8],,117
+CRF,7,7,7,Text Cursor Location [7],,118
+CRF,6,6,6,Text Cursor Location [6],,118
+CRF,5,5,5,Text Cursor Location [5],,118
+CRF,4,4,4,Text Cursor Location [4],,118
+CRF,3,3,3,Text Cursor Location [3],,118
+CRF,2,2,2,Text Cursor Location [2],,118
+CRF,1,1,1,Text Cursor Location [1],,118
+CRF,0,0,0,Text Cursor Location [0],,118
+CR10,7,7,7,Vertical Sync Start [7],,119
+CR10,6,6,6,Vertical Sync Start [6],,119
+CR10,5,5,5,Vertical Sync Start [5],,119
+CR10,4,4,4,Vertical Sync Start [4],,119
+CR10,3,3,3,Vertical Sync Start [3],,119
+CR10,2,2,2,Vertical Sync Start [2],,119
+CR10,1,1,1,Vertical Sync Start [1],,119
+CR10,0,0,0,Vertical Sync Start [0],,119
+CR11,7,7,7,Write Protect CR7–CR0,,120
+CR11,6,6,6,Refresh Cycle Control,,120
+CR11,5,5,5,Disable Vertical Interrupt,,120
+CR11,4,4,4,Clear Vertical Interrupt,,120
+CR11,3,3,3,Vertical Sync End [3],,120
+CR11,2,2,2,Vertical Sync End [2],,120
+CR11,1,1,1,Vertical Sync End [1],,120
+CR11,0,0,0,Vertical Sync End [0],,120
+CR12,7,7,7,Vertical Display End [7],,122
+CR12,6,6,6,Vertical Display End [6],,122
+CR12,5,5,5,Vertical Display End [5],,122
+CR12,4,4,4,Vertical Display End [4],,122
+CR12,3,3,3,Vertical Display End [3],,122
+CR12,2,2,2,Vertical Display End [2],,122
+CR12,1,1,1,Vertical Display End [1],,122
+CR12,0,0,0,Vertical Display End [0],,122
+CR13,7,7,7,Offset [7],,123
+CR13,6,6,6,Offset [6],,123
+CR13,5,5,5,Offset [5],,123
+CR13,4,4,4,Offset [4],,123
+CR13,3,3,3,Offset [3],,123
+CR13,2,2,2,Offset [2],,123
+CR13,1,1,1,Offset [1],,123
+CR13,0,0,0,Offset [0],,123
+CR14,7,7,7,Reserved,,124
+CR14,6,6,6,DoubleWord Mode,,124
+CR14,5,5,5,Count by Four,,124
+CR14,4,4,4,Underline Scanline [4],,124
+CR14,3,3,3,Underline Scanline [3],,124
+CR14,2,2,2,Underline Scanline [2],,124
+CR14,1,1,1,Underline Scanline [1],,124
+CR14,0,0,0,Underline Scanline [0],,124
+CR15,7,7,7,Vertical Blank Start [7],,125
+CR15,6,6,6,Vertical Blank Start [6],,125
+CR15,5,5,5,Vertical Blank Start [5],,125
+CR15,4,4,4,Vertical Blank Start [4],,125
+CR15,3,3,3,Vertical Blank Start [3],,125
+CR15,2,2,2,Vertical Blank Start [2],,125
+CR15,1,1,1,Vertical Blank Start [1],,125
+CR15,0,0,0,Vertical Blank Start [0],,125
+CR16,7,7,7,Vertical Blank End [7],,126
+CR16,6,6,6,Vertical Blank End [6],,126
+CR16,5,5,5,Vertical Blank End [5],,126
+CR16,4,4,4,Vertical Blank End [4],,126
+CR16,3,3,3,Vertical Blank End [3],,126
+CR16,2,2,2,Vertical Blank End [2],,126
+CR16,1,1,1,Vertical Blank End [1],,126
+CR16,0,0,0,Vertical Blank End [0],,126
+CR17,7,7,7,Timing Enable,,127
+CR17,6,6,6,Byte/Word Mode,,127
+CR17,5,5,5,Address Wrap,,127
+CR17,4,4,4,Reserved,,127
+CR17,3,3,3,Count by Two,,127
+CR17,2,2,2,Multiply Vertical Registers by Two,,127
+CR17,1,1,1,Select Row-Scan Counter,,127
+CR17,0,0,0,Compatibility Mode (CGA) Support,,127
+CR18,7,7,7,Line Compare [7],,129
+CR18,6,6,6,Line Compare [6],,129
+CR18,5,5,5,Line Compare [5],,129
+CR18,4,4,4,Line Compare [4],,129
+CR18,3,3,3,Line Compare [3],,129
+CR18,2,2,2,Line Compare [2],,129
+CR18,1,1,1,Line Compare [1],,129
+CR18,0,0,0,Line Compare [0],,129
+CR22,7,7,7,Graphics Data Latch n Readback [7],,130
+CR22,6,6,6,Graphics Data Latch n Readback [6],,130
+CR22,5,5,5,Graphics Data Latch n Readback [5],,130
+CR22,4,4,4,Graphics Data Latch n Readback [4],,130
+CR22,3,3,3,Graphics Data Latch n Readback [3],,130
+CR22,2,2,2,Graphics Data Latch n Readback [2],,130
+CR22,1,1,1,Graphics Data Latch n Readback [1],,130
+CR22,0,0,0,Graphics Data Latch n Readback [0],,130
+CR24,7,7,7,Attribute Controller Toggle,,131
+CR24,6:0,6,0,Reserved,,131
+CR26,7:6,7,6,Reserved,,132
+CR26,5,5,5,Display Enable,,132
+CR26,4,4,4,Attribute Controller Index [4],,132
+CR26,3,3,3,Attribute Controller Index [3],,132
+CR26,2,2,2,Attribute Controller Index [2],,132
+CR26,1,1,1,Attribute Controller Index [1],,132
+CR26,0,0,0,Attribute Controller Index [0],,132
+GRX,7:6,7,6,Reserved,,133
+GRX,5,5,5,Graphics Controller Index [5],,133
+GRX,4,4,4,Graphics Controller Index [4],,133
+GRX,3,3,3,Graphics Controller Index [3],,133
+GRX,2,2,2,Graphics Controller Index [2],,133
+GRX,1,1,1,Graphics Controller Index [1],,133
+GRX,0,0,0,Graphics Controller Index [0],,133
+GR0,7:4,7,4,Reserved,,134
+GR0,3,3,3,Set/Reset Plane 3,,134
+GR0,2,2,2,Set/Reset Plane 2,,134
+GR0,1,1,1,Set/Reset Plane 1,,134
+GR0,0,0,0,Set/Reset Plane 0,,134
+GR1,7:4,7,4,Reserved,,135
+GR1,3,3,3,Enable SR Plane 3,,135
+GR1,2,2,2,Enable SR Plane 2,,135
+GR1,1,1,1,Enable SR Plane 1,,135
+GR1,0,0,0,Enable SR Plane 0,,135
+GR2,7:4,7,4,Reserved,,136
+GR2,3,3,3,Color Compare Plane [3],,136
+GR2,2,2,2,Color Compare Plane [2],,136
+GR2,1,1,1,Color Compare Plane [1],,136
+GR2,0,0,0,Color Compare Plane [0],,136
+GR3,7:5,7,5,Reserved,,137
+GR3,4,4,4,Function Select [1],,137
+GR3,3,3,3,Function Select [0],,137
+GR3,2,2,2,Rotate Count [2],,137
+GR3,1,1,1,Rotate Count [1],,137
+GR3,0,0,0,Rotate Count [0],,137
+GR4,7:2,7,2,Reserved,,138
+GR4,1,1,1,Plane Select [1],,138
+GR4,0,0,0,Plane Select [0],,138
+GR5,7,7,7,Reserved,,139
+GR5,6,6,6,256-color Mode,,139
+GR5,5,5,5,Shift Register Mode,,139
+GR5,4,4,4,Odd/Even,,139
+GR5,3,3,3,Read Mode,,139
+GR5,2,2,2,Reserved,,139
+GR5,1,1,1,Write Mode [1],,139
+GR5,0,0,0,Write Mode [0],,139
+GR6,7:4,7,4,Reserved,,141
+GR6,3,3,3,Memory Map [1],,141
+GR6,2,2,2,Memory Map [0],,141
+GR6,1,1,1,Chain Odd Maps to Even,,141
+GR6,0,0,0,Graphics Mode,,141
+GR7,7:4,7,4,Reserved,,142
+GR7,3,3,3,Color Don’t Care Plane [3],,142
+GR7,2,2,2,Color Don’t Care Plane [2],,142
+GR7,1,1,1,Color Don’t Care Plane [1],,142
+GR7,0,0,0,Color Don’t Care Plane [0],,142
+GR8,7,7,7,Write Enable [7],,143
+GR8,6,6,6,Write Enable [6],,143
+GR8,5,5,5,Write Enable [5],,143
+GR8,4,4,4,Write Enable [4],,143
+GR8,3,3,3,Write Enable [3],,143
+GR8,2,2,2,Write Enable [2],,143
+GR8,1,1,1,Write Enable [1],,143
+GR8,0,0,0,Write Enable [0],,143
+ARX,7:6,7,6,Reserved,,144
+ARX,5,5,5,Display Enable,,144
+ARX,4,4,4,Attribute Controller Index [4],,144
+ARX,3,3,3,Attribute Controller Index [3],,144
+ARX,2,2,2,Attribute Controller Index [2],,144
+ARX,1,1,1,Attribute Controller Index [1],,144
+ARX,0,0,0,Attribute Controller Index [0],,144
+AR0–ARF,7:6,7,6,Reserved,,145
+AR0–ARF,5,5,5,Secondary Red,,145
+AR0–ARF,4,4,4,Secondary Green/Intensity,,145
+AR0–ARF,3,3,3,Secondary Blue/Monochrome,,145
+AR0–ARF,2,2,2,Red,,145
+AR0–ARF,1,1,1,Green,,145
+AR0–ARF,0,0,0,Blue,,145
+AR10,7,7,7,AR14 Graphics Source Enable,,146
+AR10,6,6,6,Pixel Double Clock Select,,146
+AR10,5,5,5,Pixel Panning Compatibility,,146
+AR10,4,4,4,Reserved,,146
+AR10,3,3,3,Blink Enable,,146
+AR10,2,2,2,Line Graphics Enable,,146
+AR10,1,1,1,Display Type,,146
+AR10,0,0,0,Graphics Mode,,146
+AR11,7:6,7,6,Reserved,,148
+AR11,5,5,5,Secondary Red,,148
+AR11,4,4,4,Secondary Green,,148
+AR11,3,3,3,Secondary Blue,,148
+AR11,2,2,2,Red,,148
+AR11,1,1,1,Green,,148
+AR11,0,0,0,Blue,,148
+AR12,7:6,7,6,Reserved,,149
+AR12,5,5,5,Video Status Mux [1],,149
+AR12,4,4,4,Video Status Mux [0],,149
+AR12,3,3,3,Enable Color Plane [3],,149
+AR12,2,2,2,Enable Color Plane [2],,149
+AR12,1,1,1,Enable Color Plane [1],,149
+AR12,0,0,0,Enable Color Plane [0],,149
+AR13,7:4,7,4,Reserved,,150
+AR13,3,3,3,Pixel Panning [3],,150
+AR13,2,2,2,Pixel Panning [2],,150
+AR13,1,1,1,Pixel Panning [1],,150
+AR13,0,0,0,Pixel Panning [0],,150
+AR14,7:4,7,4,Reserved,,151
+AR14,3,3,3,Color Bit C [7],,151
+AR14,2,2,2,Color Bit C [6],,151
+AR14,1,1,1,Color Bit C [5],,151
+AR14,0,0,0,Color Bit C [4],,151
+GR10–GR15,7,7,7,Color [7],,155
+GR10–GR15,6,6,6,Color [6],,155
+GR10–GR15,5,5,5,Color [5],,155
+GR10–GR15,4,4,4,Color [4],,155
+GR10–GR15,3,3,3,Color [3],,155
+GR10–GR15,2,2,2,Color [2],,155
+GR10–GR15,1,1,1,Color [1],,155
+GR10–GR15,0,0,0,Color [0],,155
+GR20–GR21,7,7,7,BLT Width [7],,156
+GR20–GR21,6,6,6,BLT Width [6],,156
+GR20–GR21,5,5,5,BLT Width [5],,156
+GR20–GR21,4,4,4,BLT Width [4] / [12],,156
+GR20–GR21,3,3,3,BLT Width [3] / [11],,156
+GR20–GR21,2,2,2,BLT Width [2] / [10],,156
+GR20–GR21,1,1,1,BLT Width [1] / [9],,156
+GR20–GR21,0,0,0,BLT Width [0] / [8],,156
+GR22–GR23,7,7,7,BLT Height [7],,157
+GR22–GR23,6,6,6,BLT Height [6],,157
+GR22–GR23,5,5,5,BLT Height [5],,157
+GR22–GR23,4,4,4,BLT Height [4],,157
+GR22–GR23,3,3,3,BLT Height [3],,157
+GR22–GR23,2,2,2,BLT Height [2] /[10],,157
+GR22–GR23,1,1,1,BLT Height [1] / [9],,157
+GR22–GR23,0,0,0,BLT Height [0] / [8],,157
+GR24–GR25,7,7,7,BLT Destination Pitch [7],,158
+GR24–GR25,6,6,6,BLT Destination Pitch [6],,158
+GR24–GR25,5,5,5,BLT Destination Pitch [5],,158
+GR24–GR25,4,4,4,BLT Destination Pitch [4] / [12],,158
+GR24–GR25,3,3,3,BLT Destination Pitch [3] / [11],,158
+GR24–GR25,2,2,2,BLT Destination Pitch [2] / [10],,158
+GR24–GR25,1,1,1,BLT Destination Pitch [1] / [9],,158
+GR24–GR25,0,0,0,BLT Destination Pitch [0] / [8],,158
+GR26–GR27,7,7,7,BLT Source Pitch [7],,159
+GR26–GR27,6,6,6,BLT Source Pitch [6],,159
+GR26–GR27,5,5,5,BLT Source Pitch [5],,159
+GR26–GR27,4,4,4,BLT Source Pitch [4] / [12],,159
+GR26–GR27,3,3,3,BLT Source Pitch [3] / [11],,159
+GR26–GR27,2,2,2,BLT Source Pitch [2] / [10],,159
+GR26–GR27,1,1,1,BLT Source Pitch [1] / [9],,159
+GR26–GR27,0,0,0,BLT Source Pitch [0] / [8],,159
+GR28–GR2A,7,7,7,BLT Destination Start [7] / [15] / BLT Command List Offset [9],,160
+GR28–GR2A,6,6,6,BLT Destination Start [6] / [14] / BLT Command List Offset [8],,160
+GR28–GR2A,5,5,5,BLT Destination Start [5] / [13] / [21],,160
+GR28–GR2A,4,4,4,BLT Destination Start [4] / [12] / [20],,160
+GR28–GR2A,3,3,3,BLT Destination Start [3] / [11] / [19],,160
+GR28–GR2A,2,2,2,BLT Destination Start [2] / [10] / [18],,160
+GR28–GR2A,1,1,1,BLT Destination Start [1] / [9] / [17],,160
+GR28–GR2A,0,0,0,BLT Destination Start [0] / [8] / [16],,160
+GR2B,7,7,7,BLT Command List Offset [17],,161
+GR2B,6,6,6,BLT Command List Offset [16],,161
+GR2B,5,5,5,BLT Command List Offset [15],,161
+GR2B,4,4,4,BLT Command List Offset [14],,161
+GR2B,3,3,3,BLT Command List Offset [13],,161
+GR2B,2,2,2,BLT Command List Offset [12],,161
+GR2B,1,1,1,BLT Command List Offset [11],,161
+GR2B,0,0,0,BLT Command List Offset [10],,161
+GR2C–GR2E,7,7,7,BLT Source Start [7] / [15],,162
+GR2C–GR2E,6,6,6,BLT Source Start [6] / [14],,162
+GR2C–GR2E,5,5,5,BLT Source Start [5] / [13] / [21],,162
+GR2C–GR2E,4,4,4,BLT Source Start [4] / [12] / [20],,162
+GR2C–GR2E,3,3,3,BLT Source Start [3] / [11] / [19],,162
+GR2C–GR2E,2,2,2,BLT Source Start [2] / [10] / [18],,162
+GR2C–GR2E,1,1,1,BLT Source Start [1] / [9] / [17],,162
+GR2C–GR2E,0,0,0,BLT Source Start [0] / [8] / [16],,162
+GR2F,7,7,7,Reserved,,163
+GR2F,6,6,6,System-to-Screen Dword Pointer [1],,163
+GR2F,5,5,5,System-to-Screen Dword Pointer [0],,163
+GR2F,4,4,4,Packed-24 Write Mask [1],,163
+GR2F,3,3,3,Packed-24 Write Mask [0],,163
+GR2F,2,2,2,Destination Write Mask [2],,163
+GR2F,1,1,1,Destination Write Mask [1],,163
+GR2F,0,0,0,Destination Write Mask [0],,163
+GR30,7,7,7,Enable Color Expand,,164
+GR30,6,6,6,Enable 8 × 8 Pattern Copy,,164
+GR30,5,5,5,Pixel Size [1],,164
+GR30,4,4,4,Pixel Size [0],,164
+GR30,3,3,3,Enable Transparency,,164
+GR30,2,2,2,BLT Source Display/System Memory,,164
+GR30,1,1,1,BLT Interrupt,,164
+GR30,0,0,0,BLT Direction,,164
+GR31,7,7,7,Enable Autostart,,167
+GR31,6,6,6,System Source Location,,167
+GR31,5,5,5,Pause,,167
+GR31,4,4,4,Buffered Register Status (Read-only),,167
+GR31,3,3,3,Reserved,,167
+GR31,2,2,2,BLT Reset,,167
+GR31,1,1,1,BLT Start,,167
+GR31,0,0,0,BLT Status (Read-only),,167
+GR32,7,7,7,f [7],,169
+GR32,6,6,6,f [6],,169
+GR32,5,5,5,f [5],,169
+GR32,4,4,4,f [4],,169
+GR32,3,3,3,f [3],,169
+GR32,2,2,2,f [2],,169
+GR32,1,1,1,f [1],,169
+GR32,0,0,0,f [0],,169
+GR33,7,7,7,Enable BLT Command List,0,171
+GR33,6,6,6,Enable X-Y Position Specification,0,171
+GR33,5,5,5,Enable Clip Rectangle,0,171
+GR33,4,4,4,Enable BLT Synchronous Display Switching,,171
+GR33,3,3,3,Enable Background-only Clipping,,171
+GR33,2,2,2,Enable Solid Color Fill,,171
+GR33,1,1,1,Invert Color Expand Source Sense,,171
+GR33,0,0,0,Source Data Granularity,,171
+GR34–GR35,7,7,7,Transparent BLT Key Color [7] / [15],,173
+GR34–GR35,6,6,6,Transparent BLT Key Color [6] / [14],,173
+GR34–GR35,5,5,5,Transparent BLT Key Color [5] / [13],,173
+GR34–GR35,4,4,4,Transparent BLT Key Color [4] / [12],,173
+GR34–GR35,3,3,3,Transparent BLT Key Color [3] / [11],,173
+GR34–GR35,2,2,2,Transparent BLT Key Color [2] / [10],,173
+GR34–GR35,1,1,1,Transparent BLT Key Color [1] / [9],,173
+GR34–GR35,0,0,0,Transparent BLT Key Color [0] / [8],,173
+GR40–GR41,7,7,7,BLT Destination X-position [7],,174
+GR40–GR41,6,6,6,BLT Destination X-position [6],,174
+GR40–GR41,5,5,5,BLT Destination X-position [5],,174
+GR40–GR41,4,4,4,BLT Destination X-position [4],,174
+GR40–GR41,3,3,3,BLT Destination X-position [3] / [11],,174
+GR40–GR41,2,2,2,BLT Destination X-position [2] /[10],,174
+GR40–GR41,1,1,1,BLT Destination X-position [1] / [9],,174
+GR40–GR41,0,0,0,BLT Destination X-position [0] / [8],,174
+GR42–GR43,7,7,7,BLT Destination Y-position [7],,175
+GR42–GR43,6,6,6,BLT Destination Y-position [6],,175
+GR42–GR43,5,5,5,BLT Destination Y-position [5],,175
+GR42–GR43,4,4,4,BLT Destination Y-position [4],,175
+GR42–GR43,3,3,3,BLT Destination Y-position [3] / [11],,175
+GR42–GR43,2,2,2,BLT Destination Y-position [2] / [10],,175
+GR42–GR43,1,1,1,BLT Destination Y-position [1] / [9],,175
+GR42–GR43,0,0,0,BLT Destination Y-position [0] / [8],,175
+GR44–GR45,7,7,7,BLT Source X-position [7],,176
+GR44–GR45,6,6,6,BLT Source X-position [6],,176
+GR44–GR45,5,5,5,BLT Source X-position [5],,176
+GR44–GR45,4,4,4,BLT Source X-position [4],,176
+GR44–GR45,3,3,3,BLT Source X-position [3] / [11],,176
+GR44–GR45,2,2,2,BLT Source X-position [2] / [10],,176
+GR44–GR45,1,1,1,BLT Source X-position [1] / [9],,176
+GR44–GR45,0,0,0,BLT Source X-position [0] / [8],,176
+GR46–GR47,7,7,7,BLT Source Y-position [7],,177
+GR46–GR47,6,6,6,BLT Source Y-position [6],,177
+GR46–GR47,5,5,5,BLT Source Y-position [5],,177
+GR46–GR47,4,4,4,BLT Source Y-position [4],,177
+GR46–GR47,3,3,3,BLT Source Y-position [3] / [11],,177
+GR46–GR47,2,2,2,BLT Source Y-position [2] / [10],,177
+GR46–GR47,1,1,1,BLT Source Y-position [1] / [9],,177
+GR46–GR47,0,0,0,BLT Source Y-position [0] / [8],,177
+GR48–GR49,7,7,7,BLT Clip Rectangle X-start [7],,178
+GR48–GR49,6,6,6,BLT Clip Rectangle X-start [6],,178
+GR48–GR49,5,5,5,BLT Clip Rectangle X-start [5],,178
+GR48–GR49,4,4,4,BLT Clip Rectangle X-start [4],,178
+GR48–GR49,3,3,3,BLT Clip Rectangle X-start [3] / [11],,178
+GR48–GR49,2,2,2,BLT Clip Rectangle X-start [2] / [10],,178
+GR48–GR49,1,1,1,BLT Clip Rectangle X-start [1] / [9],,178
+GR48–GR49,0,0,0,BLT Clip Rectangle X-start [0] / [8],,178
+GR4A–GR4B,7,7,7,BLT Clip Rectangle Y-start [7],,179
+GR4A–GR4B,6,6,6,BLT Clip Rectangle Y-start [6],,179
+GR4A–GR4B,5,5,5,BLT Clip Rectangle Y-start [5],,179
+GR4A–GR4B,4,4,4,BLT Clip Rectangle Y-start [4],,179
+GR4A–GR4B,3,3,3,BLT Clip Rectangle Y-start [3] / [11],,179
+GR4A–GR4B,2,2,2,BLT Clip Rectangle Y-start [2] / [10],,179
+GR4A–GR4B,1,1,1,BLT Clip Rectangle Y-start [1] / [9],,179
+GR4A–GR4B,0,0,0,BLT Clip Rectangle Y-start [0] / [8],,179
+GR4C–GR4D,7,7,7,BLT Clip Rectangle X-end [7],,180
+GR4C–GR4D,6,6,6,BLT Clip Rectangle X-end [6],,180
+GR4C–GR4D,5,5,5,BLT Clip Rectangle X-end [5],,180
+GR4C–GR4D,4,4,4,BLT Clip Rectangle X-end [4],,180
+GR4C–GR4D,3,3,3,BLT Clip Rectangle X-end [3] / [11],,180
+GR4C–GR4D,2,2,2,BLT Clip Rectangle X-end [2] / [10],,180
+GR4C–GR4D,1,1,1,BLT Clip Rectangle X-end [1] / [9],,180
+GR4C–GR4D,0,0,0,BLT Clip Rectangle X-end [0] / [8],,180
+GR4E–GR4F,7,7,7,BLT Clip Rectangle Y-end [7],,181
+GR4E–GR4F,6,6,6,BLT Clip Rectangle Y-end [6],,181
+GR4E–GR4F,5,5,5,BLT Clip Rectangle Y-end [5],,181
+GR4E–GR4F,4,4,4,BLT Clip Rectangle Y-end [4],,181
+GR4E–GR4F,3,3,3,BLT Clip Rectangle Y-end [3] / [11],,181
+GR4E–GR4F,2,2,2,BLT Clip Rectangle Y-end [2] / [10],,181
+GR4E–GR4F,1,1,1,BLT Clip Rectangle Y-end [1] / [9],,181
+GR4E–GR4F,0,0,0,BLT Clip Rectangle Y-end [0] / [8],,181
+CR31,7,7,7,Horizontal Zoom Code [7],,186
+CR31,6,6,6,Horizontal Zoom Code [6],,186
+CR31,5,5,5,Horizontal Zoom Code [5],,186
+CR31,4,4,4,Horizontal Zoom Code [4],,186
+CR31,3,3,3,Horizontal Zoom Code [3],,186
+CR31,2,2,2,Horizontal Zoom Code [2],,186
+CR31,1,1,1,Horizontal Zoom Code [1],,186
+CR31,0,0,0,Horizontal Zoom Code [0],,186
+CR32,7,7,7,Vertical Zoom Code [7],,187
+CR32,6,6,6,Vertical Zoom Code [6],,187
+CR32,5,5,5,Vertical Zoom Code [5],,187
+CR32,4,4,4,Vertical Zoom Code [4],,187
+CR32,3,3,3,Vertical Zoom Code [3],,187
+CR32,2,2,2,Vertical Zoom Code [2],,187
+CR32,1,1,1,Vertical Zoom Code [0],,187
+CR32,0,0,0,Vertical Zoom Code [0],,187
+CR33,7,7,7,R1SZ [7],,188
+CR33,6,6,6,R1SZ [6],,188
+CR33,5,5,5,R1SZ [5],,188
+CR33,4,4,4,R1SZ [4],,188
+CR33,3,3,3,R1SZ [3],,188
+CR33,2,2,2,R1SZ [2],,188
+CR33,1,1,1,R1SZ [1],,188
+CR33,0,0,0,R1SZ [0],,188
+CR34,7,7,7,R2SZ [7],,189
+CR34,6,6,6,R2SZ [6],,189
+CR34,5,5,5,R2SZ [5],,189
+CR34,4,4,4,R2SZ [4],,189
+CR34,3,3,3,R2SZ [3],,189
+CR34,2,2,2,R2SZ [2],,189
+CR34,1,1,1,R2SZ [1],,189
+CR34,0,0,0,R2SZ [0],,189
+CR35,7,7,7,R2SDZ [7],,190
+CR35,6,6,6,R2SDZ [6],,190
+CR35,5,5,5,R2SDZ [5],,190
+CR35,4,4,4,R2SDZ [4],,190
+CR35,3,3,3,R2SDZ [3],,190
+CR35,2,2,2,R2SDZ [2],,190
+CR35,1,1,1,R2SDZ [1],,190
+CR35,0,0,0,R2SDZ [0],,190
+CR36,7,7,7,Window 1 Mirror,,191
+CR36,6,6,6,Window 1 Window 1 Horizontal Shrink Enable,,191
+CR36,5,5,5,R2SDZ [9],,191
+CR36,4,4,4,R2SDZ [8],,191
+CR36,3,3,3,R2SZ [9],,191
+CR36,2,2,2,R2SZ [8],,191
+CR36,1,1,1,R1SZ [9],,191
+CR36,0,0,0,R1SZ [8],,191
+CR37,7,7,7,WVS [7],,192
+CR37,6,6,6,WVS [6],,192
+CR37,5,5,5,WVS [5],,192
+CR37,4,4,4,WVS [4],,192
+CR37,3,3,3,WVS [3],,192
+CR37,2,2,2,WVS [2],,192
+CR37,1,1,1,WVS [1],,192
+CR37,0,0,0,WVS [0],,192
+CR38,7,7,7,WVE [7],,193
+CR38,6,6,6,WVE [7],,193
+CR38,5,5,5,WVE [7],,193
+CR38,4,4,4,WVE [7],,193
+CR38,3,3,3,WVE [7],,193
+CR38,2,2,2,WVE [7],,193
+CR38,1,1,1,WVE [7],,193
+CR38,0,0,0,WVE [7],,193
+CR39,7,7,7,Enable Sequential Odd/Even Fields,,194
+CR39,6,6,6,Enable Vertical Shrink,,194
+CR39,5,5,5,Vertical End Odd/Even Line Select,,194
+CR39,4,4,4,Vertical Start Odd/Even Line Select,,194
+CR39,3,3,3,WVE [9],,194
+CR39,2,2,2,WVE [8],,194
+CR39,1,1,1,WVS [9],,194
+CR39,0,0,0,WVS [8],,194
+CR3A–CR3B,7,7,7,Window 1 Source 1 Address [9] / [17],,196
+CR3A–CR3B,6,6,6,Window 1 Source 1 Address [8] / [16],,196
+CR3A–CR3B,5,5,5,Window 1 Source 1 Address [7] / [15],,196
+CR3A–CR3B,4,4,4,Window 1 Source 1 Address [6] / [14],,196
+CR3A–CR3B,3,3,3,Window 1 Source 1 Address [5] / [13],,196
+CR3A–CR3B,2,2,2,Window 1 Source 1 Address [4] / [12],,196
+CR3A–CR3B,1,1,1,Window 1 Source 1 Address [3] / [11],,196
+CR3A–CR3B,0,0,0,Window 1 Source 1 Address [2] / [10],,196
+CR3C,7:6,7,6,Reserved,,197
+CR3C,5,5,5,Video Address Offset [11],,197
+CR3C,4,4,4,Reserved,,197
+CR3C,3,3,3,Window 1 Source 1 Address [21],,197
+CR3C,2,2,2,Window 1 Source 1 Address [20],,197
+CR3C,1,1,1,Window 1 Source 1 Address [19],,197
+CR3C,0,0,0,Window 1 Source 1 Address [18],,197
+CR3D,7,7,7,Video Buffer Address Offset [10],,198
+CR3D,6,6,6,Video Buffer Address Offset [9],,198
+CR3D,5,5,5,Video Buffer Address Offset [8],,198
+CR3D,4,4,4,Video Buffer Address Offset [7],,198
+CR3D,3,3,3,Video Buffer Address Offset [6],,198
+CR3D,2,2,2,Video Buffer Address Offset [5],,198
+CR3D,1,1,1,Video Buffer Address Offset [4],,198
+CR3D,0,0,0,Video Buffer Address Offset [3],,198
+CR3E,7,7,7,Occlusion Enable,,199
+CR3E,6,6,6,Select YUV Data Range,,199
+CR3E,5,5,5,Error Diffusion Enable,,199
+CR3E,4,4,4,Vertical Zoom Mode,,199
+CR3E,3,3,3,Video Display Format [2],,199
+CR3E,2,2,2,Video Display Format [1],,199
+CR3E,1,1,1,Video Display Format [0],,199
+CR3E,0,0,0,Video Window 1 Master Enable,,199
+CR3F,7,7,7,VREF Status (Read only),,201
+CR3F,6,6,6,Field ID (Read only),,201
+CR3F,5,5,5,INTA# Pin Source Select,,201
+CR3F,4,4,4,Auto-Decimation,,201
+CR3F,3,3,3,Auto-Decimation Data Mode Select,,201
+CR3F,2,2,2,Current Capture Buffer Status (Read only),,201
+CR3F,1,1,1,VPORT Interrupt Control,,201
+CR3F,0,0,0,Auto-Decimation Memory Page Bit,,201
+CR40,7:6,7,6,Reserved,,203
+CR40,5,5,5,Window 2 R2Adjust [1],,203
+CR40,4,4,4,Window 2 R2Adjust [0],,203
+CR40,3,3,3,Window 2 Display Start Address [1],,203
+CR40,2,2,2,Window 2 Display Start Address [0],,203
+CR40,1,1,1,Window 2 R1Adjust [1],,203
+CR40,0,0,0,Window 2 R1Adjust [0],,203
+CR43,7,7,7,Window 2 R1SZ [7],,204
+CR43,6,6,6,Window 2 R1SZ [6],,204
+CR43,5,5,5,Window 2 R1SZ [5],,204
+CR43,4,4,4,Window 2 R1SZ [4],,204
+CR43,3,3,3,Window 2 R1SZ [3],,204
+CR43,2,2,2,Window 2 R1SZ [2],,204
+CR43,1,1,1,Window 2 R1SZ [1],,204
+CR43,0,0,0,Window 2 R1SZ [0],,204
+CR44,7,7,7,Window 2 R2SZ [7],,205
+CR44,6,6,6,Window 2 R2SZ [6],,205
+CR44,5,5,5,Window 2 R2SZ [5],,205
+CR44,4,4,4,Window 2 R2SZ [4],,205
+CR44,3,3,3,Window 2 R2SZ [3],,205
+CR44,2,2,2,Window 2 R2SZ [2],,205
+CR44,1,1,1,Window 2 R2SZ [1],,205
+CR44,0,0,0,Window 2 R2SZ [0],,205
+CR45,7,7,7,Window 2 R2SDZ [7],,206
+CR45,6,6,6,Window 2 R2SDZ [6],,206
+CR45,5,5,5,Window 2 R2SDZ [5],,206
+CR45,4,4,4,Window 2 R2SDZ [4],,206
+CR45,3,3,3,Window 2 R2SDZ [3],,206
+CR45,2,2,2,Window 2 R2SDZ [2],,206
+CR45,1,1,1,Window 2 R2SDZ [1],,206
+CR45,0,0,0,Window 2 R2SDZ [0],,206
+CR46,7,7,7,Video Window 2 Mirror,,207
+CR46,6,6,6,Reserved,,207
+CR46,5,5,5,Window 2 R2SDZ [9],,207
+CR46,4,4,4,Window 2 R2SDZ [8],,207
+CR46,3,3,3,Window 2 R2SZ [9],,207
+CR46,2,2,2,Window 2 R2SZ [8],,207
+CR46,1,1,1,Window 2 R1SZ [9],,207
+CR46,0,0,0,Window 2 R1SZ [8],,207
+CR47,7,7,7,Window 2 WVS [7],,208
+CR47,6,6,6,Window 2 WVS [6],,208
+CR47,5,5,5,Window 2 WVS [5],,208
+CR47,4,4,4,Window 2 WVS [4],,208
+CR47,3,3,3,Window 2 WVS [3],,208
+CR47,2,2,2,Window 2 WVS [2],,208
+CR47,1,1,1,Window 2 WVS [1],,208
+CR47,0,0,0,Window 2 WVS [0],,208
+CR48,7,7,7,Window 2 WVE [7],,209
+CR48,6,6,6,Window 2 WVE [7],,209
+CR48,5,5,5,Window 2 WVE [7],,209
+CR48,4,4,4,Window 2 WVE [7],,209
+CR48,3,3,3,Window 2 WVE [7],,209
+CR48,2,2,2,Window 2 WVE [7],,209
+CR48,1,1,1,Window 2 WVE [7],,209
+CR48,0,0,0,Window 2 WVE [7],,209
+CR49,7:6,7,6,Reserved,,210
+CR49,5,5,5,Window 2 Vertical End Odd/Even Line Select,,210
+CR49,4,4,4,Window 2 Vertical Start Odd/Even Line Select,,210
+CR49,3,3,3,Window 2 WVE [9],,210
+CR49,2,2,2,Window 2 WVE [8],,210
+CR49,1,1,1,Window 2 WVS [9],,210
+CR49,0,0,0,Window 2 WVS [8],,210
+CR4A–CR4B,7,7,7,Window 2 Source Address [9] / [17],,211
+CR4A–CR4B,6,6,6,Window 2 Source Address [8] / [16],,211
+CR4A–CR4B,5,5,5,Window 2 Source Address [7] / [15],,211
+CR4A–CR4B,4,4,4,Window 2 Source Address [6] / [14],,211
+CR4A–CR4B,3,3,3,Window 2 Source Address [5] / [13],,211
+CR4A–CR4B,2,2,2,Window 2 Source Address [4] / [12],,211
+CR4A–CR4B,1,1,1,Window 2 Source Address [3] / [11],,211
+CR4A–CR4B,0,0,0,Window 2 Source Address [2] / [10],,211
+CR4C,7:6,7,6,Reserved,,212
+CR4C,5,5,5,Window 2 Video Address Offset [11],,212
+CR4C,4,4,4,Access UV Buffer Start Registers,,212
+CR4C,3,3,3,Window 2 Source Address [21],,212
+CR4C,2,2,2,Window 2 Source Address [20],,212
+CR4C,1,1,1,Window 2 Source Address [19],,212
+CR4C,0,0,0,Window 2 Source Address [18],,212
+CR4D,7,7,7,Window 2 Address Offset [10],,213
+CR4D,6,6,6,Window 2 Address Offset [9],,213
+CR4D,5,5,5,Window 2 Address Offset [8],,213
+CR4D,4,4,4,Window 2 Address Offset [7],,213
+CR4D,3,3,3,Window 2 Address Offset [6],,213
+CR4D,2,2,2,Window 2 Address Offset [5],,213
+CR4D,1,1,1,Window 2 Address Offset [4],,213
+CR4D,0,0,0,Window 2 Address Offset [3],,213
+CR4E,7,7,7,Window 2 Occlusion Enable,,214
+CR4E,6:1,6,1,Reserved,,214
+CR4E,0,0,0,Enable Window 2,,214
+CR4F,7:2,7,2,Reserved,,215
+CR4F,1,1,1,Window Priority [1],,215
+CR4F,0,0,0,Window Priority [0],,215
+CR50,7,7,7,Capture Alternate Fields,,216
+CR50,6,6,6,Interlaced Video Capture Mode,,216
+CR50,5,5,5,Invert Capture Clock,,216
+CR50,4,4,4,Reserved,,216
+CR50,3,3,3,Enable Double Edge Capture Clock,,216
+CR50,2,2,2,Capture Alternate Fields,,216
+CR50,1,1,1,Video Pins Configuration [1],,216
+CR50,0,0,0,Video Pins Configuration [0],,216
+CR51,7:5,7,5,Reserved,,218
+CR51,4,4,4,Capture Shrink Method,,218
+CR51,3,3,3,Enable Video Capture,,218
+CR51,2,2,2,Video Capture Format [2],,218
+CR51,1,1,1,Video Capture Format [1],,218
+CR51,0,0,0,Video Capture Format [0],,218
+CR52,7,7,7,Horizontal Shrink Control [7],,219
+CR52,6,6,6,Horizontal Shrink Control [6],,219
+CR52,5,5,5,Horizontal Shrink Control [5],,219
+CR52,4,4,4,Horizontal Shrink Control [4],,219
+CR52,3,3,3,Horizontal Shrink Control [3],,219
+CR52,2,2,2,Horizontal Shrink Control [2],,219
+CR52,1,1,1,Horizontal Shrink Control [1],,219
+CR52,0,0,0,Horizontal Shrink Control [0],,219
+CR53,7,7,7,Vertical Shrink Control [7],,220
+CR53,6,6,6,Vertical Shrink Control [6],,220
+CR53,5,5,5,Vertical Shrink Control [5],,220
+CR53,4,4,4,Vertical Shrink Control [4],,220
+CR53,3,3,3,Vertical Shrink Control [3],,220
+CR53,2,2,2,Vertical Shrink Control [2],,220
+CR53,1,1,1,Vertical Shrink Control [1],,220
+CR53,0,0,0,Vertical Shrink Control [0],,220
+CR54,7,7,7,Video Capture Horizontal Delay [7],,221
+CR54,6,6,6,Video Capture Horizontal Delay [6],,221
+CR54,5,5,5,Video Capture Horizontal Delay [5],,221
+CR54,4,4,4,Video Capture Horizontal Delay [4],,221
+CR54,3,3,3,Video Capture Horizontal Delay [3],,221
+CR54,2,2,2,Video Capture Horizontal Delay [2],,221
+CR54,1,1,1,Video Capture Horizontal Delay [1],,221
+CR54,0,0,0,Video Capture Horizontal Delay [0],,221
+CR55,7,7,7,Video Capture Horizontal Width [7],,222
+CR55,6,6,6,Video Capture Horizontal Width [6],,222
+CR55,5,5,5,Video Capture Horizontal Width [5],,222
+CR55,4,4,4,Video Capture Horizontal Width [4],,222
+CR55,3,3,3,Video Capture Horizontal Width [3],,222
+CR55,2,2,2,Video Capture Horizontal Width [2],,222
+CR55,1,1,1,Video Capture Horizontal Width [1],,222
+CR55,0,0,0,Video Capture Horizontal Width [0],,222
+CR56,7,7,7,Video Capture Vertical Delay [7],,223
+CR56,6,6,6,Video Capture Vertical Delay [6],,223
+CR56,5,5,5,Video Capture Vertical Delay [5],,223
+CR56,4,4,4,Video Capture Vertical Delay [4],,223
+CR56,3,3,3,Video Capture Vertical Delay [3],,223
+CR56,2,2,2,Video Capture Vertical Delay [2],,223
+CR56,1,1,1,Video Capture Vertical Delay [1],,223
+CR56,0,0,0,Video Capture Vertical Delay [0],,223
+CR57,7,7,7,Video Capture Maximum Height [7],,224
+CR57,6,6,6,Video Capture Maximum Height [6],,224
+CR57,5,5,5,Video Capture Maximum Height [5],,224
+CR57,4,4,4,Video Capture Maximum Height [4],,224
+CR57,3,3,3,Video Capture Maximum Height [3],,224
+CR57,2,2,2,Video Capture Maximum Height [2],,224
+CR57,1,1,1,Video Capture Maximum Height [1],,224
+CR57,0,0,0,Video Capture Maximum Height [0],,224
+CR58,7,7,7,Video Capture Vertical Delay [8],,225
+CR58,6,6,6,Reverse Odd/Even Field Decode Sense,,225
+CR58,5,5,5,Video Capture Maximum Height [8],,225
+CR58,4,4,4,Video Capture Maximum Height [9],,225
+CR58,3,3,3,Capture Buffer 1 Start Address [21],,225
+CR58,2,2,2,Capture Buffer 1 Start Address [20],,225
+CR58,1,1,1,Capture Buffer 1 Start Address [19],,225
+CR58,0,0,0,Capture Buffer 1 Start Address [18],,225
+CR59–CR5A,7,7,7,Video Capture Buffer 1 Start Address [9] / [17],,226
+CR59–CR5A,6,6,6,Video Capture Buffer 1 Start Address [8] / [16],,226
+CR59–CR5A,5,5,5,Video Capture Buffer 1 Start Address [7] / [15],,226
+CR59–CR5A,4,4,4,Video Capture Buffer 1 Start Address [6] / [14],,226
+CR59–CR5A,3,3,3,Video Capture Buffer 1 Start Address [5] / [13],,226
+CR59–CR5A,2,2,2,Video Capture Buffer 1 Start Address [4] / [12],,226
+CR59–CR5A,1,1,1,Video Capture Buffer 1 Start Address [3] / [11],,226
+CR59–CR5A,0,0,0,Video Capture Buffer 1 Start Address [2] / [10],,226
+CR5B,7:5,7,5,Reserved,,227
+CR5B,4,4,4,Video Window Brightness Adjust [4],,227
+CR5B,3,3,3,Video Window Brightness Adjust [3],,227
+CR5B,2,2,2,Video Window Brightness Adjust [2],,227
+CR5B,1,1,1,Video Window Brightness Adjust [1],,227
+CR5B,0,0,0,Video Window Brightness Adjust [0],,227
+CR5C,7,7,7,Enable Alternate Offset,,228
+CR5C,6,6,6,Luminance-only Capture [1],,228
+CR5C,5,5,5,Luminance-only Capture [0],,228
+CR5C,4,4,4,Enable Alternate FIFO Threshold Setting,,228
+CR5C,3,3,3,Alternate FIFO Threshold Setting [3],,228
+CR5C,2,2,2,Alternate FIFO Threshold Setting [2],,228
+CR5C,1,1,1,Alternate FIFO Threshold Setting [1],,228
+CR5C,0,0,0,Alternate FIFO Threshold Setting [0],,228
+CR5D,7:6,7,6,Reserved,,229
+CR5D,5,5,5,Window 1 R2Adjust [1],,229
+CR5D,4,4,4,Window 1 R2Adjust [0],,229
+CR5D,3,3,3,Window 1 Display Start Address [1],,229
+CR5D,2,2,2,Window 1 Display Start Address [0],,229
+CR5D,1,1,1,Window 1 R1Adjust [1],,229
+CR5D,0,0,0,Window 1 R1Adjust [0],,229
+CR5E,7:6,7,6,Reserved,,230
+CR5E,5,5,5,Video Window 1 Double Buffer Control [1],,230
+CR5E,4,4,4,Video Window 1 Double Buffer Control [0],,230
+CR5E,3,3,3,Reserved,,230
+CR5E,2,2,2,Graphics Double Buffer Control [2],,230
+CR5E,1,1,1,Graphics Double Buffer Control [1],,230
+CR5E,0,0,0,Graphics Double Buffer Control [0],,230
+CR5F,7,7,7,VBI Offset [11],,232
+CR5F,6,6,6,VBI Offset [10],,232
+CR5F,5,5,5,VBI Offset [9],,232
+CR5F,4,4,4,VBI Offset [8],,232
+CR5F,3,3,3,Reserved,,232
+CR5F,2,2,2,Video Capture Horizontal Width [8],,232
+CR5F,1,1,1,Video Capture Horizontal Delay [9],,232
+CR5F,0,0,0,Video Capture Horizontal Delay [8],,232
+CR60–CR61,7,7,7,Window 1 Source 2 Start Address [9] / [17],,233
+CR60–CR61,6,6,6,Window 1 Source 2 Start Address [8] / [16],,233
+CR60–CR61,5,5,5,Window 1 Source 2 Start Address [7] / [15],,233
+CR60–CR61,4,4,4,Window 1 Source 2 Start Address [6] / [14],,233
+CR60–CR61,3,3,3,Window 1 Source 2 Start Address [5] / [13],,233
+CR60–CR61,2,2,2,Window 1 Source 2 Start Address [4] / [12],,233
+CR60–CR61,1,1,1,Window 1 Source 2 Start Address [3] / [11],,233
+CR60–CR61,0,0,0,Window 1 Source 2 Start Address [2] / [10],,233
+CR62,7,7,7,Capture Overrun Count [2],,234
+CR62,6,6,6,Capture Overrun Count [1],,234
+CR62,5,5,5,Capture Overrun Count [0],,234
+CR62,4,4,4,BitBLT Complete IRQ Status,,234
+CR62,3,3,3,Video Stream Engine Transfer Complete 2,,234
+CR62,2,2,2,Video Stream Engine Transfer Complete 1,,234
+CR62,1,1,1,Video Stream Engine Overrun,,234
+CR62,0,0,0,VPORT VREF IRQ Status,,234
+CR63,7,7,7,Window 1 Source 2 Start Address [21],,236
+CR63,6,6,6,Window 1 Source 2 Start Address [20],,236
+CR63,5,5,5,Window 1 Source 2 Start Address [19],,236
+CR63,4,4,4,Window 1 Source 2 Start Address [18],,236
+CR63,3:2,3,2,Reserved,,236
+CR63,1,1,1,One-Fourth Decimation Enable,,236
+CR63,0,0,0,YUV 4:2:0 Transfer Enable,,236
+CR64–CR65,7,7,7,Video Capture Buffer 2 Address [9] / [17],,237
+CR64–CR65,6,6,6,Video Capture Buffer 2 Address [8] / [16],,237
+CR64–CR65,5,5,5,Video Capture Buffer 2 Address [7] / [15],,237
+CR64–CR65,4,4,4,Video Capture Buffer 2 Address [6] / [14],,237
+CR64–CR65,3,3,3,Video Capture Buffer 2 Address [5] / [13],,237
+CR64–CR65,2,2,2,Video Capture Buffer 2 Address [4] / [12],,237
+CR64–CR65,1,1,1,Video Capture Buffer 2 Address [3] / [11],,237
+CR64–CR65,0,0,0,Video Capture Buffer 2 Address [2] / [10],,237
+CR66,7,7,7,Enable Capture Vertical Flip,,238
+CR66,6,6,6,Enable Independent Addressing,,238
+CR66,5,5,5,Reserved,,238
+CR66,4,4,4,Buffer 1/2 Offset [8],,238
+CR66,3,3,3,Video Capture Buffer 2 Address [21],,238
+CR66,2,2,2,Video Capture Buffer 2 Address [20],,238
+CR66,1,1,1,Video Capture Buffer 2 Address [19],,238
+CR66,0,0,0,Video Capture Buffer 2 Address [18],,238
+CR67,7,7,7,Capture Buffer 1/2 Offset [7],,239
+CR67,6,6,6,Capture Buffer 1/2 Offset [6],,239
+CR67,5,5,5,Capture Buffer 1/2 Offset [5],,239
+CR67,4,4,4,Capture Buffer 1/2 Offset [4],,239
+CR67,3,3,3,Capture Buffer 1/2 Offset [3],,239
+CR67,2,2,2,Capture Buffer 1/2 Offset [2],,239
+CR67,1,1,1,Capture Buffer 1/2 Offset [1],,239
+CR67,0,0,0,Capture Buffer 1/2 Offset [0],,239
+CR68–CR69,7,7,7,Video Capture Buffer 3 Address [9] / [17],,240
+CR68–CR69,6,6,6,Video Capture Buffer 3 Address [8] / [16],,240
+CR68–CR69,5,5,5,Video Capture Buffer 3 Address [7] / [15],,240
+CR68–CR69,4,4,4,Video Capture Buffer 3 Address [6] / [14],,240
+CR68–CR69,3,3,3,Video Capture Buffer 3 Address [5] / [13],,240
+CR68–CR69,2,2,2,Video Capture Buffer 3 Address [4] / [12],,240
+CR68–CR69,1,1,1,Video Capture Buffer 3 Address [3] / [11],,240
+CR68–CR69,0,0,0,Video Capture Buffer 3 Address [2] / [10],,240
+CR6A,7,7,7,Enable Capture Vertical Flip,,241
+CR6A,6:5,6,5,Reserved,,241
+CR6A,4,4,4,Buffer 3 Offset [8],,241
+CR6A,3,3,3,Video Capture Buffer 3 Address [21],,241
+CR6A,2,2,2,Video Capture Buffer 3 Address [20],,241
+CR6A,1,1,1,Video Capture Buffer 3 Address [19],,241
+CR6A,0,0,0,Video Capture Buffer 3 Address [18],,241
+CR6B,7,7,7,Capture Buffer 3 Offset [7],,242
+CR6B,6,6,6,Capture Buffer 3 Offset [6],,242
+CR6B,5,5,5,Capture Buffer 3 Offset [5],,242
+CR6B,4,4,4,Capture Buffer 3 Offset [4],,242
+CR6B,3,3,3,Capture Buffer 3 Offset [3],,242
+CR6B,2,2,2,Capture Buffer 3 Offset [2],,242
+CR6B,1,1,1,Capture Buffer 3 Offset [1],,242
+CR6B,0,0,0,Capture Buffer 3 Offset [0],,242
+CR6C,7,7,7,Capture Buffer 3 Horizontal Shrink [7],,243
+CR6C,6,6,6,Capture Buffer 3 Horizontal Shrink [6],,243
+CR6C,5,5,5,Capture Buffer 3 Horizontal Shrink [5],,243
+CR6C,4,4,4,Capture Buffer 3 Horizontal Shrink [4],,243
+CR6C,3,3,3,Capture Buffer 3 Horizontal Shrink [3],,243
+CR6C,2,2,2,Capture Buffer 3 Horizontal Shrink [2],,243
+CR6C,1,1,1,Capture Buffer 3 Horizontal Shrink [1],,243
+CR6C,0,0,0,Capture Buffer 3 Horizontal Shrink [0],,243
+CR6D,7,7,7,Capture Buffer 3 Vertical Shrink [7],,244
+CR6D,6,6,6,Capture Buffer 3 Vertical Shrink [6],,244
+CR6D,5,5,5,Capture Buffer 3 Vertical Shrink [5],,244
+CR6D,4,4,4,Capture Buffer 3 Vertical Shrink [4],,244
+CR6D,3,3,3,Capture Buffer 3 Vertical Shrink [3],,244
+CR6D,2,2,2,Capture Buffer 3 Vertical Shrink [2],,244
+CR6D,1,1,1,Capture Buffer 3 Vertical Shrink [1],,244
+CR6D,0,0,0,Capture Buffer 3 Vertical Shrink [0],,244
+CR6E,7,7,7,Capture Line Count [7],,245
+CR6E,6,6,6,Capture Line Count [6],,245
+CR6E,5,5,5,Capture Line Count [5],,245
+CR6E,4,4,4,Capture Line Count [4],,245
+CR6E,3,3,3,Capture Line Count [3],,245
+CR6E,2,2,2,Capture Line Count [2],,245
+CR6E,1,1,1,Capture Line Count [1],,245
+CR6E,0,0,0,Capture Line Count [0],,245
+CR6F,7,7,7,Capture Buffer 1/2 Horizontal Filter Control [1],,246
+CR6F,6,6,6,Capture Buffer 1/2 Horizontal Filter Control [0],,246
+CR6F,5,5,5,Capture Buffer 3 Horizontal Filter Control [1],,246
+CR6F,4,4,4,Capture Buffer 3 Horizontal Filter Control [0],,246
+CR6F,3,3,3,Capture Buffer Status [1],,246
+CR6F,2,2,2,Capture Buffer Status [0],,246
+CR6F,1,1,1,Enable Capture Buffer 2,,246
+CR6F,0,0,0,Enable Capture Buffer 3,,246
+CR70,7,7,7,Stream Engine Buffer 1 Page Table Offset [9],,248
+CR70,6,6,6,Stream Engine Buffer 1 Page Table Offset [8],,248
+CR70,5,5,5,Stream Engine Buffer 1 Page Table Offset [7],,248
+CR70,4,4,4,Stream Engine Buffer 1 Page Table Offset [6],,248
+CR70,3,3,3,Stream Engine Buffer 1 Page Table Offset [5],,248
+CR70,2,2,2,Stream Engine Buffer 1 Page Table Offset [4],,248
+CR70,1,1,1,Stream Engine Buffer 1 Page Table Offset [3],,248
+CR70,0,0,0,Stream Engine Buffer 1 Page Table Offset [2],,248
+CR71,7,7,7,Stream Engine Buffer 1 Target Address [9],,249
+CR71,6,6,6,Stream Engine Buffer 1 Target Address [8],,249
+CR71,5,5,5,Stream Engine Buffer 1 Target Address [7],,249
+CR71,4,4,4,Stream Engine Buffer 1 Target Address [6],,249
+CR71,3,3,3,Stream Engine Buffer 1 Target Address [5],,249
+CR71,2,2,2,Stream Engine Buffer 1 Target Address [4],,249
+CR71,1,1,1,Stream Engine Buffer 1 Target Address [3],,249
+CR71,0,0,0,Stream Engine Buffer 1 Target Address [2],,249
+CR72–CR73,7,7,7,Stream Engine Buffer 1 Source Address [9] / [17],,250
+CR72–CR73,6,6,6,Stream Engine Buffer 1 Source Address [8] / [16],,250
+CR72–CR73,5,5,5,Stream Engine Buffer 1 Source Address [7] / [15],,250
+CR72–CR73,4,4,4,Stream Engine Buffer 1 Source Address [6] / [14],,250
+CR72–CR73,3,3,3,Stream Engine Buffer 1 Source Address [5] / [13],,250
+CR72–CR73,2,2,2,Stream Engine Buffer 1 Source Address [4] / [12],,250
+CR72–CR73,1,1,1,Stream Engine Buffer 1 Source Address [3] / [11],,250
+CR72–CR73,0,0,0,Stream Engine Buffer 1 Source Address [2] / [10],,250
+CR74,7,7,7,Stream Engine Buffer 2 Page Table Offset [9],,251
+CR74,6,6,6,Stream Engine Buffer 2 Page Table Offset [8],,251
+CR74,5,5,5,Stream Engine Buffer 2 Page Table Offset [7],,251
+CR74,4,4,4,Stream Engine Buffer 2 Page Table Offset [6],,251
+CR74,3,3,3,Stream Engine Buffer 2 Page Table Offset [5],,251
+CR74,2,2,2,Stream Engine Buffer 2 Page Table Offset [4],,251
+CR74,1,1,1,Stream Engine Buffer 2 Page Table Offset [3],,251
+CR74,0,0,0,Stream Engine Buffer 2 Page Table Offset [2],,251
+CR75,7,7,7,Stream Engine Buffer 2 Target Address [9],,252
+CR75,6,6,6,Stream Engine Buffer 2 Target Address [8],,252
+CR75,5,5,5,Stream Engine Buffer 2 Target Address [7],,252
+CR75,4,4,4,Stream Engine Buffer 2 Target Address [6],,252
+CR75,3,3,3,Stream Engine Buffer 2 Target Address [5],,252
+CR75,2,2,2,Stream Engine Buffer 2 Target Address [4],,252
+CR75,1,1,1,Stream Engine Buffer 2 Target Address [3],,252
+CR75,0,0,0,Stream Engine Buffer 2 Target Address [2],,252
+CR76–CR77,7,7,7,Stream Engine Buffer 2 Source Address [9] / [17],,253
+CR76–CR77,6,6,6,Stream Engine Buffer 2 Source Address [8] / [16],,253
+CR76–CR77,5,5,5,Stream Engine Buffer 2 Source Address [7] / [15],,253
+CR76–CR77,4,4,4,Stream Engine Buffer 2 Source Address [6] / [14],,253
+CR76–CR77,3,3,3,Stream Engine Buffer 2 Source Address [5] / [13],,253
+CR76–CR77,2,2,2,Stream Engine Buffer 2 Source Address [4] / [12],,253
+CR76–CR77,1,1,1,Stream Engine Buffer 2 Source Address [3] / [11],,253
+CR76–CR77,0,0,0,Stream Engine Buffer 2 Source Address [2] / [10],,253
+CR78,7,7,7,Stream Engine Buffer 1 Page Table Offset [11],,254
+CR78,6,6,6,Stream Engine Buffer 1 Page Table Offset [10],,254
+CR78,5,5,5,Stream Engine Buffer 1 Target Address [11],,254
+CR78,4,4,4,Stream Engine Buffer 1 Target Address [10],,254
+CR78,3,3,3,Stream Engine Buffer 1 Source Address [21],,254
+CR78,2,2,2,Stream Engine Buffer 1 Source Address [20],,254
+CR78,1,1,1,Stream Engine Buffer 1 Source Address [19],,254
+CR78,0,0,0,Stream Engine Buffer 1 Source Address [18],,254
+CR79,7,7,7,Stream Engine Buffer 2 Page Table Offset [11],,255
+CR79,6,6,6,Stream Engine Buffer 2 Page Table Offset [10],,255
+CR79,5,5,5,Stream Engine Buffer 2 Target Address [11],,255
+CR79,4,4,4,Stream Engine Buffer 2 Target Address [10],,255
+CR79,3,3,3,Stream Engine Buffer 2 Source Address [21],,255
+CR79,2,2,2,Stream Engine Buffer 2 Source Address [20],,255
+CR79,1,1,1,Stream Engine Buffer 2 Source Address [19],,255
+CR79,0,0,0,Stream Engine Buffer 2 Source Address [18],,255
+CR7A,7,7,7,Stream Engine Source Buffer Offset [9],,256
+CR7A,6,6,6,Stream Engine Source Buffer Offset [8],,256
+CR7A,5,5,5,Stream Engine Source Buffer Offset [7],,256
+CR7A,4,4,4,Stream Engine Source Buffer Offset [6],,256
+CR7A,3,3,3,Stream Engine Source Buffer Offset [5],,256
+CR7A,2,2,2,Stream Engine Source Buffer Offset [4],,256
+CR7A,1,1,1,Stream Engine Source Buffer Offset [3],,256
+CR7A,0,0,0,Stream Engine Source Buffer Offset [2],,256
+CR7B,7,7,7,Stream Engine Destination Buffer Offset [9],,257
+CR7B,6,6,6,Stream Engine Destination Buffer Offset [8],,257
+CR7B,5,5,5,Stream Engine Destination Buffer Offset [7],,257
+CR7B,4,4,4,Stream Engine Destination Buffer Offset [6],,257
+CR7B,3,3,3,Stream Engine Destination Buffer Offset [5],,257
+CR7B,2,2,2,Stream Engine Destination Buffer Offset [4],,257
+CR7B,1,1,1,Stream Engine Destination Buffer Offset [3],,257
+CR7B,0,0,0,Stream Engine Destination Buffer Offset [2],,257
+CR7C,7,7,7,Stream Engine Target Buffer Width [9],,258
+CR7C,6,6,6,Stream Engine Target Buffer Width [8],,258
+CR7C,5,5,5,Stream Engine Target Buffer Width [7],,258
+CR7C,4,4,4,Stream Engine Target Buffer Width [6],,258
+CR7C,3,3,3,Stream Engine Target Buffer Width [5],,258
+CR7C,2,2,2,Stream Engine Target Buffer Width [4],,258
+CR7C,1:0,1,0,Reserved,,258
+CR7D,7,7,7,Stream Engine Target Height [7],,259
+CR7D,6,6,6,Stream Engine Target Height [6],,259
+CR7D,5,5,5,Stream Engine Target Height [5],,259
+CR7D,4,4,4,Stream Engine Target Height [4],,259
+CR7D,3,3,3,Stream Engine Target Height [3],,259
+CR7D,2,2,2,Stream Engine Target Height [2],,259
+CR7D,1,1,1,Stream Engine Target Height [1],,259
+CR7D,0,0,0,Stream Engine Target Height [0],,259
+CR7E,7,7,7,Stream Engine Vertical Scaling [2],,260
+CR7E,6,6,6,Stream Engine Vertical Scaling [1],,260
+CR7E,5,5,5,Stream Engine Vertical Scaling [0],,260
+CR7E,4,4,4,Stream Engine Source Buffer Offset [10],,260
+CR7E,3,3,3,Stream Engine Destination Buffer Offset [10],,260
+CR7E,2,2,2,Stream Engine Target Line Width [10],,260
+CR7E,1,1,1,Stream Engine Target Height [9],,260
+CR7E,0,0,0,Stream Engine Target Height [8],,260
+CR7F,7:6,7,6,Reserved,,261
+CR7F,5,5,5,Enable YUV4:2:0 Planar Transfer,,261
+CR7F,4,4,4,Constant Value Enable,,261
+CR7F,3,3,3,Stream Engine Transfer Mode,,261
+CR7F,2,2,2,Enable Stream Engine Interrupt,,261
+CR7F,1,1,1,Stream Engine Start/Pause,,261
+CR7F,0,0,0,Stream Engine Reset,,261
+GR1C–GR1F,7,7,7,Chroma Key [7],,263
+GR1C–GR1F,6,6,6,Chroma Key [6],,263
+GR1C–GR1F,5,5,5,Chroma Key [5],,263
+GR1C–GR1F,4,4,4,Chroma Key [4],,263
+GR1C–GR1F,3,3,3,Chroma Key [3],,263
+GR1C–GR1F,2,2,2,Chroma Key [2],,263
+GR1C–GR1F,1,1,1,Chroma Key [1],,263
+GR1C–GR1F,0,0,0,Chroma Key [0],,263
+GR38–GR3B,7,7,7,Stream Engine Fill Value [7] / [15] / [23] / [31],,264
+GR38–GR3B,6,6,6,Stream Engine Fill Value [6] / [14] / [22] / [30],,264
+GR38–GR3B,5,5,5,Stream Engine Fill Value [5] / [13] / [21] / [29],,264
+GR38–GR3B,4,4,4,Stream Engine Fill Value [4] / [12] / [20] / [28],,264
+GR38–GR3B,3,3,3,Stream Engine Fill Value [3] / [11] / [19] / [27],,264
+GR38–GR3B,2,2,2,Stream Engine Fill Value [2] / [10] / [18] / [26],,264
+GR38–GR3B,1,1,1,Stream Engine Fill Value [1] / [9] / [17] / [25],,264
+GR38–GR3B,0,0,0,Stream Engine Fill Value [0] / [8] / [16] / [24],,264
+PCI00,31,31,31,Device ID [15],0,268
+PCI00,30,30,30,Device ID [14],0,268
+PCI00,29,29,29,Device ID [13],0,268
+PCI00,28,28,28,Device ID [12],0,268
+PCI00,27,27,27,Device ID [11],0,268
+PCI00,26,26,26,Device ID [10],0,268
+PCI00,25,25,25,Device ID [9],0,268
+PCI00,24,24,24,Device ID [8],0,268
+PCI00,23,23,23,Device ID [7],1,268
+PCI00,22,22,22,Device ID [6],0,268
+PCI00,21,21,21,Device ID [5],1,268
+PCI00,20,20,20,Device ID [4],1,268
+PCI00,19,19,19,Device ID [3],1,268
+PCI00,18,18,18,Device ID [2],1,268
+PCI00,17,17,17,Device ID [1],0,268
+PCI00,16,16,16,Device ID [0],0,268
+PCI00,15,15,15,Vendor ID [15],0,268
+PCI00,14,14,14,Vendor ID [14],0,268
+PCI00,13,13,13,Vendor ID [13],0,268
+PCI00,12,12,12,Vendor ID [12],1,268
+PCI00,11,11,11,Vendor ID [11],0,268
+PCI00,10,10,10,Vendor ID [10],0,268
+PCI00,9,9,9,Vendor ID [9],0,268
+PCI00,8,8,8,Vendor ID [8],0,268
+PCI00,7,7,7,Vendor ID [7],0,268
+PCI00,6,6,6,Vendor ID [6],0,268
+PCI00,5,5,5,Vendor ID [5],0,268
+PCI00,4,4,4,Vendor ID [4],1,268
+PCI00,3,3,3,Vendor ID [3],0,268
+PCI00,2,2,2,Vendor ID [2],0,268
+PCI00,1,1,1,Vendor ID [1],1,268
+PCI00,0,0,0,Vendor ID [0],1,268
+PCI04,31,31,31,Parity Error Detected by Target,0,269
+PCI04,30,30,30,Reserved,,269
+PCI04,29,29,29,Terminated with Master Abort,0,269
+PCI04,28,28,28,Terminated with Target Abort,0,269
+PCI04,27,27,27,Target Abort Signalled,,269
+PCI04,26,26,26,DEVSEL# Timing [1],0,269
+PCI04,25,25,25,DEVSEL# Timing [0],1,269
+PCI04,24,24,24,Parity Error Detected,0,269
+PCI04,23:6,23,6,Reserved,,269
+PCI04,5,5,5,Enable DAC Shadowing,,269
+PCI04,4:3,4,3,Reserved,,269
+PCI04,2,2,2,Enable Bus Master,0,269
+PCI04,1,1,1,Enable Memory Accesses,,269
+PCI04,0,0,0,Enable I/O Accesses,,269
+PCI08,31,31,31,Class Code [23],0,271
+PCI08,30,30,30,Class Code [22],0,271
+PCI08,29,29,29,Class Code [21],0,271
+PCI08,28,28,28,Class Code [20],0,271
+PCI08,27,27,27,Class Code [19],0,271
+PCI08,26,26,26,Class Code [18],0,271
+PCI08,25,25,25,Class Code [17],1,271
+PCI08,24,24,24,Class Code [16],1,271
+PCI08,23,23,23,Class Code [15],0,271
+PCI08,22,22,22,Class Code [14],0,271
+PCI08,21,21,21,Class Code [13],0,271
+PCI08,20,20,20,Class Code [12],0,271
+PCI08,19,19,19,Class Code [11],0,271
+PCI08,18,18,18,Class Code [10],0,271
+PCI08,17,17,17,Class Code [9],0,271
+PCI08,16,16,16,Class Code [8],0,271
+PCI08,15,15,15,Class Code [7],0,271
+PCI08,14,14,14,Class Code [6],0,271
+PCI08,13,13,13,Class Code [5],0,271
+PCI08,12,12,12,Class Code [4],0,271
+PCI08,11,11,11,Class Code [3],0,271
+PCI08,10,10,10,Class Code [2],0,271
+PCI08,9,9,9,Class Code [1],0,271
+PCI08,8,8,8,Class Code [0],0,271
+PCI08,7,7,7,Revision ID [7],X,271
+PCI08,6,6,6,Revision ID [6],X,271
+PCI08,5,5,5,Revision ID [5],X,271
+PCI08,4,4,4,Revision ID [4],X,271
+PCI08,3,3,3,Revision ID [3],X,271
+PCI08,2,2,2,Revision ID [2],X,271
+PCI08,1,1,1,Revision ID [1],X,271
+PCI08,0,0,0,Revision ID [0],X,271
+PCI0C,31:16,31,16,Reserved,,272
+PCI0C,15:8,15,8,Latency Timer,0,272
+PCI0C,7:0,7,0,Reserved,,272
+PCI10,31,31,31,Display Memory Base Address [31],,273
+PCI10,30,30,30,Display Memory Base Address [30],,273
+PCI10,29,29,29,Display Memory Base Address [29],,273
+PCI10,28,28,28,Display Memory Base Address [28],,273
+PCI10,27,27,27,Display Memory Base Address [27],,273
+PCI10,26,26,26,Display Memory Base Address [26],,273
+PCI10,25,25,25,Display Memory Base Address [25],,273
+PCI10,24:4,24,4,Reserved,0,273
+PCI10,3,3,3,Prefetchable,1,273
+PCI10,2:1,2,1,Reserved,,273
+PCI10,0,0,0,Memory/IO Indicator,0,273
+PCI14,31:12,31,12,Base Address [31:12],,274
+PCI14,11:4,11,4,Reserved (Read-only),0,274
+PCI14,3,3,3,Prefetchable,0,274
+PCI14,2:1,2,1,Reserved (Read-only),,274
+PCI14,0,0,0,Memory I/O,,274
+PCI18,31:5,31,5,Base Address [31:5],,275
+PCI18,4,4,4,Reserved,0,275
+PCI18,3,3,3,Prefetchable,0,275
+PCI18,2:1,2,1,Reserved,,275
+PCI18,0,0,0,Memory I/O,,275
+PCI2C,31,31,31,Subsystem ID [15],P7,276
+PCI2C,30,30,30,Subsystem ID [14],P6,276
+PCI2C,29,29,29,Subsystem ID [13],P5,276
+PCI2C,28,28,28,Subsystem ID [12],P4,276
+PCI2C,27,27,27,Subsystem ID [11],P3,276
+PCI2C,26,26,26,Subsystem ID [10],P2,276
+PCI2C,25,25,25,Subsystem ID [9],P1,276
+PCI2C,24,24,24,Subsystem ID [8],P0,276
+PCI2C,23,23,23,Subsystem ID [7],ROM 7FFE [7],276
+PCI2C,22,22,22,Subsystem ID [6],ROM 7FFE [6],276
+PCI2C,21,21,21,Subsystem ID [5],ROM 7FFE [5],276
+PCI2C,20,20,20,Subsystem ID [4],ROM 7FFE [4],276
+PCI2C,19,19,19,Subsystem ID [3],ROM 7FFE [3],276
+PCI2C,18,18,18,Subsystem ID [2],ROM 7FFE [2],276
+PCI2C,17,17,17,Subsystem ID [1],ROM 7FFE [1],276
+PCI2C,16,16,16,Subsystem ID [0],ROM 7FFE [0],276
+PCI2C,15,15,15,Subsystem Vendor ID [15],ROM 7FFD [7],276
+PCI2C,14,14,14,Subsystem Vendor ID [14],ROM 7FFD [6],276
+PCI2C,13,13,13,Subsystem Vendor ID [13],ROM 7FFD [5],276
+PCI2C,12,12,12,Subsystem Vendor ID [12],ROM 7FFD [4],276
+PCI2C,11,11,11,Subsystem Vendor ID [11],ROM 7FFD [3],276
+PCI2C,10,10,10,Subsystem Vendor ID [10],ROM 7FFD [2],276
+PCI2C,9,9,9,Subsystem Vendor ID [9],ROM 7FFD [1],276
+PCI2C,8,8,8,Subsystem Vendor ID [8],ROM 7FFD [0],276
+PCI2C,7,7,7,Subsystem Vendor ID [7],ROM 7FFC [7],276
+PCI2C,6,6,6,Subsystem Vendor ID [6],ROM 7FFC [6],276
+PCI2C,5,5,5,Subsystem Vendor ID [5],ROM 7FFC [5],276
+PCI2C,4,4,4,Subsystem Vendor ID [4],ROM 7FFC [4],276
+PCI2C,3,3,3,Subsystem Vendor ID [3],ROM 7FFC [3],276
+PCI2C,2,2,2,Subsystem Vendor ID [2],ROM 7FFC [2],276
+PCI2C,1,1,1,Subsystem Vendor ID [1],ROM 7FFC [1],276
+PCI2C,0,0,0,Subsystem Vendor ID [0],ROM 7FFC [0],276
+PCI30,31:15,31,15,Expansion ROM Base Address [31:15],,278
+PCI30,14:1,14,1,Reserved,0,278
+PCI30,0,0,0,EROM Enable,,278
+PCI3C,31:24,31,24,MAX_LAT [31:24],0Ah,279
+PCI3C,23:16,23,16,MIN_GNT [23:16],02h,279
+PCI3C,15:8,15,8,PCI Interrupt Pin [7:0],GPIOD3,279
+PCI3C,7:0,7,0,PCI Interrupt Line [7:0],,279
+SR6,7,7,7,Key [7],0,283
+SR6,6,6,6,Key [6],0,283
+SR6,5,5,5,Key [5],0,283
+SR6,4,4,4,Key [4],0,283
+SR6,3,3,3,Key [3],1,283
+SR6,2,2,2,Key [2],1,283
+SR6,1,1,1,Key [1],1,283
+SR6,0,0,0,Key [0],1,283
+SR7,7:5,7,5,Reserved,0,284
+SR7,4,4,4,Linear Frame Buffer Enable,0,284
+SR7,3,3,3,Sequencer and CRTC Clocking Control [2],,284
+SR7,2,2,2,Sequencer and CRTC Clocking Control [1],,284
+SR7,1,1,1,Sequencer and CRTC Clocking Control [0],,284
+SR7,0,0,0,Enable High-resolution Packed-Pixel Modes,,284
+SR8,7,7,7,I2CDAT In,,286
+SR8,6:3,6,3,Reserved,,286
+SR8,2,2,2,I2CCLK In,,286
+SR8,1,1,1,I2CDAT Out,,286
+SR8,0,0,0,I2CCLK Out,,286
+SR9–SRA,7,7,7,R/W Data [7],0,287
+SR9–SRA,6,6,6,R/W Data [6],0,287
+SR9–SRA,5,5,5,R/W Data [5],0,287
+SR9–SRA,4,4,4,R/W Data [4],0,287
+SR9–SRA,3,3,3,R/W Data [3],0,287
+SR9–SRA,2,2,2,R/W Data [2],0,287
+SR9–SRA,1,1,1,R/W Data [1],0,287
+SR9–SRA,0,0,0,R/W Data [0],0,287
+SRB–SRE,7,7,7,Reserved,,288
+SRB–SRE,6,6,6,VCLK Numerator [6],,288
+SRB–SRE,5,5,5,VCLK Numerator [5],,288
+SRB–SRE,4,4,4,VCLK Numerator [4],,288
+SRB–SRE,3,3,3,VCLK Numerator [3],,288
+SRB–SRE,2,2,2,VCLK Numerator [2],,288
+SRB–SRE,1,1,1,VCLK Numerator [1],,288
+SRB–SRE,0,0,0,VCLK Numerator [0],,288
+SRF,7,7,7,Second Bank Enable,,289
+SRF,6,6,6,Reserved,0,289
+SRF,5,5,5,Reserved,,289
+SRF,4,4,4,SGRAM Data Bus Width [1],0,289
+SRF,3,3,3,SGRAM Data Bus Width [0],0,289
+SRF,2,2,2,Reserved,1,289
+SRF,1:0,1,0,Reserved,0,289
+SR10,7,7,7,Cursor X [10],0,290
+SR10,6,6,6,Cursor X [9],0,290
+SR10,5,5,5,Cursor X [8],0,290
+SR10,4,4,4,Cursor X [7],0,290
+SR10,3,3,3,Cursor X [6],0,290
+SR10,2,2,2,Cursor X [5],0,290
+SR10,1,1,1,Cursor X [4],0,290
+SR10,0,0,0,Cursor X [3],0,290
+SR11,7,7,7,Cursor Y [10],0,291
+SR11,6,6,6,Cursor Y [9],0,291
+SR11,5,5,5,Cursor Y [8],0,291
+SR11,4,4,4,Cursor Y [7],0,291
+SR11,3,3,3,Cursor Y [6],0,291
+SR11,2,2,2,Cursor Y [5],0,291
+SR11,1,1,1,Cursor Y [4],0,291
+SR11,0,0,0,Cursor Y [3],0,291
+SR12,7,7,7,Overscan Color Protect,,292
+SR12,6,6,6,Enable Gamma Correction,,292
+SR12,5:3,5,3,Reserved,,292
+SR12,2,2,2,Cursor Size Select,,292
+SR12,1,1,1,Allow Access to DAC Extended Colors,,292
+SR12,0,0,0,Graphics Cursor Enable,,292
+SR13,7:6,7,6,Reserved,,294
+SR13,5,5,5,Cursor Select [5],,294
+SR13,4,4,4,Cursor Select [4],,294
+SR13,3,3,3,Cursor Select [3],,294
+SR13,2,2,2,Cursor Select [2],,294
+SR13,1,1,1,Cursor Select [1],,294
+SR13,0,0,0,Cursor Select [0],,294
+SR14–SR15,7,7,7,R/W Data [7],0,295
+SR14–SR15,6,6,6,R/W Data [6],0,295
+SR14–SR15,5,5,5,R/W Data [5],0,295
+SR14–SR15,4,4,4,R/W Data [4],0,295
+SR14–SR15,3,3,3,R/W Data [3],0,295
+SR14–SR15,2,2,2,R/W Data [2],0,295
+SR14–SR15,1,1,1,R/W Data [1],0,295
+SR14–SR15,0,0,0,R/W Data [0],0,295
+SR16,7:4,7,4,Reserved,,296
+SR16,3,3,3,Display FIFO Threshold [3],0,296
+SR16,2,2,2,Display FIFO Threshold [2],0,296
+SR16,1,1,1,Display FIFO Threshold [1],0,296
+SR16,0,0,0,Display FIFO Threshold [0],0,296
+SR17,7,7,7,SGRAM Bank Size,,297
+SR17,6,6,6,Memory-Mapped I/O Address,,297
+SR17,5:4,5,4,Reserved,,297
+SR17,3,3,3,Write-enable PCI2C,,297
+SR17,2,2,2,Enable CL-GD5446 Compatible Memory-Mapped I/O,,297
+SR17,1,1,1,Enable PCI Read Time-out Compliance,0,297
+SR17,0,0,0,Reserved,,297
+SR18,7,7,7,Signature Type [1],,298
+SR18,6,6,6,Signature Type [0],,298
+SR18,5,5,5,Data Generator Enable,,298
+SR18,4,4,4,Bus Select [2],,298
+SR18,3,3,3,Bus Select [1],,298
+SR18,2,2,2,Bus Select [0],,298
+SR18,1,1,1,Reset Signature Generator,,298
+SR18,0,0,0,Signature Generator Enable/Status,,298
+SR19,7,7,7,Signature Generator Result [7],0,299
+SR19,6,6,6,Signature Generator Result [6],0,299
+SR19,5,5,5,Signature Generator Result [5],0,299
+SR19,4,4,4,Signature Generator Result [4],0,299
+SR19,3,3,3,Signature Generator Result [3],0,299
+SR19,2,2,2,Signature Generator Result [2],0,299
+SR19,1,1,1,Signature Generator Result/Byte Select [1],0,299
+SR19,0,0,0,Signature Generator Result/Byte Select [0],0,299
+SR1A,7,7,7,Signature Generator Result [15],0,300
+SR1A,6,6,6,Signature Generator Result [14],0,300
+SR1A,5,5,5,Signature Generator Result [13],0,300
+SR1A,4,4,4,Signature Generator Result [12],0,300
+SR1A,3,3,3,Signature Generator Result [11],0,300
+SR1A,2,2,2,Signature Generator Result [10],0,300
+SR1A,1,1,1,Signature Generator Result [9],0,300
+SR1A,0,0,0,Signature Generator Result [8],0,300
+SR1B–SR1E,7,7,7,VCLK Denominator [6],,301
+SR1B–SR1E,6,6,6,VCLK Denominator [5],,301
+SR1B–SR1E,5,5,5,VCLK Denominator [4],,301
+SR1B–SR1E,4,4,4,VCLK Denominator [3],,301
+SR1B–SR1E,3,3,3,VCLK Denominator [2],,301
+SR1B–SR1E,2,2,2,VCLK Denominator [1],,301
+SR1B–SR1E,1,1,1,VCLK Denominator [0],,301
+SR1B–SR1E,0,0,0,VCLK Post-Scalar (÷2),,301
+SR1F,7,7,7,SMCLK Frequency [6],0,302
+SR1F,6,6,6,Use SMCLK as VCLK,X,302
+SR1F,5,5,5,SMCLK Frequency [5],1,302
+SR1F,4,4,4,SMCLK Frequency [4],0,302
+SR1F,3,3,3,SMCLK Frequency [3],0,302
+SR1F,2,2,2,SMCLK Frequency [2],1,302
+SR1F,1,1,1,SMCLK Frequency [1],0,302
+SR1F,0,0,0,SMCLK Frequency [0],1,302
+GR9,7,7,7,Offset 0 [7],0,303
+GR9,6,6,6,Offset 0 [6],0,303
+GR9,5,5,5,Offset 0 [5],0,303
+GR9,4,4,4,Offset 0 [4],0,303
+GR9,3,3,3,Offset 0 [3],0,303
+GR9,2,2,2,Offset 0 [2],0,303
+GR9,1,1,1,Offset 0 [1],0,303
+GR9,0,0,0,Offset 0 [0],0,303
+GRA,7,7,7,Offset 1 [7],0,305
+GRA,6,6,6,Offset 1 [6],0,305
+GRA,5,5,5,Offset 1 [5],0,305
+GRA,4,4,4,Offset 1 [4],0,305
+GRA,3,3,3,Offset 1 [3],0,305
+GRA,2,2,2,Offset 1 [2],0,305
+GRA,1,1,1,Offset 1 [1],0,305
+GRA,0,0,0,Offset 1 [0],0,305
+GRB,7:6,7,6,Reserved,,306
+GRB,5,5,5,Offset Granularity,,306
+GRB,4,4,4,Enable Enhanced Writes for 16-bit Pixels,,306
+GRB,3,3,3,Enable 8-Byte Data Latches,,306
+GRB,2,2,2,Enable Extended Write Modes,,306
+GRB,1,1,1,Enable BY8 Addressing,,306
+GRB,0,0,0,Enable Offset Register 1,,306
+GRC,7,7,7,Color/Chroma Key Compare [7],1,308
+GRC,6,6,6,Color/Chroma Key Compare [6],1,308
+GRC,5,5,5,Color/Chroma Key Compare [5],1,308
+GRC,4,4,4,Color/Chroma Key Compare [4],1,308
+GRC,3,3,3,Color/Chroma Key Compare [3],1,308
+GRC,2,2,2,Color/Chroma Key Compare [2],1,308
+GRC,1,1,1,Color/Chroma Key Compare [1],1,308
+GRC,0,0,0,Color/Chroma Key Compare [0],1,308
+GRD,7,7,7,Color Key/Mask/Chroma Key [7],0,309
+GRD,6,6,6,Color Key/Mask/Chroma Key [6],0,309
+GRD,5,5,5,Color Key/Mask/Chroma Key [5],0,309
+GRD,4,4,4,Color Key/Mask/Chroma Key [4],0,309
+GRD,3,3,3,Color Key/Mask/Chroma Key [3],0,309
+GRD,2,2,2,Color Key/Mask/Chroma Key [2],0,309
+GRD,1,1,1,Color Key/Mask/Chroma Key [1],0,309
+GRD,0,0,0,Color Key/Mask/Chroma Key [0],0,309
+GRE,7:6,7,6,Reserved,,310
+GRE,5,5,5,Enable Writes to GR33,,310
+GRE,4,4,4,System Level Power Management,,310
+GRE,3,3,3,Static Clock Mode,,310
+GRE,2,2,2,Static VSYNC,,310
+GRE,1,1,1,Static HSYNC,,310
+GRE,0,0,0,DCLK Output ÷2,,310
+GR16,7,7,7,Active Display Line [7],,312
+GR16,6,6,6,Active Display Line [6],,312
+GR16,5,5,5,Active Display Line [5],,312
+GR16,4,4,4,Active Display Line [4],,312
+GR16,3,3,3,Active Display Line [3],,312
+GR16,2,2,2,Active Display Line [2],,312
+GR16,1,1,1,Active Display Line [1],,312
+GR16,0,0,0,Active Display Line [0],,312
+GR17,7,7,7,Programmable Input,GPIOD0,313
+GR17,6,6,6,Programmable Output [1],0,313
+GR17,5,5,5,Programmable Output [0],0,313
+GR17,4,4,4,V-Port Interrupt Status,,313
+GR17,3,3,3,Disable DCLK Pin Driver,CF1,313
+GR17,2,2,2,Enable INTA#,0,313
+GR17,1,1,1,Active Display Line [9],,313
+GR17,0,0,0,Active Display Line [8],,313
+GR18,7,7,7,Enable MISC Pin,0,315
+GR18,6,6,6,MISC Pin Function,0,315
+GR18,5,5,5,Enable DAC Clock Doubling,0,315
+GR18,4,4,4,Reserved,0,315
+GR18,3,3,3,Single Refresh Cycle,0,315
+GR18,2:0,2,0,Reserved,0,315
+GR19,7,7,7,Reserved,,317
+GR19,6,6,6,Control Signal Type,,317
+GR19,5,5,5,Minimum Command Strobe Active,,317
+GR19,4,4,4,CS# to Command Delay,,317
+GR19,3,3,3,Command to RDY# Sampled,,317
+GR19,2,2,2,AS# to CS# Delay,,317
+GR19,1,1,1,Cycle Termination Method,,317
+GR19,0,0,0,Reserved,,317
+GR1A–GR1B,7,7,7,R/W Data [7],0,318
+GR1A–GR1B,6,6,6,R/W Data [6],0,318
+GR1A–GR1B,5,5,5,R/W Data [5],0,318
+GR1A–GR1B,4,4,4,R/W Data [4],0,318
+GR1A–GR1B,3,3,3,R/W Data [3],0,318
+GR1A–GR1B,2,2,2,R/W Data [2],0,318
+GR1A–GR1B,1,1,1,R/W Data [1],0,318
+GR1A–GR1B,0,0,0,R/W Data [0],0,318
+GR7D–GR7F,7,7,7,HGE[7],,319
+GR7D–GR7F,6,6,6,HGE[6],,319
+GR7D–GR7F,5,5,5,HGE[5],,319
+GR7D–GR7F,4,4,4,HGE[4],,319
+GR7D–GR7F,3,3,3,HGE[3],,319
+GR7D–GR7F,2,2,2,HGE[2],,319
+GR7D–GR7F,1,1,1,HGE[1],,319
+GR7D–GR7F,0,0,0,HGE[0],,319
+CR19,7,7,7,Interlace End [7],,320
+CR19,6,6,6,Interlace End [6],,320
+CR19,5,5,5,Interlace End [5],,320
+CR19,4,4,4,Interlace End [4],,320
+CR19,3,3,3,Interlace End [3],,320
+CR19,2,2,2,Interlace End [2],,320
+CR19,1,1,1,Interlace End [1],,320
+CR19,0,0,0,Interlace End [0],,320
+CR1A,7,7,7,Vertical Blank End [9],,321
+CR1A,6,6,6,Vertical Blank End [8],,321
+CR1A,5,5,5,Horizontal Blank End [7],,321
+CR1A,4,4,4,Horizontal Blank End [6],,321
+CR1A,3:2,3,2,Reserved,,321
+CR1A,1,1,1,Enable Double Buffered Display Start Address,,321
+CR1A,0,0,0,Enable Interlaced,,321
+CR1B,7,7,7,Enable Blank End Extensions,,322
+CR1B,6,6,6,Display Address Offset [9],,322
+CR1B,5,5,5,Blanking Control,,322
+CR1B,4,4,4,Display Address Offset [8],,322
+CR1B,3,3,3,Screen Start A Address [18],,322
+CR1B,2,2,2,Screen Start A Address [17],,322
+CR1B,1,1,1,Enable Extended Address Wrap,,322
+CR1B,0,0,0,Extended Display Start Address [16],,322
+CR1C,7,7,7,Enable VSYNC GENLOCK,,324
+CR1C,6,6,6,Enable HSYNC GENLOCK,,324
+CR1C,5,5,5,Horizontal Total Adjust [2],,324
+CR1C,4,4,4,Horizontal Total Adjust [1],,324
+CR1C,3,3,3,Horizontal Total Adjust [0],,324
+CR1C,2,2,2,Horizontal Sync Start Adjust [2],,324
+CR1C,1,1,1,Horizontal Sync Start Adjust [1],,324
+CR1C,0,0,0,Horizontal Sync Start Adjust [0],,324
+CR1D,7,7,7,Screen Start A Address [19],,326
+CR1D,6,6,6,Reserved,,326
+CR1D,5,5,5,Color Key / Chroma Key Select,,326
+CR1D,4,4,4,Color Key Control [1],,326
+CR1D,3,3,3,Color Key Control [0],,326
+CR1D,2:0,2,0,Reserved,,326
+CR1E–CR1F,7,7,7,Bus Master Page Table Address [17],,327
+CR1E–CR1F,6,6,6,Bus Master Page Table Address [16],,327
+CR1E–CR1F,5,5,5,Bus Master Page Table Address [15],,327
+CR1E–CR1F,4,4,4,Bus Master Page Table Address [14],,327
+CR1E–CR1F,3,3,3,Bus Master Page Table Address [13] / [21],,327
+CR1E–CR1F,2,2,2,Bus Master Page Table Address [12] / [20],,327
+CR1E–CR1F,1,1,1,Bus Master Page Table Address [11] / [19],,327
+CR1E–CR1F,0,0,0,Bus Master Page Table Address [10] / [18],,327
+CR25,7,7,7,PSR [7],,328
+CR25,6,6,6,PSR [6],,328
+CR25,5,5,5,PSR [5],,328
+CR25,4,4,4,PSR [4],,328
+CR25,3,3,3,PSR [3],,328
+CR25,2,2,2,PSR [2],,328
+CR25,1,1,1,PSR [1],,328
+CR25,0,0,0,PSR [0],,328
+CR27,7,7,7,Device ID [5],,329
+CR27,6,6,6,Device ID [4],,329
+CR27,5,5,5,Device ID [3],,329
+CR27,4,4,4,Device ID [2],,329
+CR27,3,3,3,Device ID [1],,329
+CR27,2,2,2,Device ID [0],,329
+CR27,1:0,1,0,Reserved,,329
+HDR,7,7,7,Enable 5:5:5 Mode,0,330
+HDR,6,6,6,Enable All Extended Modes,0,330
+HDR,5:4,5,4,Reserved,0,330
+HDR,3,3,3,Extended Mode Select [3],0,330
+HDR,2,2,2,Extended Mode Select [2],0,330
+HDR,1,1,1,Extended Mode Select [1],0,330
+HDR,0,0,0,Extended Mode Select [0],0,330
