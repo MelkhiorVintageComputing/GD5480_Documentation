@@ -1,0 +1,29 @@
+rpn,infix,operands,gr32,microsoft_name,microsoft_rop,rop3,truth_xd_11_10_01_00,description,pdf_page
+0,0,none,00,BLACKNESS,00000042,00,0000,Zero,169
+DPon,~P.~D,"pattern, destination",90,,000500A9,05,0001,NOT Source AND NOT Destination,169
+DPna,~P.D,"pattern, destination",50,,000A0329,0A,0010,NOT Source AND Destination,169
+Pn,~P,"pattern, destination",D0,,000F0001,0F,0011,NOT Source,169
+DSon,~S.~D,"source, destination",90,NOTSRCERASE,001100A6,11,0001,NOT Source AND NOT Destination,169
+DSna,~S.D,"source, destination",50,,00220326,22,0010,NOT Source AND Destination,169
+Sn,~S,"source, destination",D0,NOTSRCCOPY,00330008,33,0011,NOT Source,169
+SDna,S.~D,"source, destination",09,SRCERASE,00440328,44,0100,Source AND NOT Destination,169
+PDna,P.~D,"pattern, destination",09,,00500325,50,0100,Source AND NOT Destination,169
+Dn,~D,destination only,0B,DSTINVERT,00550009,55,0101,NOT Destination,169
+DPx,P~=D,"pattern, destination",59,PATINVERT,005A0049,5A,0110,Source NOT EQUAL TO Destination (XOR),169
+DPan,~P+~D,"pattern, destination",DA,,005F00E9,5F,0111,NOT Source OR NOT Destination,169
+DSx,S~=D,"source, destination",59,SRCINVERT,00660046,66,0110,Source NOT EQUAL TO Destination (XOR),169
+DSan,~S+~D,"source, destination",DA,,007700E6,77,0111,NOT Source OR NOT Destination,170
+DSa,S.D,"source, destination",05,SRCAND,008800C6,88,1000,Source AND Destination,170
+DSxn,S=D,"source, destination",95,,00990066,99,1001,Source EQUAL TO Destination (XNOR),170
+DPa,P.D,"pattern, destination",05,,00A000C9,A0,1000,Source AND Destination,170
+PDxn,P=D,"pattern, destination",95,,00A50065,A5,1001,Source EQUAL TO Destination (XNOR),170
+D,D,destination only,06,,00AA0029,AA,1010,Destination,170
+DPno,~P+D,"pattern, destination",D6,,00AF0229,AF,1011,NOT Source OR Destination,170
+DSno,~S+D,"source, destination",D6,MERGEPAINT,00BB0226,BB,1011,NOT Source OR Destination,170
+S,S,"source, destination",0D,SRCCOPY,00CC0020,CC,1100,Source,170
+SDno,S+~D,"source, destination",AD,,00DD0228,DD,1101,Source OR NOT Destination,170
+DSo,S+D,"source, destination",6D,SRCPAINT,00EE0086,EE,1110,Source OR Destination,170
+P,P,"pattern, destination",0D,PATCOPY,00F00021,F0,1100,Source,170
+PDno,P+~D,"pattern, destination",AD,,00F50225,F5,1101,Source OR NOT Destination,170
+DPo,P+D,"pattern, destination",6D,,00FA0089,FA,1110,Source OR Destination,170
+1,1,none,0E,WHITENESS,00FF0062,FF,1111,One,170
