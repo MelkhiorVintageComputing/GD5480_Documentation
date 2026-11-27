@@ -1,0 +1,14 @@
+# The source manuals are deliberately NOT tracked, and must never be.
+# They are third-party Cirrus Logic copyrighted documents. Everything in this
+# repository is derived from them; the root README.md records each one's
+# name, byte size and SHA-256 so a local copy can be verified as the exact
+# edition the derived material was produced from.
+/GD5480TR-small.pdf
+/GD5480TR.pdf
+/Cirrus Logic GD5480.pdf
+
+# Any other PDF dropped in the repository root is a source document too.
+/*.pdf
+
+__pycache__/
+*.pyc
